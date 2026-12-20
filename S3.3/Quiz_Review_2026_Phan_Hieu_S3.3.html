@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HMU S3.3 — Ngân Hàng 45 Câu CTCH &amp; Y Học Thể Thao (Giải Phẫu, A6 &amp; Mini-CEX)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --brand: #0f766e;
+      --brand-light: #f0fdfa;
+      --border: #e2e8f0;
+      --border-dark: #cbd5e1;
+      --correct: #166534;
+      --correct-bg: #f0fdf4;
+      --correct-border: #86efac;
+      --wrong: #991b1b;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #fca5a5;
+      --tag-bg: #f1f5f9;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid #1e293b;
+    }
+    .top-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-badge {
+      background: var(--brand);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .nav-stats {
+      display: flex;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .nav-stats b { color: #ffffff; }
+    .meter-bar {
+      height: 4px;
+      background: #1e293b;
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: #14b8a6;
+      transition: width 0.25s ease;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 12px 48px;
+    }
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .btn-tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-tab.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-action.primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .q-num {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--brand);
+    }
+    .q-tag {
+      font-size: 0.76rem;
+      background: var(--tag-bg);
+      color: var(--text-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .diagram-box {
+      margin: 10px 0 14px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .diagram-cap {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-style: italic;
+    }
+    .q-stem {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+    .q-lead {
+      font-weight: 700;
+      margin-top: 8px;
+      color: #0f172a;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      min-height: 48px;
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      border-radius: 9px;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      line-height: 1.45;
+    }
+    .opt-key {
+      font-weight: 700;
+      min-width: 22px;
+      color: var(--text-muted);
+    }
+    .opt-btn.selected-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+      font-weight: 600;
+    }
+    .opt-btn.selected-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+      font-weight: 600;
+    }
+    .opt-btn.reveal-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+    .exp-box {
+      margin-top: 16px;
+      border-top: 1px dashed var(--border-dark);
+      padding-top: 14px;
+      display: none;
+    }
+    .exp-box.show { display: block; }
+    .exp-section { margin-bottom: 14px; }
+    .exp-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--brand);
+      margin-bottom: 5px;
+    }
+    .exp-body {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+    .distractor-item {
+      margin-bottom: 5px;
+      font-size: 0.89rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .matrix-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .matrix-table th, .matrix-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .matrix-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .takeaway-bar {
+      background: var(--brand-light);
+      border-left: 4px solid var(--brand);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: #134e4a;
+    }
+    .error-drawer {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .error-drawer.show { display: block; }
+    .error-drawer textarea {
+      width: 100%;
+      min-height: 160px;
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <div class="nav-title">
+        <span class="nav-badge">HMU S3.3</span>
+        <span>Review S3.3 2026 Phân Hiệu — Trọng Tâm Đổi Đề</span>
+      </div>
+      <div class="nav-stats">
+        <span>Tiến độ: <b id="stat-progress">0/12</b></span>
+        <span>Chính xác: <b id="stat-rate">0%</b></span>
+      </div>
+    </div>
+    <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="filter-scroll" id="filter-container">
+        <button class="btn-tab active" data-topic="ALL">Tất cả (12)</button>
+        <button class="btn-tab" data-topic="PTTH">1. PTTH &amp; SKL (6)</button>
+        <button class="btn-tab" data-topic="TH">2. Tiêu Hóa &amp; Nhi (3)</button>
+        <button class="btn-tab" data-topic="TN">3. Tiết Niệu &amp; Mạch (1)</button>
+        <button class="btn-tab" data-topic="CTCH">4. CTCH &amp; Thần Kinh (2)</button>
+      </div>
+      <div class="action-row">
+        <button class="btn-action primary" onclick="toggleErrorDrawer()">Xuất Error Log Câu Sai</button>
+        <button class="btn-action" onclick="resetAll()">Làm Lại Từ Đầu</button>
+      </div>
+    </section>
+
+    <section class="error-drawer" id="error-drawer">
+      <strong>Sổ Ghi Chú Câu Sai (Copy dán vào Error_Log_S3.3_MCQ.md)</strong>
+      <textarea id="error-content" readonly></textarea>
+      <div class="action-row" style="margin-top: 8px;">
+        <button class="btn-action primary" onclick="copyErrorContent()">Copy Toàn Bộ</button>
+        <button class="btn-action" onclick="toggleErrorDrawer()">Đóng</button>
+      </div>
+    </section>
+
+    <section id="quiz-container"></section>
+  </main>
+
+<script>
+const DIAGRAMS = {};
+
+const QUESTIONS = [
+  {
+    "id": 1,
+    "topic": "PTTH",
+    "tag": "Câu 1 & 3 & 37 — Phẫu thuật thực hành tiêu hóa",
+    "stem": "Trong phẫu thuật mở thông hỗng tràng nuôi ăn, mốc giải phẫu để xác định quai hỗng tràng và vị trí mở lỗ thông hỗng tràng chuẩn mực là gì?",
+    "lead": "Chọn đáp án đúng nhất:",
+    "options": [
+      "Xác định góc Treitz và mở thông tại quai hỗng tràng đầu tiên ngay sát góc Treitz",
+      "Xác định góc Treitz và mở thông tại quai hỗng tràng cách góc Treitz khoảng 20–30 cm",
+      "Xác định môn vị và mở thông tại đoạn ruột non cách môn vị trên 80 cm",
+      "Xác định manh tràng và mở thông tại đoạn hồi tràng cuối cách góc hồi manh tràng 40 cm"
+    ],
+    "ans": 1,
+    "rationale": "Mốc giải phẫu xác định hỗng tràng là góc tá-hỗng tràng (góc Treitz). Vị trí mở thông hỗng tràng chuẩn là ở quai hỗng tràng đầu tiên cách góc Treitz khoảng 20–30 cm (tránh quá gần gây gập góc hoặc quá xa > 60–80 cm làm mất diện tích hấp thu).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Review 2026] Xác định hỗng tràng dựa vào góc Treitz; mở thông hỗng tràng cách góc Treitz 20–30 cm."
+  },
+  {
+    "id": 2,
+    "topic": "PTTH",
+    "tag": "Câu 4 — Tư thế bộc lộ động mạch cánh tay",
+    "stem": "Khi phẫu thuật bộc lộ và mở động mạch cánh tay ở vùng cánh tay, người bệnh được đặt ở tư thế nào?",
+    "lead": "Chọn tư thế đúng:",
+    "options": [
+      "Nằm ngửa, tay dạng ngoài 90 độ, gan bàn tay ngửa",
+      "Nằm ngửa, tay dạng ngoài 45 độ, gan bàn tay úp",
+      "Nằm sấp, tay khép sát thân mình, khuỷu gấp 90 độ",
+      "Nằm nghiêng sang bên lành, tay kê cao trên gối"
+    ],
+    "ans": 0,
+    "rationale": "Tư thế chuẩn để bộc lộ động mạch cánh tay là người bệnh nằm ngửa, cánh tay dạng 90 độ trên bàn phụ và gan bàn tay ngửa để bộc lộ rõ rãnh nhị đầu trong.",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Review 2026] Mở động mạch cánh tay: Nằm ngửa, dạng ngoài 90 độ, gan tay ngửa."
+  },
+  {
+    "id": 3,
+    "topic": "PTTH",
+    "tag": "Câu 5 — Vị trí mở khí quản cao",
+    "stem": "Trong kỹ thuật mở khí quản, vị trí mở khí quản cao nằm ở đâu trên khí quản?",
+    "lead": "Chọn vị trí đúng:",
+    "options": [
+      "Ngay dưới sụn giáp qua màng nhẫn giáp",
+      "Tại vòng sụn khí quản thứ 1 và thứ 2 (trên eo tuyến giáp)",
+      "Tại vòng sụn khí quản thứ 3 và thứ 4",
+      "Tại vòng sụn khí quản thứ 5 và thứ 6 (dưới eo tuyến giáp)"
+    ],
+    "ans": 1,
+    "rationale": "Mở khí quản cao thực hiện ở vòng sụn khí quản thứ 1–2 (phía trên eo tuyến giáp); mở khí quản trung bình ở vòng sụn 2–3 hoặc 3–4 (qua eo tuyến giáp); mở khí quản thấp ở vòng sụn 4–5 (dưới eo tuyến giáp).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Review 2026] Mở khí quản cao: vòng sụn 1–2 (trên eo tuyến giáp); trung bình: 2–3/3–4; thấp: 4–5."
+  },
+  {
+    "id": 4,
+    "topic": "PTTH",
+    "tag": "Câu 24 & 25 & 29 — Khâu nối ruột",
+    "stem": "Khi nối hai đầu ruột non có kích thước khẩu kính tương đương nhau (không chênh lệch nhiều), phương pháp nối ruột nào phù hợp nhất về mặt sinh lý?",
+    "lead": "Chọn phương pháp nối:",
+    "options": [
+      "Nối tận – tận",
+      "Nối tận – bên",
+      "Nối bên – bên",
+      "Nối bên – tận"
+    ],
+    "ans": 0,
+    "rationale": "Khi hai đầu ruột có khẩu kính tương đương nhau, nối tận – tận là hợp sinh lý nhất và ít tạo túi cùng. Nhược điểm của khâu đóng ruột 2 lớp là dễ gây phù nề, hẹp lòng ruột và tưới máu kém nếu khâu quá dày/chặt.",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Review 2026] Hai đầu ruột bằng nhau → Nối tận-tận; khâu 2 lớp dễ phù nề, hẹp lòng ruột, tưới máu kém."
+  },
+  {
+    "id": 5,
+    "topic": "PTTH",
+    "tag": "Câu 28 & 32 — Đường hầm Witzel vs Stamm",
+    "stem": "Đặc điểm phân biệt đường hầm Witzel và đường hầm Stamm trong mở thông dạ dày nuôi ăn là gì?",
+    "lead": "Chọn mô tả đúng:",
+    "options": [
+      "Đường hầm Witzel đặt vuông góc với thành dạ dày tại đáy vị",
+      "Đường hầm Witzel đặt song song với bờ cong lớn từ thân vị đến đáy vị, còn Stamm đặt vuông góc",
+      "Đường hầm Stamm đặt song song với bờ cong nhỏ tại vùng hang vị",
+      "Cả Witzel và Stamm đều đặt ống thông song song với mặt trước dạ dày"
+    ],
+    "ans": 1,
+    "rationale": "Kỹ thuật Witzel tạo đường hầm thanh cơ bọc quanh ống thông nằm song song với bờ cong lớn dạ dày; còn kỹ thuật Stamm đặt ống thông vuông góc trực tiếp vào thành dạ dày và khâu túi vùi xung quanh.",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Review 2026] Witzel: đường hầm song song bờ cong lớn; Stamm: đặt vuông góc thành dạ dày."
+  },
+  {
+    "id": 6,
+    "topic": "PTTH",
+    "tag": "Câu 34 & 38 & 39 — Cắt cụt chi & Garo",
+    "stem": "Trong phẫu thuật cắt cụt chi và xử trí garo cấp cứu, nguyên tắc nào sau đây là ĐÚNG?",
+    "lead": "Chọn phát biểu đúng:",
+    "options": [
+      "Dồn máu trước khi đặt garo trong mọi trường hợp kể cả nhiễm trùng và u ác tính",
+      "Nếu đặt garo rồi mà vết thương vẫn chảy máu thì siết lại garo hoặc đặt thêm garo phía trên",
+      "Trong cắt cụt chi, cắt dây thần kinh ngang đúng bằng mức đường cắt cụt xương",
+      "Trong đặt dẫn lưu không áp lực, luôn đặt ống dẫn lưu ở vị trí cao nhất của ổ mổ"
+    ],
+    "ans": 1,
+    "rationale": "Nếu đặt garo mà máu vẫn chảy chứng tỏ garo chưa đủ chặt để ép động mạch (chỉ ép tĩnh mạch làm ứ máu), cần siết lại hoặc đặt thêm garo phía trên. Không dồn máu khi có nhiễm trùng, viêm tắc mạch hoặc u ác tính; cắt thần kinh phải kéo xuống cắt cao hơn đường cắt cụt để đầu thần kinh co rút vào trong mô mềm tránh u thần kinh mỏm cụt.",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Review 2026] Garo vẫn chảy máu → siết lại/đặt thêm phía trên; Cắt thần kinh cao trên đường cắt cụt; Dẫn lưu đặt vùng thấp."
+  },
+  {
+    "id": 7,
+    "topic": "TH",
+    "tag": "Câu 12 — Ung thư dạ dày (Chùm câu hỏi)",
+    "stem": "Bệnh nhân nam 70 tuổi được chẩn đoán ung thư dạ dày vùng hang môn vị, thể trạng cho phép phẫu thuật. Nguyên tắc phẫu thuật triệt căn và khoảng cách diện cắt trên cách khối u tối thiểu là bao nhiêu?",
+    "lead": "Chọn phương án đúng:",
+    "options": [
+      "Cắt dạ dày bán phần kèm nạo vét hạch D2, diện cắt trên cách khối u tối thiểu 5 cm",
+      "Cắt dạ dày bán phần không cần nạo hạch, diện cắt trên cách khối u 2 cm",
+      "Cắt toàn bộ dạ dày thường quy kèm cắt lách dự phòng, diện cắt cách u 3 cm",
+      "Chỉ nối vị tràng giải áp nếu khối u chưa gây hẹp môn vị hoàn toàn"
+    ],
+    "ans": 0,
+    "rationale": "Nguyên tắc điều trị triệt căn ung thư hang môn vị là cắt dạ dày bán phần dưới kèm nạo vét hạch D2, diện cắt trên cách bờ khối u ít nhất 5 cm (diện cắt dưới qua môn vị 2–3 cm). Phục hồi lưu thông bằng Billroth I (Pean), Billroth II (Finsterer) hoặc Roux-en-Y. Nếu di căn phúc mạc không thể triệt căn thì nối vị tràng hoặc đặt stent.",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Review 2026] Ung thư dạ dày: Cắt bán phần + nạo hạch D2, diện cắt trên cách u ≥ 5 cm."
+  },
+  {
+    "id": 8,
+    "topic": "TH",
+    "tag": "Câu 14 & 21 — Thủng ổ loét & Hẹp môn vị",
+    "stem": "Bệnh nhân nam 45 tuổi tiền sử dùng thuốc giảm đau khớp nhiều năm, gần đây nôn muộn sau ăn 2–3 giờ ra thức ăn cũ màu xanh đen, sau nôn đỡ đau, quan sát thấy sóng nhu động dạ dày trên bụng, trên rốn chướng dưới rốn xẹp. Dấu hiệu sóng nhu động dạ dày quan sát được gọi là gì?",
+    "lead": "Chọn tên dấu hiệu đúng:",
+    "options": [
+      "Dấu hiệu Bouveret",
+      "Dấu hiệu Kussmaul",
+      "Dấu hiệu Murphy",
+      "Dấu hiệu Blumberg"
+    ],
+    "ans": 0,
+    "rationale": "Dấu hiệu Bouveret là nhìn thấy sóng nhu động dạ dày nổi rõ trên thành bụng vùng thượng vị trong hẹp môn vị giai đoạn muộn (cơ thành dạ dày tăng co bóp chống lại chỗ tắc). Sáng sớm hút sonde dạ dày sẽ ra nhiều dịch ứ đọng (> 100 ml) kèm thức ăn cũ.",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Review 2026] Sóng nhu động dạ dày = Dấu hiệu Bouveret; Thủng ổ loét DDTT giá trị nhất = Co cứng thành bụng."
+  },
+  {
+    "id": 9,
+    "topic": "TH",
+    "tag": "Câu 18 & 33 — Tắc tá tràng sơ sinh & Giãn OMC",
+    "stem": "Bệnh nhân nữ thừa cân, vàng củng mạc mắt và sốt. Siêu âm thấy nhiều sỏi túi mật (3–5 mm), thành túi mật không dày, ống mật chủ giãn 10 mm nhưng siêu âm chưa thấy sỏi trong ống mật chủ. Cận lâm sàng nào cần làm tiếp theo?",
+    "lead": "Chọn phương án đúng:",
+    "options": [
+      "Phẫu thuật cắt túi mật nội soi ngay không cần thăm dò thêm",
+      "Chụp cộng hưởng từ đường mật tụy (MRCP) hoặc nội soi mật tụy để khẳng định sỏi OMC",
+      "Chụp cắt lớp vi tính bụng không tiêm thuốc cản quang",
+      "Cho bệnh nhân uống thuốc tan sỏi và hẹn siêu âm lại sau 3 tháng"
+    ],
+    "ans": 1,
+    "rationale": "Khi có dấu hiệu nghi ngờ sỏi ống mật chủ (vàng mắt, sốt, OMC giãn 10 mm) nhưng siêu âm chưa thấy sỏi, cần chụp cộng hưởng từ đường mật tụy (MRCP) hoặc siêu âm nội soi/ERCP để xác định chắc chắn có sỏi OMC hay không trước khi quyết định cắt túi mật.",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Review 2026] Giãn OMC 10 mm + vàng mắt mà siêu âm chưa thấy sỏi → Chụp MRCP khẳng định."
+  },
+  {
+    "id": 10,
+    "topic": "TN",
+    "tag": "Câu 19 & 22 & 23 — Sỏi thận & Vết thương mạch máu",
+    "stem": "Bệnh nhân bị vết thương hỏa khí đạn bắn vào đùi gây đứt và dập nát hai đầu động mạch đùi nông, hai đầu mạch cách nhau 4 cm sau khi cắt lọc. Phương pháp tái lưu thông mạch máu thích hợp nhất là gì?",
+    "lead": "Chọn phương pháp đúng:",
+    "options": [
+      "Cố gắng kéo hai đầu động mạch nối trực tiếp tận – tận mặc dù căng",
+      "Ghép đoạn tĩnh mạch hiển tự thân đảo chiều",
+      "Thắt cả hai đầu động mạch đùi nông để cầm máu tuyệt đối",
+      "Khâu bịt đầu trung tâm và truyền thuốc giãn mạch ngoại vi"
+    ],
+    "ans": 1,
+    "rationale": "Khi tổn thương mất đoạn động mạch lớn (cách nhau 4 cm, không thể nối trực tiếp không căng), phương pháp chuẩn mực là ghép đoạn tĩnh mạch hiển tự thân đảo chiều (để các van tĩnh mạch không cản trở dòng máu động mạch). Với sỏi đài trên 15 mm và UIV lưu thông tốt (Câu 19), lựa chọn ưu tiên là Tán sỏi ngoài cơ thể.",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Review 2026] Mất đoạn ĐM đùi 4 cm → Ghép tĩnh mạch hiển đảo chiều; Sỏi đài trên 15 mm UIV thông tốt → ESWL."
+  },
+  {
+    "id": 11,
+    "topic": "CTCH",
+    "tag": "Câu 16 & 26 & 43 — Mang thai gãy cổ xương đùi & Trật khớp vai",
+    "stem": "Bệnh nhân nam sau một cơn co giật xuất hiện đau và hạn chế vận động vai trái, cánh tay ở tư thế khép và xoay trong, không dạng và xoay ngoài được. Chụp X-quang khớp vai thẳng chưa thấy rõ tổn thương. Cần chỉ định gì tiếp theo và nghĩ đến chẩn đoán nào?",
+    "lead": "Chọn phương án đúng:",
+    "options": [
+      "Chụp X-quang tư thế nghiêng hoặc chữ Y vì nghi ngờ trật khớp vai ra sau",
+      "Chụp X-quang khớp vai thẳng lại lần 2 vì nghi ngờ trật khớp vai ra trước",
+      "Bó bột Desault ngay và hẹn chụp cộng hưởng từ sau 2 tuần",
+      "Chẩn đoán trật khớp vai xuống dưới và kéo nắn ngay"
+    ],
+    "ans": 0,
+    "rationale": "Trật khớp vai ra sau hay xảy ra sau cơn co giật hoặc điện giật, cánh tay giữ ở tư thế khép và xoay trong, rất dễ bị bỏ sót trên phim X-quang thẳng; bắt buộc chụp phim nghiêng (axillary) hoặc chữ Y xương bả vai để chẩn đoán. (Trật xuống dưới: tay giơ cao đầu không hạ được; Trật ra trước: vai vuông, cử động đàn hồi).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Review 2026] Co giật + tay khép xoay trong → Trật khớp vai ra sau (chụp XQ chữ Y/nghiêng); Mang thai 3 tháng đầu → CHT không tiêm thuốc."
+  },
+  {
+    "id": 12,
+    "topic": "CTCH",
+    "tag": "Câu 2 — Chùm câu hỏi CTSN & Đọc phim CT",
+    "stem": "Bệnh nhân nam 48 tuổi vào viện vì chấn thương sọ não. Khi hỏi tên bệnh nhân trả lời sai tên mình, gọi thì mở mắt, cấu véo thì làm đúng theo lệnh cơ bản. Tổng điểm hôn mê Glasgow của bệnh nhân là bao nhiêu?",
+    "lead": "Chọn tổng điểm GCS đúng:",
+    "options": [
+      "11 điểm",
+      "12 điểm",
+      "13 điểm",
+      "14 điểm"
+    ],
+    "ans": 2,
+    "rationale": "Gọi mở mắt là E3. Trả lời sai tên (lú lẫn) là V4. Làm đúng theo lệnh cơ bản là M6. Tổng điểm GCS = E3 + V4 + M6 = 13 điểm.",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Review 2026] Gọi mở (E3) + Lú lẫn (V4) + Làm theo lệnh (M6) = 13 điểm."
+  }
+];
+
+let currentTopic = "ALL";
+const STORAGE_KEY = "hmu_s33_review_2026_phanhieu_v1";
+let userAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers));
+}
+
+function getTopicTitle(t) {
+  const map = {
+    "PTTH": "Phẫu thuật thực hành & SKL",
+    "TH": "Ngoại Tiêu hóa & Ngoại Nhi",
+    "TN": "Ngoại Tiết niệu & Mạch máu",
+    "CTCH": "CTCH & Ngoại Thần kinh"
+  };
+  return map[t] || t;
+}
+
+function renderQuestions() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  const list = currentTopic === "ALL" ? QUESTIONS : QUESTIONS.filter(q => q.topic === currentTopic);
+  const keys = ["A", "B", "C", "D"];
+
+  list.forEach(q => {
+    const selected = userAnswers[q.id];
+    const isAnswered = selected !== undefined;
+
+    const card = document.createElement("article");
+    card.className = "q-card";
+
+    let diagramHtml = "";
+    if (q.diagram && DIAGRAMS[q.diagram]) {
+      diagramHtml = `
+        <div class="diagram-box">
+          ${DIAGRAMS[q.diagram]}
+          <div class="diagram-cap">Hình minh họa giải phẫu định hướng (trả lời câu hỏi dựa trên các mốc đánh số trên hình)</div>
+        </div>`;
+    }
+
+    let optsHtml = "";
+    q.options.forEach((opt, idx) => {
+      let cls = "opt-btn";
+      if (isAnswered) {
+        if (idx === selected && idx === q.ans) cls += " selected-correct";
+        else if (idx === selected && idx !== q.ans) cls += " selected-wrong";
+        else if (idx === q.ans) cls += " reveal-correct";
+      }
+      optsHtml += `
+        <button class="${cls}" onclick="onSelectAnswer(${q.id}, ${idx})">
+          <span class="opt-key">${keys[idx]}.</span>
+          <span>${opt}</span>
+        </button>`;
+    });
+
+    const distractorHtml = q.distractors.map(d => `<div class="distractor-item">• ${d}</div>`).join("");
+    const whatIfRows = q.whatIf.map(row => `
+      <tr>
+        <td>${row[0]}</td>
+        <td><strong>${row[1]}</strong></td>
+        <td>${row[2]}</td>
+      </tr>`).join("");
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Câu ${q.id} — ${getTopicTitle(q.topic)}</span>
+        <span class="q-tag">${q.tag}</span>
+      </div>
+      ${diagramHtml}
+      <div class="q-stem">
+        <div>${q.stem}</div>
+        <div class="q-lead">${q.lead}</div>
+      </div>
+      <div class="options-list">${optsHtml}</div>
+      <div class="exp-box ${isAnswered ? "show" : ""}">
+        <div class="exp-section">
+          <span class="exp-label">1. Cơ Chế Bệnh Sinh &amp; Minh Chứng</span>
+          <div class="exp-body">${q.rationale}</div>
+        </div>
+        <div class="exp-section">
+          <span class="exp-label">2. Phân Tích Phương Án Nhiễu</span>
+          <div class="exp-body">${distractorHtml}</div>
+        </div>
+        <div class="exp-section">
+          <span class="exp-label">3. Ma Trận Biến Thể Đề Thi</span>
+          <div class="table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th style="width: 36%;">Dữ kiện thay đổi</th>
+                  <th style="width: 34%;">Hướng xử trí mới</th>
+                  <th style="width: 30%;">Cơ chế khác biệt</th>
+                </tr>
+              </thead>
+              <tbody>${whatIfRows}</tbody>
+            </table>
+          </div>
+        </div>
+        <div class="takeaway-bar">${q.takeaway}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function onSelectAnswer(qId, idx) {
+  userAnswers[qId] = idx;
+  saveState();
+  renderQuestions();
+  if (document.getElementById("error-drawer").classList.contains("show")) {
+    syncErrorContent();
+  }
+}
+
+function updateProgress() {
+  const total = QUESTIONS.length;
+  const answeredIds = Object.keys(userAnswers);
+  const doneCount = answeredIds.length;
+  let correctCount = 0;
+
+  answeredIds.forEach(id => {
+    const q = QUESTIONS.find(x => x.id === Number(id));
+    if (q && userAnswers[id] === q.ans) correctCount++;
+  });
+
+  const rate = doneCount === 0 ? 0 : Math.round((correctCount / doneCount) * 100);
+  document.getElementById("stat-progress").innerText = `${doneCount}/${total}`;
+  document.getElementById("stat-rate").innerText = `${rate}% (${correctCount} đúng)`;
+  document.getElementById("meter-fill").style.width = `${Math.round((doneCount / total) * 100)}%`;
+}
+
+document.getElementById("filter-container").addEventListener("click", (e) => {
+  if (!e.target.classList.contains("btn-tab")) return;
+  document.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  currentTopic = e.target.getAttribute("data-topic");
+  renderQuestions();
+});
+
+function resetAll() {
+  if (!confirm("Bạn có chắc chắn muốn xóa tiến độ làm lại từ đầu?")) return;
+  userAnswers = {};
+  saveState();
+  document.getElementById("error-drawer").classList.remove("show");
+  renderQuestions();
+}
+
+function toggleErrorDrawer() {
+  const drawer = document.getElementById("error-drawer");
+  drawer.classList.toggle("show");
+  if (drawer.classList.contains("show")) {
+    syncErrorContent();
+    drawer.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function syncErrorContent() {
+  const wrongList = QUESTIONS.filter(q => userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.ans);
+  const keys = ["A", "B", "C", "D"];
+  if (wrongList.length === 0) {
+    document.getElementById("error-content").value = "Hiện tại chưa có câu nào làm sai.";
+    return;
+  }
+  let md = `### Error Log — CTCH & Y Học Thể Thao S3.3 (30 Câu)\n\n`;
+  wrongList.forEach(q => {
+    const chosen = keys[userAnswers[q.id]];
+    const right = keys[q.ans];
+    md += `- **Câu ${q.id} [${getTopicTitle(q.topic)} - ${q.tag}]:** Chọn nhầm ${chosen} | Đáp án đúng ${right}\n`;
+    md += `  - Quy tắc: ${q.takeaway}\n`;
+  });
+  document.getElementById("error-content").value = md;
+}
+
+function copyErrorContent() {
+  const area = document.getElementById("error-content");
+  area.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(area.value).then(() => alert("Đã copy Error Log!"));
+  } else {
+    document.execCommand("copy");
+    alert("Đã copy Error Log!");
+  }
+}
+
+renderQuestions();
+</script>
+</body>
+</html>

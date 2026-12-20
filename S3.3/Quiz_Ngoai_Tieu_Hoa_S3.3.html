@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HMU S3.3 — Ngân Hàng Câu Hỏi Ca Lâm Sàng Ngoại Tiêu Hóa (Chuẩn Y Khoa A1/A6)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-sub: #64748b;
+      --brand: #0f766e;
+      --brand-hover: #0d9488;
+      --brand-light: #f0fdfa;
+      --border: #e2e8f0;
+      --border-dark: #cbd5e1;
+      --correct: #166534;
+      --correct-bg: #f0fdf4;
+      --correct-border: #86efac;
+      --wrong: #991b1b;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #fca5a5;
+      --tag-bg: #f1f5f9;
+      --table-border: #e2e8f0;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid #1e293b;
+    }
+    .top-nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-badge {
+      background: var(--brand);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .nav-stats {
+      display: flex;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+    .nav-stats span b { color: #f8fafc; }
+
+    .main-wrap {
+      max-width: 980px;
+      margin: 24px auto 80px;
+      padding: 0 16px;
+    }
+
+    .spec-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      box-shadow: var(--shadow);
+    }
+    .spec-banner h2 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .filter-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn-tab {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-tab:hover { background: #f1f5f9; color: var(--text-main); }
+    .btn-tab.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .btn-tool {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-tool:hover { background: #e2e8f0; }
+
+    .meter-wrap {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--brand);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Clinical Item Card */
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .item-index {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brand);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .item-tag {
+      font-size: 0.75rem;
+      background: var(--tag-bg);
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    .vignette {
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      border-left: 3px solid #94a3b8;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    .vignette b { color: #0f172a; }
+
+    .lead-in {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: background 0.1s, border-color 0.1s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-key {
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 22px;
+    }
+    .opt-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+      font-weight: 600;
+    }
+    .opt-btn.is-correct .opt-key { color: var(--correct); }
+    .opt-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+    .opt-btn.is-wrong .opt-key { color: var(--wrong); }
+
+    /* Explanation Architecture */
+    .exp-panel {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #f1f5f9;
+      display: none;
+    }
+    .exp-panel.show { display: block; }
+
+    .exp-alert {
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .exp-alert.ok { background: var(--correct-bg); border: 1px solid var(--correct-border); color: var(--correct); }
+    .exp-alert.fail { background: var(--wrong-bg); border: 1px solid var(--wrong-border); color: var(--wrong); }
+
+    .exp-section {
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .exp-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .exp-body { color: #334155; }
+
+    /* What-If Table */
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 0.85rem;
+    }
+    .matrix-table th, .matrix-table td {
+      border: 1px solid var(--table-border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .matrix-table th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .matrix-table tr:hover td { background: #fafafa; }
+
+    .takeaway-bar {
+      background: #eff6ff;
+      border-left: 3px solid #3b82f6;
+      padding: 10px 14px;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.86rem;
+      color: #1e3a8a;
+      margin-top: 12px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    /* Modal */
+    .modal-drawer {
+      background: var(--card);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 24px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .modal-drawer.show { display: block; }
+    .modal-drawer textarea {
+      width: 100%;
+      min-height: 140px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.84rem;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #f8fafc;
+      color: #0f172a;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="top-nav-inner">
+    <div class="nav-title">
+      <span>HMU S3.3 · Ngoại Tiêu Hóa</span>
+      <span class="nav-badge">Chuẩn A1 / A6</span>
+    </div>
+    <div class="nav-stats">
+      <span>Đã hoàn thành: <b id="stat-progress">0/30</b></span>
+      <span>Tỷ lệ chính xác: <b id="stat-rate">0%</b></span>
+    </div>
+  </div>
+</header>
+
+<main class="main-wrap">
+  <section class="spec-banner">
+    <h2>Hệ Thống Câu Hỏi Ca Lâm Sàng Định Dạng Chuyên Gia (Amboss/NBME Framework)</h2>
+    Mỗi câu hỏi được xây dựng theo ma trận 4 tầng: (1) Cơ chế bệnh sinh chính quy từ Giáo trình Ngoại HMU (2021) &amp; Guidelines; (2) Phân tích chi tiết phương án nhiễu; (3) <b>Bảng ma trận biến thể đề thi (What-If)</b> giúp chống hiện tượng đánh tráo dữ kiện; (4) Điểm chốt lâm sàng (Takeaway) nén 1 dòng phục vụ Error Log.
+  </section>
+
+  <div class="filter-bar">
+    <div class="filter-group" id="filter-container">
+      <button class="btn-tab active" data-topic="ALL">Tất cả (30)</button>
+      <button class="btn-tab" data-topic="VPM">VPM &amp; Thủng DD-TT (7)</button>
+      <button class="btn-tab" data-topic="VRT">Viêm Ruột Thừa (6)</button>
+      <button class="btn-tab" data-topic="TR">Tắc Ruột (6)</button>
+      <button class="btn-tab" data-topic="GANMAT">Gan &amp; Đường Mật (6)</button>
+      <button class="btn-tab" data-topic="CTB">Chấn Thương Bụng &amp; XHTH (5)</button>
+    </div>
+    <div>
+      <button class="btn-tool" onclick="toggleErrorDrawer()">Bảng Câu Sai (Error Log)</button>
+      <button class="btn-tool" onclick="resetAll()">Làm Lại</button>
+    </div>
+  </div>
+
+  <div class="meter-wrap"><div class="meter-fill" id="meter-fill"></div></div>
+
+  <div id="item-list"></div>
+
+  <div class="modal-drawer" id="error-drawer">
+    <h3 style="margin: 0 0 6px; font-size: 0.96rem; color: #0f172a;">Nhật Ký Câu Sai (Dán Trực Tiếp Vào Error_Log_S3.3_MCQ.md)</h3>
+    <p style="margin: 0 0 10px; font-size: 0.84rem; color: #64748b;">Hệ thống tự động đồng bộ các câu trả lời sai kèm quy tắc If → Then để ôn tập nhanh trước kỳ thi:</p>
+    <textarea id="error-content" readonly></textarea>
+    <div style="margin-top: 10px;">
+      <button class="btn-tool" onclick="copyErrorContent()">Copy Toàn Bộ</button>
+    </div>
+  </div>
+</main>
+
+<script>
+const QUESTIONS = [
+  // 1. VPM
+  {
+    id: 1, topic: "VPM", tag: "X-quang Âm Tính Giả",
+    vignette: "Bệnh nhân nam 52 tuổi, tiền sử viêm khớp mạn tính dùng NSAIDs không rõ loại nhiều tháng. Cách vào viện 2 giờ xuất hiện <b>đau thượng vị đột ngột dữ dội như dao đâm</b>, nằm im chống đau. Khám thực thể: <b>bụng cứng như gỗ</b>, mất vùng đục trước gan, huyết động ổn định. X-quang ngực thẳng tư thế đứng: không quan sát thấy liềm hơi dưới vòm hoành hai bên.",
+    leadIn: "Nhận định và hướng xử trí nào sau đây là CHÍNH XÁC NHẤT?",
+    options: [
+      "Loại trừ chẩn đoán thủng tạng rỗng; chuyển sang điều trị nội khoa",
+      "Không loại trừ thủng tạng rỗng; chụp CT-Scanner ổ bụng hoặc chỉ định mổ cấp cứu dựa trên lâm sàng",
+      "Chỉ định cho bệnh nhân uống thuốc cản quang tan trong nước để chụp dạ dày cấp cứu ngay",
+      "Tiêm thuốc giảm đau Morphin giải quyết cơn đau rồi thăm khám lại sau 6 giờ"
+    ],
+    ans: 1,
+    evidence: "Theo <em>Bệnh học Ngoại Y4 HMU (2021)</em>, khoảng <strong>15–20% ca thủng ổ loét dạ dày - tá tràng không xuất hiện liềm hơi</strong> trên X-quang đứng (do đến sớm, lỗ thủng nhỏ được mạc nối bít, hoặc dạ dày rỗng không có hơi). Khi lâm sàng có dấu hiệu kinh điển 'bụng cứng như gỗ + mất vùng đục trước gan', giá trị chẩn đoán thủng tạng rỗng là rất cao, không được dùng kết quả X-quang âm tính để loại trừ.",
+    distractors: [
+      { key: "A", reason: "Sai. X-quang có tỷ lệ âm tính giả tới 20%, loại trừ sớm sẽ dẫn tới viêm phúc mạc toàn thể muộn." },
+      { key: "C", reason: "Sai. Bệnh nhân có dấu hiệu co cứng rõ, chụp dạ dày cản quang không cần thiết và làm chậm trễ thời gian phẫu thuật." },
+      { key: "D", reason: "Sai. Chống chỉ định dùng thuốc giảm đau nhóm opioid trước khi xác lập chỉ định ngoại khoa vì làm che lấp phản ứng phúc mạc." }
+    ],
+    whatIf: [
+      { cond: "Lâm sàng bụng mềm, đau nhẹ, X-quang không có hơi nhưng nghi ngờ thủng bít", action: "Chụp CT-Scanner ổ bụng có uống thuốc cản quang tan trong nước", note: "Tìm rò thuốc cản quang hoặc bóng khí tự do khu trú nhỏ ngoài ống tiêu hóa." },
+      { cond: "Bệnh nhân già yếu, suy kiệt nặng không đứng được để chụp X-quang thẳng", action: "Chụp X-quang bụng nằm nghiêng trái tia đi ngang (Left lateral decubitus)", note: "Tìm dải khí nằm giữa bờ gan và thành bụng bên phải." }
+    ],
+    takeaway: "[Thủng DD-TT] Lâm sàng cứng như gỗ ➔ Không bao giờ dùng X-quang âm tính (20% âm tính giả) để loại trừ."
+  },
+
+  {
+    id: 2, topic: "VPM", tag: "Hội Chứng Valentino",
+    vignette: "Bệnh nhân nam 30 tuổi vào viện vì đau bụng giờ thứ 4. Lúc đầu đau đột ngột dữ dội vùng thượng vị, sau đó dịu đi ở thượng vị nhưng <b>đau tăng dần và khu trú rõ ở hố chậu phải (HCP)</b>. Khám lúc vào viện: Mạch 96 l/ph, nhiệt độ 37.3°C, ấn đau chói và có phản ứng thành bụng rõ rệt tại HCP, thượng vị chỉ ấn tức nhẹ.",
+    leadIn: "Cơ chế giải phẫu bệnh học nào giải thích hiện tượng đau khu trú tại hố chậu phải ở bệnh nhân này (Hội chứng Valentino)?",
+    options: [
+      "Viêm ruột thừa cấp thứ phát do vi khuẩn từ tá tràng trào ngược lòng ruột",
+      "Dịch vị và acid chảy dọc theo rãnh thành đại tràng phải xuống đọng ở hố chậu phải",
+      "Ruột thừa nằm lạc chỗ ở vị trí dưới gan cạnh hành tá tràng",
+      "Phản xạ thần kinh tạng quy chiếu qua đám rối thần kinh dương"
+    ],
+    ans: 1,
+    evidence: "Lỗ thủng ở mặt trước hành tá tràng giải phóng dịch acid dạ dày. Dịch này theo trọng lực chảy qua ngách dưới gan, di chuyển dọc theo <strong>rãnh thành đại tràng phải (right paracolic gutter)</strong> và đọng lại ở hố chậu phải, gây kích thích phúc mạc khu trú tại đây (Hội chứng Valentino).",
+    distractors: [
+      { key: "A", reason: "Sai. Ruột thừa hoàn toàn bình thường, không có tình trạng vi khuẩn di chuyển ngược lòng ruột." },
+      { key: "C", reason: "Sai. Ruột thừa vẫn nằm đúng vị trí hố chậu phải." },
+      { key: "D", reason: "Sai. Đây là kích thích hóa học trực tiếp lên lá phúc mạc thành ở HCP, không phải đau quy chiếu thần kinh thuần túy." }
+    ],
+    whatIf: [
+      { cond: "Cơn đau bắt đầu âm ỉ thượng vị, sau 6–12h mới chuyển xuống HCP kèm sốt 38°C, không đau đột ngột", action: "Chẩn đoán Viêm ruột thừa cấp thể điển hình", note: "Khởi phát âm ỉ từ từ khác biệt với khởi phát dữ dội như dao đâm của thủng ổ loét." }
+    ],
+    takeaway: "[Valentino] Thủng tá tràng chảy dịch theo rãnh đại tràng phải xuống HCP ➔ Cần khai thác kỹ vị trí khởi phát đầu tiên."
+  },
+
+  {
+    id: 3, topic: "VPM", tag: "Nguyên Tắc Sinh Thiết Ung Thư",
+    vignette: "Trong phẫu thuật nội soi cấp cứu cho bệnh nhân nam 56 tuổi bị thủng ổ loét tạng rỗng giờ thứ 6, phẫu thuật viên ghi nhận lỗ thủng kích thước 1.2 cm nằm ở <b>bờ cong nhỏ vùng hang vị dạ dày</b>, bờ lỗ thủng dày và hơi chai sượng.",
+    leadIn: "Nguyên tắc xử trí BẮT BUỘC đối với tổn thương này trong cuộc mổ là gì?",
+    options: [
+      "Khâu kín lỗ thủng đơn thuần kèm đắp mạc nối lớn theo kỹ thuật Graham",
+      "Cắt 2/3 dạ dày cấp cứu trong mọi trường hợp",
+      "Cắt lọc mép lỗ thủng làm sinh thiết tức thì / mô bệnh học để loại trừ ung thư dạ dày thể loét thủng",
+      "Đặt ống dẫn lưu qua lỗ thủng ra ngoài thành bụng (dẫn lưu Kehr)"
+    ],
+    ans: 2,
+    evidence: "Theo tài liệu <em>Bệnh học Ngoại Sau Đại học HMU</em>, khoảng <strong>10–15% ổ loét thủng tại dạ dày</strong> (đặc biệt bờ cong nhỏ, hang vị ở người > 40 tuổi) là ung thư dạ dày thể loét thủng. Do đó, nguyên tắc bắt buộc khi khâu lỗ thủng dạ dày là <strong>phải sinh thiết bờ ổ loét</strong>.",
+    distractors: [
+      { key: "A", reason: "Sai. Khâu đơn thuần không sinh thiết chỉ áp dụng cho ổ loét hành tá tràng (vốn lành tính)." },
+      { key: "B", reason: "Sai. Cắt dạ dày cấp cứu làm tăng tỷ lệ tử vong trong tình trạng viêm phúc mạc, chỉ định hạn chế." },
+      { key: "D", reason: "Sai. Ống Kehr dùng cho đường mật, không đặt qua lỗ thủng dạ dày." }
+    ],
+    whatIf: [
+      { cond: "Lỗ thủng nằm ở mặt trước hành tá tràng, kích thước 0.5 cm, bờ mềm mại", action: "Khâu lỗ thủng + đắp mạc nối Graham (không cần sinh thiết)", note: "Loét hành tá tràng hầu như 99% là tổn thương lành tính." },
+      { cond: "Lỗ thủng dạ dày quá lớn > 3 cm xơ chai không thể khâu kín, huyết động ổn định", action: "Chỉ định cắt đoạn dạ dày cấp cứu", note: "Khâu sẽ gây bục xì rò sau mổ." }
+    ],
+    takeaway: "[Thủng DD-TT] Lỗ thủng DẠ DÀY = Bắt buộc sinh thiết bờ ổ loét; Lỗ thủng TÁ TRÀNG = Khâu + Đắp mạc nối Graham."
+  },
+
+  {
+    id: 4, topic: "VPM", tag: "Phân Loại VPM Nguyên Phát vs Thứ Phát",
+    vignette: "Bệnh nhân nam 58 tuổi, tiền sử xơ gan mất bù do rượu (Child-Pugh C), cổ trướng tự do lượng nhiều. Vào viện vì sốt 38.8°C, đau tức âm ỉ khắp bụng, bụng chướng căng, ấn tức lan tỏa nhưng không có co cứng thành bụng. Chọc dò dịch cổ trướng: <b>Bạch cầu đa nhân trung tính (PMN) = 380 tế bào/mm³</b>. X-quang ngực thẳng: không có liềm hơi.",
+    leadIn: "Chẩn đoán xác định và phương pháp điều trị phù hợp nhất cho bệnh nhân này là gì?",
+    options: [
+      "Viêm phúc mạc thứ phát ➔ Chỉ định mổ mở thám sát ổ bụng cấp cứu",
+      "Viêm phúc mạc nguyên phát (Nhiễm trùng dịch báng tự phát - SBP) ➔ Điều trị nội khoa bằng kháng sinh tĩnh mạch",
+      "Viêm phúc mạc tam phát ➔ Chỉ định lọc máu liên tục và thay huyết tương",
+      "Thủng tạng rỗng thể bít ➔ Đặt sonde dạ dày và phẫu thuật nội soi thám sát"
+    ],
+    ans: 1,
+    evidence: "<strong>Viêm phúc mạc nguyên phát (Spontaneous Bacterial Peritonitis - SBP)</strong> xảy ra ở bệnh nhân xơ gan cổ trướng không có thủng tạng rỗng trong ổ bụng. Tiêu chuẩn chẩn đoán: <strong>PMN dịch báng &ge; 250 tế bào/mm³</strong>. Điều trị chuẩn mực là <strong>nội khoa với kháng sinh tĩnh mạch</strong> (Cephalosporin thế hệ 3 như Cefotaxime/Ceftriaxone). Phẫu thuật trên bệnh nhân xơ gan Child C có nguy cơ tử vong chu phẫu cực kỳ cao.",
+    distractors: [
+      { key: "A, D", reason: "Sai. Không có tổn thương tạng rỗng, phẫu thuật là chống chỉ định." },
+      { key: "C", reason: "Sai. VPM tam phát chỉ xảy ra sau mổ điều trị VPM thứ phát thất bại." }
+    ],
+    whatIf: [
+      { cond: "Bệnh nhân xơ gan cổ trướng nhưng X-quang có liềm hơi hoặc dịch chọc dò ra thức ăn / đa vi khuẩn", action: "Chẩn đoán Viêm phúc mạc thứ phát trên nền xơ gan ➔ Cần hội chẩn phẫu thuật cấp cứu", note: "Phải phân biệt rạch ròi giữa SBP (đơn vi khuẩn) và thủng tạng phối hợp." }
+    ],
+    takeaway: "[Xơ gan + SBP] PMN dịch báng ≥ 250/mm³ + Không có liềm hơi ➔ Điều trị NỘI KHOA bằng kháng sinh, tuyệt đối không mổ."
+  },
+
+  {
+    id: 5, topic: "VPM", tag: "Diễn Biến Sinh Lý Giờ Đầu (Case CBA5)",
+    vignette: "Bệnh nhân nam 44 tuổi (Case 1 trong CBA5), khởi phát đau bụng thượng vị đột ngột cách vào viện 30 phút. Khám lúc vào viện: tỉnh táo, huyết động ổn định, <b>nhiệt độ 36.8°C (không sốt)</b>, phản ứng thành bụng thượng vị và hạ sườn phải. Xét nghiệm công thức máu: <b>Bạch cầu 17.5 K/uL, tỷ lệ Neutrophil 75.5%</b>. X-quang: có liềm hơi dưới vòm hoành phải.",
+    leadIn: "Giai đoạn bệnh sinh hiện tại và cơ chế giải thích việc số lượng bạch cầu tăng cao dù bệnh nhân chưa có sốt là gì?",
+    options: [
+      "Viêm phúc mạc nhiễm khuẩn toàn phát; bạch cầu tăng do vi khuẩn xâm nhập dòng máu",
+      "Viêm phúc mạc hóa học cấp tính; bạch cầu tăng do phản ứng stress cấp và đáp ứng viêm cấp màng bụng",
+      "Viêm phúc mạc khu trú giai đoạn muộn; bạch cầu tăng do hoại tử thành ruột",
+      "Viêm phúc mạc tam phát; bạch cầu tăng do phản ứng miễn dịch dị ứng thuốc"
+    ],
+    ans: 1,
+    evidence: "Trong <strong>6–12 giờ đầu</strong> sau thủng ổ loét dạ dày - tá tràng, dịch acid vô khuẩn tràn vào khoang màng bụng gây <strong>Viêm phúc mạc hóa học</strong>. Bạch cầu tăng vọt sớm (17.5 K/uL) do hiện tượng huy động nhanh bạch cầu từ khoang dự trữ thành mạch (marginated pool) dưới tác động của catecholamine/stress cấp tính và phản ứng viêm tại chỗ, chưa phải do nhiễm trùng vi khuẩn toàn thân.",
+    distractors: [
+      { key: "A", reason: "Sai. Giai đoạn nhiễm khuẩn chỉ xuất hiện sau 12–24 giờ khi vi khuẩn đường ruột phát triển." },
+      { key: "C, D", reason: "Sai. Mới khởi phát 30 phút không thể là giai đoạn muộn hay tam phát." }
+    ],
+    whatIf: [
+      { cond: "Thời gian đến viện là 36 giờ, sốt 39°C, bụng chướng, huyết áp 85/50 mmHg", action: "Chẩn đoán Viêm phúc mạc nhiễm khuẩn giai đoạn muộn có sốc nhiễm khuẩn", note: "Cần hồi sức dịch tinh thể + kháng sinh phổ rộng trước và trong mổ." }
+    ],
+    takeaway: "[Thủng DD-TT < 6h] Viêm phúc mạc hóa học ➔ Chưa sốt nhưng bạch cầu tăng cao do phản ứng stress cấp."
+  },
+
+  {
+    id: 6, topic: "VPM", tag: "Thăm Trực Tràng",
+    vignette: "Thực hiện thăm khám trực tràng (Toucher rectal) trên bệnh nhân nghi ngờ có hội chứng viêm phúc mạc toàn thể.",
+    leadIn: "Dấu hiệu thực thể có giá trị đặc hiệu nhất gợi ý tình trạng đọng dịch/mủ tại khoang phúc mạc thấp là gì?",
+    options: [
+      "Trương lực cơ thắt hậu môn nhão, có máu đỏ theo găng khám",
+      "Túi cùng Douglas phồng căng và bệnh nhân đau chói ('Tiếng kêu Douglas')",
+      "Sờ thấy khối u cứng sần sùi tại thành trước trực tràng",
+      "Lòng bóng trực tràng rỗng hoàn toàn, không có phân"
+    ],
+    ans: 1,
+    evidence: "Túi cùng Douglas là vị trí giải phẫu thấp nhất của khoang phúc mạc ở cả hai giới khi đứng hoặc nằm đầu cao. Khi viêm phúc mạc toàn thể, dịch viêm, dịch tiêu hóa và mủ theo trọng lực lắng đọng tại đây, gây phù nề phồng căng và đau chói khi thăm khám ngón tay qua thành trước trực tràng (dấu hiệu <strong>Tiếng kêu Douglas</strong>).",
+    distractors: [
+      { key: "A", reason: "Sai. Gợi ý xuất huyết tiêu hóa dưới hoặc chấn thương tầng sinh môn." },
+      { key: "C", reason: "Sai. Gợi ý khối u nguyên phát trực tràng hoặc di căn lá phúc mạc (gờ Blumer)." },
+      { key: "D", reason: "Sai. Bóng trực tràng rỗng là dấu hiệu gián tiếp của liệt ruột/tắc ruột, không đặc hiệu cho VPM." }
+    ],
+    whatIf: [
+      { cond: "Bệnh nhân nữ trẻ tuổi, trễ kinh, đau bụng hạ vị đột ngột, khám túi cùng Douglas phồng đau kèm tụt HA", action: "Nghĩ ngay tới Chửa ngoài tử cung vỡ ngập máu ổ bụng", note: "Dịch đọng ở Douglas lúc này là máu tươi và máu cục." }
+    ],
+    takeaway: "[VPM] Thăm trực tràng: Túi cùng Douglas phồng căng và đau chói (Tiếng kêu Douglas) ➔ Dịch/mủ đọng vùng thấp."
+  },
+
+  {
+    id: 7, topic: "VPM", tag: "Hồi Sức Tiền Phẫu",
+    vignette: "Bệnh nhân nam 40 tuổi vào viện giờ thứ 3 của thủng ổ loét hành tá tràng, mạch 88 l/ph, HA 120/80 mmHg, bụng cứng như gỗ.",
+    leadIn: "Trong các can thiệp tiền phẫu tại phòng cấp cứu, biện pháp nào đóng vai trò QUYẾT ĐỊNH giúp ngừng dẫn dịch acid tiếp tục tràn vào khoang phúc mạc?",
+    options: [
+      "Thụt tháo sạch đại tràng bằng dung dịch muối sinh lý",
+      "Đặt ống thông dạ dày (sonde dạ dày) hút liên tục và nhịn ăn hoàn toàn",
+      "Chọc hút dịch ổ bụng tháo bớt dịch acid",
+      "Cho bệnh nhân uống dung dịch trung hòa acid (Antacid)"
+    ],
+    ans: 1,
+    evidence: "Đặt <strong>ống thông dạ dày hút liên tục</strong> làm xẹp lòng dạ dày, giảm áp lực trong lòng tạng rỗng và hút liên tục dịch vị tiết ra, cắt đứt nguồn dịch acid trào qua lỗ thủng vào ổ bụng.",
+    distractors: [
+      { key: "A", reason: "Sai. Thụt tháo kích thích nhu động ruột làm dịch lan rộng hơn (chống chỉ định tuyệt đối)." },
+      { key: "C", reason: "Sai. Không giải quyết được nguồn sinh dịch từ dạ dày." },
+      { key: "D", reason: "Sai. Bệnh nhân bụng ngoại khoa nhịn ăn uống tuyệt đối." }
+    ],
+    whatIf: [
+      { cond: "Bệnh nhân có chỉ định điều trị bảo tồn không mổ (Phương pháp Taylor) khi lỗ thủng tự bít", action: "Hút sonde dạ dày liên tục tối thiểu 3–5 ngày + Kháng sinh TM + PPI liều cao", note: "Chỉ áp dụng khi đến rất sớm, không có hội chứng viêm phúc mạc toàn thể." }
+    ],
+    takeaway: "[Tiền phẫu VPM] Nhịn ăn + Sonde dạ dày hút liên tục ➔ Giảm áp lực và ngăn dịch tiếp tục tràn vào ổ bụng."
+  },
+
+  // 2. VIÊM RUỘT THỪA
+  {
+    id: 8, topic: "VRT", tag: "Đám Quánh Ruột Thừa — Chống Chỉ Định Mổ",
+    vignette: "Bệnh nhân nữ 35 tuổi đau âm ỉ hố chậu phải ngày thứ 6, sốt nhẹ 37.6°C. Khám thực thể: toàn trạng ổn định, sờ thấy một <b>mảng cứng chắc tại hố chậu phải kích thước 5x6 cm, ranh giới không rõ rệt</b>, ấn tức nhẹ, không có phản ứng thành bụng hay co cứng. Siêu âm ổ bụng: hình ảnh các quai ruột và mạc nối lớn dính bọc quanh ruột thừa, <b>không thấy ổ dịch tụ khu trú</b>.",
+    leadIn: "Chẩn đoán xác định và thái độ điều trị ĐÚNG ĐẮN NHẤT cho trường hợp này là gì?",
+    options: [
+      "Áp xe ruột thừa ➔ Chọc hút dẫn lưu mủ dưới hướng dẫn của siêu âm",
+      "Đám quánh ruột thừa ➔ Điều trị nội khoa bằng kháng sinh, theo dõi sát, KHÔNG mổ cấp cứu",
+      "Đám quánh ruột thừa ➔ Phẫu thuật nội soi cắt ruột thừa ngay để phòng vỡ",
+      "Viêm ruột thừa vỡ gây viêm phúc mạc ➔ Mổ mở đường trắng giữa cấp cứu"
+    ],
+    ans: 1,
+    evidence: "<strong>Đám quánh ruột thừa (Appendiceal phlegmon)</strong> hình thành khi phản ứng mạc nối lớn và các quai ruột bọc kín ruột thừa viêm. Đặc điểm lâm sàng: mảng cứng <strong>ranh giới không rõ</strong>, ít đau, không có phản ứng thành bụng, siêu âm chưa hóa mủ. <strong>Nguyên tắc vàng:</strong> Điều trị bảo tồn bằng kháng sinh; tuyệt đối không phẫu thuật cấp cứu vì bóc tách sẽ làm rách ruột non gây rò tiêu hóa và lan tràn nhiễm khuẩn.",
+    distractors: [
+      { key: "A", reason: "Sai. Áp xe ruột thừa phải có ổ dịch mủ khu trú trên siêu âm và lâm sàng đau chói, ranh giới rõ." },
+      { key: "C", reason: "Sai. Chống chỉ định mổ khi đang là đám quánh (chỉ xét cắt ruột thừa nguội sau 3–6 tháng)." },
+      { key: "D", reason: "Sai. Bệnh nhân không có biểu hiện viêm phúc mạc toàn thể." }
+    ],
+    whatIf: [
+      { cond: "Bệnh nhân xuất hiện sốt cao dao động 39°C, khối HCP mềm dần, ấn ĐAU CHÓI, siêu âm có ổ dịch 4 cm", action: "Chẩn đoán Áp xe ruột thừa ➔ Dẫn lưu mủ dưới siêu âm + Kháng sinh", note: "Đám quánh đã tiến triển hóa mủ thành ổ áp xe." },
+      { cond: "Trong quá trình theo dõi đám quánh, bệnh nhân đột ngột đau dữ dội khắp bụng, co cứng bụng", action: "Chẩn đoán VPM toàn thể thì hai do vỡ áp xe/đám quánh ➔ Mổ cấp cứu ngay", note: "Hàng rào bảo vệ bị vỡ giải phóng mủ vào ổ bụng." }
+    ],
+    takeaway: "[Đám quánh VRT] Khối bờ không rõ, không dịch ➔ Điều trị NỘI KHOA bằng kháng sinh, cấm mổ cấp cứu."
+  },
+
+  {
+    id: 9, topic: "VRT", tag: "Dẫn Lưu Áp Xe Ruột Thừa",
+    vignette: "Bệnh nhân nam 28 tuổi đau hố chậu phải ngày thứ 5, sốt cao dao động 39°C. Khám hố chậu phải sờ thấy một khối gồ kích thước 4x5 cm, <b>ranh giới rõ rệt, ấn rất đau (đau chói)</b>, thành bụng vùng này hơi nề đỏ. Siêu âm: ổ dịch lợn cợn không đồng nhất có vách kích thước 45 mm vùng hố chậu phải.",
+    leadIn: "Phương pháp can thiệp ưu tiên hàng đầu hiện nay đối với bệnh nhân này là gì?",
+    options: [
+      "Chọc hút / Dẫn lưu ổ áp xe qua da dưới hướng dẫn của siêu âm kết hợp kháng sinh phổ rộng",
+      "Điều trị kháng sinh đơn thuần và theo dõi như đám quánh ruột thừa",
+      "Phẫu thuật nội soi đi vào giữa ổ bụng bóc tách tìm ruột thừa cắt bỏ",
+      "Cho bệnh nhân xuất viện và hẹn khám lại sau 3 tháng"
+    ],
+    ans: 0,
+    evidence: "Khi ruột thừa viêm biến chứng thành <strong>Áp xe ruột thừa</strong> (ranh giới rõ, sốt dao động, đau chói, siêu âm có ổ tụ mủ), chỉ định chuẩn mực hiện nay là <strong>chọc hút/dẫn lưu mủ ngoài phúc mạc dưới hướng dẫn của siêu âm</strong> phối hợp kháng sinh toàn thân. Phương pháp này tránh làm vỡ ổ mủ vào khoang phúc mạc tự do.",
+    distractors: [
+      { key: "B", reason: "Sai. Ổ mủ 45 mm khó tự tiêu bằng kháng sinh đơn thuần." },
+      { key: "C", reason: "Sai. Bóc tách ổ áp xe qua đường nội soi tự do dễ gây thủng các quai ruột dính và phát tán mủ toàn ổ bụng." }
+    ],
+    whatIf: [
+      { cond: "Ổ áp xe kích thước nhỏ < 3 cm, toàn trạng ổn định, đáp ứng tốt với kháng sinh ban đầu", action: "Có thể theo dõi điều trị nội khoa bảo tồn trước bằng kháng sinh tĩnh mạch", note: "Nhiều trường hợp áp xe nhỏ tự thoái triển mà không cần chọc dẫn lưu." }
+    ],
+    takeaway: "[Áp xe VRT] Khối bờ rõ, đau chói, siêu âm có mủ ➔ Dẫn lưu qua da dưới siêu âm + Kháng sinh TM."
+  },
+
+  {
+    id: 10, topic: "VRT", tag: "Nghiệm Pháp Khám",
+    vignette: "Bác sĩ tiến hành thăm khám bệnh nhân nghi ngờ viêm ruột thừa cấp. Khi bác sĩ dùng lòng bàn tay ấn sâu từ từ vào vùng hố chậu trái rồi dồn hơi ngược chiều khung đại tràng sang phải, bệnh nhân kêu đau tăng chói tại hố chậu phải.",
+    leadIn: "Nghiệm pháp lâm sàng vừa thực hiện có tên gọi là gì?",
+    options: [
+      "Dấu hiệu cơ bịt (Obturator sign)",
+      "Dấu hiệu cơ thắt lưng chậu (Psoas sign)",
+      "Dấu hiệu Rovsing",
+      "Dấu hiệu Murphy"
+    ],
+    ans: 2,
+    evidence: "<strong>Dấu hiệu Rovsing (+)</strong>: Ép đại tràng góc lách và đại tràng xuống làm tăng áp lực cột hơi dồn về đại tràng lên và manh tràng, làm căng giãn manh tràng gián tiếp gây đau tại ruột thừa viêm ở HCP.",
+    distractors: [
+      { key: "A", reason: "Sai. Dấu hiệu cơ bịt thực hiện bằng cách gập đùi phải và xoay trong khớp háng (gợi ý ruột thừa tiểu khung)." },
+      { key: "B", reason: "Sai. Dấu hiệu Psoas thực hiện bằng cách duỗi thẳng đùi phải ra sau (gợi ý ruột thừa sau manh tràng)." },
+      { key: "D", reason: "Sai. Murphy dùng khám túi mật." }
+    ],
+    whatIf: [
+      { cond: "Bệnh nhân nằm nghiêng sang trái, bác sĩ duỗi tối đa đùi phải ra sau thấy đau tăng chói ở hố thắt lưng phải", action: "Ghi nhận Dấu hiệu Psoas (+) ➔ Gợi ý Viêm ruột thừa sau manh tràng", note: "Cơ thắt lưng chậu co cọ sát vào ruột thừa viêm nằm phía sau." }
+    ],
+    takeaway: "[Khám VRT] Ấn HCT đau HCP = Rovsing; Duỗi đùi đau = Psoas (sau manh tràng); Xoay trong đùi = Cơ bịt (tiểu khung)."
+  },
+
+  {
+    id: 11, topic: "VRT", tag: "Ruột Thừa Thể Tiểu Khung",
+    vignette: "Bệnh nhân nữ 24 tuổi vào viện vì đau âm ỉ vùng hạ vị 24 giờ qua, kèm theo triệu chứng <b>tiểu buốt, tiểu rắt và mót rặn đi ngoài phân lỏng 3 lần</b>. Nhiệt độ 38.1°C. Khám thành bụng: vùng hố chậu phải ấn chỉ tức nhẹ, không có phản ứng thành bụng rõ rệt.",
+    leadIn: "Động tác thăm khám lâm sàng nào đóng vai trò QUYẾT ĐỊNH giúp chẩn đoán Viêm ruột thừa thể tiểu khung?",
+    options: [
+      "Thực hiện nghiệm pháp Murphy",
+      "Thăm trực tràng / âm đạo tìm điểm đau chói tại thành phải trực tràng hoặc túi cùng Douglas",
+      "Gõ tìm mất vùng đục trước gan",
+      "Soi bàng quang cấp cứu"
+    ],
+    ans: 1,
+    evidence: "Ở thể <strong>Viêm ruột thừa tiểu khung</strong>, ruột thừa nằm thõng xuống khoang chậu kích thích cơ quan lân cận (gây hội chứng bàng quang: tiểu buốt/rắt; hội chứng trực tràng: mót rặn/phân lỏng). Do cách xa thành bụng trước nên khám bụng rất nghèo nàn. Động tác quyết định là <strong>thăm trực tràng/âm đạo</strong> sẽ thấy thành bên phải trực tràng phù nề và ấn đau chói.",
+    distractors: [
+      { key: "A, C", reason: "Sai. Không liên quan tới vùng hạ vị và tiểu khung." },
+      { key: "D", reason: "Sai. Xâm lấn không cần thiết và dễ nhầm với viêm bàng quang cấp." }
+    ],
+    whatIf: [
+      { cond: "Bệnh nhân nữ trẻ đau hạ vị có trễ kinh 2 tuần, ra máu âm đạo ít màu nâu đen", action: "Bắt buộc xét nghiệm Beta-hCG và siêu âm đầu dò âm đạo", note: "Loại trừ Chửa ngoài tử cung vỡ (chẩn đoán phân biệt số 1 ở nữ tuổi sinh đẻ)." }
+    ],
+    takeaway: "[VRT Tiểu khung] Đau hạ vị + Rối loạn tiểu tiện/đại tiện + Khám bụng bình thường ➔ Thăm trực tràng/âm đạo."
+  },
+
+  {
+    id: 12, topic: "VRT", tag: "Thang Điểm Alvarado",
+    vignette: "Trong hệ thống tính điểm Alvarado (MANTRELS) dùng để lượng giá khả năng viêm ruột thừa cấp (tổng điểm tối đa là 10 điểm).",
+    leadIn: "Hai tiêu chí nào sau đây có trọng số là 2 ĐIỂM mỗi tiêu chí?",
+    options: [
+      "Đau chuyển vùng hố chậu phải và Chán ăn",
+      "Ấn đau hố chậu phải (Tenderness in RLQ) và Tăng số lượng bạch cầu (> 10.000/mm³)",
+      "Phản ứng thành bụng dội ngược (Rebound tenderness) và Sốt > 37.3°C",
+      "Buồn nôn/nôn và Tăng tỷ lệ bạch cầu đa nhân trung tính (Neutrophil > 75%)"
+    ],
+    ans: 1,
+    evidence: "Trong thang điểm Alvarado: <strong>M</strong>igration (1) + <strong>A</strong>norexia (1) + <strong>N</strong>ausea (1) + <strong>T</strong>enderness in RLQ (<strong>2 điểm</strong>) + <strong>R</strong>ebound (1) + <strong>E</strong>levated temp (1) + <strong>L</strong>eukocytosis (<strong>2 điểm</strong>) + <strong>S</strong>hift left (1). Chỉ có <strong>Ấn đau HCP (T)</strong> và <strong>Bạch cầu tăng (L)</strong> có trọng số 2 điểm.",
+    distractors: [
+      { key: "A, C, D", reason: "Sai. Các tiêu chí này đều chỉ có trọng số là 1 điểm." }
+    ],
+    whatIf: [
+      { cond: "Bệnh nhân có điểm Alvarado = 8 điểm", action: "Khả năng chẩn đoán VRT rất cao (&ge; 7 điểm) ➔ Chỉ định phẫu thuật", note: "Nếu điểm 5–6 là nghi ngờ cần làm thêm chẩn đoán hình ảnh (CT/Siêu âm); 1–4 điểm ít nghĩ tới VRT." }
+    ],
+    takeaway: "[Alvarado] T (Ấn đau HCP) = 2 điểm, L (Bạch cầu > 10 G/L) = 2 điểm, các mục khác = 1 điểm. Tổng ≥ 7 = Mổ."
+  },
+
+  {
+    id: 13, topic: "VRT", tag: "Tiêu Chuẩn Điều Trị VRT Cấp",
+    vignette: "Bệnh nhân nam 68 tuổi, tiền sử đái tháo đường tuýp 2, vào viện vì đau hố chậu phải 36 giờ, sốt 38.4°C. Siêu âm: ruột thừa đường kính ngang 11 mm, thành dày 3.5 mm, đè ép đầu dò không xẹp, có dịch mỏng quanh ruột thừa. Huyết động ổn định.",
+    leadIn: "Phương pháp điều trị chuẩn mực được khuyến cáo hàng đầu hiện nay là gì?",
+    options: [
+      "Điều trị nội khoa bằng kháng sinh phổ rộng đơn thuần",
+      "Phẫu thuật nội soi cắt ruột thừa",
+      "Mổ mở đường trắng giữa trên dưới rốn",
+      "Chọc hút dịch quanh ruột thừa qua da"
+    ],
+    ans: 1,
+    evidence: "<strong>Phẫu thuật nội soi cắt ruột thừa</strong> là tiêu chuẩn vàng trong điều trị viêm ruột thừa cấp: giảm đau sau mổ, giảm đáng kể tỷ lệ nhiễm trùng vết mổ (đặc biệt quan trọng ở bệnh nhân đái tháo đường/người cao tuổi), hồi phục vận động sớm và cho phép thám sát toàn diện ổ phúc mạc.",
+    distractors: [
+      { key: "A", reason: "Sai. Điều trị kháng sinh đơn thuần có tỷ lệ tái phát 30–40% và nguy cơ thủng cao ở người già tiểu đường." },
+      { key: "C", reason: "Sai. Mổ mở đường giữa chỉ dùng khi VPM toàn thể muộn có sốc hoặc nghi ngờ bệnh lý phối hợp phức tạp." }
+    ],
+    whatIf: [
+      { cond: "Tiêu chuẩn chẩn đoán Viêm ruột thừa cấp trên hình ảnh Siêu âm bụng", action: "Đường kính ngoài ruột thừa > 6 mm, thành > 3 mm, đè ép không xẹp, thâm nhiễm mỡ", note: "Đè không xẹp là dấu hiệu chứng minh áp lực trong lòng ruột thừa tăng cao do ứ trệ." }
+    ],
+    takeaway: "[VRT Cấp] Phẫu thuật nội soi cắt ruột thừa là tiêu chuẩn vàng; Siêu âm: đường kính > 6mm + đè không xẹp."
+  },
+
+  // 3. TẮC RUỘT
+  {
+    id: 14, topic: "TR", tag: "Tắc Ruột Thắt Nghẹt",
+    vignette: "Bệnh nhân nam 62 tuổi, tiền sử mổ mở cắt ruột thừa 10 năm trước. Vào viện vì đau bụng quanh rốn từng cơn, nôn dịch tiêu hóa, bí trung đại tiện 8 giờ. Hiện tại ở giờ thứ 12: Bệnh nhân chuyển sang <b>đau bụng dữ dội liên tục không thành cơn</b>, sốt 38.5°C, mạch 118 l/ph, ấn bụng có phản ứng thành bụng rõ rệt tại vùng cạnh rốn phải. Bạch cầu máu: 16.8 K/uL.",
+    leadIn: "Hiện tượng bệnh lý nguy hiểm nào đang diễn ra và chỉ định xử trí bắt buộc là gì?",
+    options: [
+      "Tắc ruột cơ học đơn thuần do dây dính ➔ Đặt sonde dạ dày và tiếp tục theo dõi bảo tồn 48 giờ",
+      "Tắc ruột thắt nghẹt gây thiếu máu hoại tử ruột ➔ Hồi sức tích cực và phẫu thuật cấp cứu ngay",
+      "Liệt ruột cơ năng sau dùng thuốc ➔ Tiêm thuốc tăng co bóp nhu động ruột",
+      "Bán tắc ruột do u đại tràng ➔ Chuẩn bị đại tràng và mổ phiên sau 3 ngày"
+    ],
+    ans: 1,
+    evidence: "Dấu hiệu cảnh báo <strong>Tắc ruột thắt nghẹt (Strangulated obstruction)</strong>: (1) Cơn đau chuyển từ ngắt quãng sang <strong>đau liên tục dữ dội</strong>; (2) Có dấu hiệu nhiễm trùng toàn thân: <strong>sốt, mạch nhanh</strong>; (3) Khám bụng có <strong>phản ứng thành bụng hoặc co cứng khu trú</strong>; (4) <strong>Bạch cầu tăng cao</strong>. Đây là bằng chứng mạc treo ruột bị nghẹt gây thiếu máu và hoại tử thành ruột -> Bắt buộc mổ cấp cứu.",
+    distractors: [
+      { key: "A", reason: "Sai. Theo dõi bảo tồn chỉ áp dụng cho tắc ruột đơn thuần do dính KHÔNG có dấu hiệu thắt nghẹt." },
+      { key: "C", reason: "Sai. Chống chỉ định dùng thuốc tăng nhu động khi có tắc ruột cơ học (nguy cơ vỡ ruột)." }
+    ],
+    whatIf: [
+      { cond: "Bệnh nhân đau từng cơn, giữa các cơn hết đau hoàn toàn, không sốt, mạch 80, bụng chướng mềm", action: "Chẩn đoán Tắc ruột đơn thuần do dính ➔ Điều trị bảo tồn 24–48h", note: "Đặt sonde dạ dày hút giải áp + truyền dịch tinh thể bù nước điện giải." }
+    ],
+    takeaway: "[Tắc ruột] Đau liên tục + Sốt / Mạch nhanh + Phản ứng thành bụng ➔ Tắc thắt nghẹt, mổ cấp cứu ngay."
+  },
+
+  {
+    id: 15, topic: "TR", tag: "Phân Biệt X-quang Ruột Non vs Đại Tràng",
+    vignette: "Phân tích phim chụp X-quang bụng không chuẩn bị tư thế đứng ở bệnh nhân có hội chứng tắc ruột cơ học.",
+    leadIn: "Đặc điểm hình ảnh mức nước - mức hơi nào sau đây giúp khẳng định vị trí tắc nằm ở RUỘT NON chứ không phải đại tràng?",
+    options: [
+      "Mức nước - mức hơi nằm ở ngoại vi khung bụng, vòm hơi cao, chân dịch hẹp",
+      "Mức nước - mức hơi nằm ở trung tâm ổ bụng, vòm hơi thấp, chân dịch rộng, có các nếp niêm mạc chạy suốt chiều ngang lòng ruột",
+      "Chỉ quan sát thấy một mức nước hơi duy nhất nằm dưới vòm hoành bên phải",
+      "Quai ruột giãn to có các ngấn bán nguyệt cách quãng không chạy hết khẩu kính"
+    ],
+    ans: 1,
+    evidence: "Đặc điểm X-quang kinh điển: <strong>Ruột non</strong> nằm ở vùng trung tâm ổ bụng, hình ảnh mức nước hơi <strong>chân rộng - vòm thấp</strong>, xếp bậc thang từ HCP lên HST, nếp niêm mạc (van Conniventes) là các đường cản quang mảnh <strong>chạy suốt hết bề ngang lòng ruột</strong>. <strong>Đại tràng</strong> nằm ở ngoại vi, chân hẹp - vòm cao, các ngấn đại tràng (haustra) ngắt quãng không đi hết lòng ruột.",
+    distractors: [
+      { key: "A, D", reason: "Sai. Đây là đặc điểm của tắc đại tràng." },
+      { key: "C", reason: "Sai. Mô tả liềm hơi dưới hoành (thủng tạng rỗng)." }
+    ],
+    whatIf: [
+      { cond: "Trẻ sơ sinh nôn ra dịch mật ngay sau sinh, X-quang thấy hình ảnh 'Bóng đôi' (Double bubble)", action: "Chẩn đoán Tắc tá tràng bẩm sinh", note: "Bóng hơi dạ dày và bóng hơi hành tá tràng giãn bên cạnh." }
+    ],
+    takeaway: "[X-quang Tắc ruột] Ruột non: Trung tâm + Chân rộng Vòm thấp + Nếp ngang suốt lòng. Đại tràng: Ngoại vi + Chân hẹp Vòm cao."
+  },
+
+  {
+    id: 16, topic: "TR", tag: "Tắc Cao vs Tắc Thấp",
+    vignette: "So sánh đặc điểm lâm sàng giữa tắc ruột non vị trí cao (hỗng tràng đầu) và tắc ruột thấp (đại tràng sigma).",
+    leadIn: "Triệu chứng lâm sàng nào sau đây là đặc trưng nổi bật của TẮC RUỘT CAO?",
+    options: [
+      "Bụng chướng căng toàn bộ rất sớm, bí trung đại tiện ngay từ giờ đầu, nôn xuất hiện muộn",
+      "Nôn xuất hiện sớm và nôn nhiều dịch mật/dịch tiêu hóa, bụng ít chướng, rối loạn nước và điện giải tiến triển nhanh",
+      "Nôn muộn ra dịch mùi phân, bụng chướng lệch không đều",
+      "Không gây rối loạn thăng bằng kiềm toan hay giảm thể tích tuần hoàn"
+    ],
+    ans: 1,
+    evidence: "Trong <strong>tắc ruột cao</strong> (gần góc Treitz), dung tích đoạn ruột phía trên vị trí tắc rất ngắn nên dịch dạ dày, dịch mật, dịch tụy ứ trệ gây <strong>nôn rất sớm và liên tục</strong>. Bệnh nhân nhanh chóng mất nước, giảm thể tích, hạ Kali máu và kiềm chuyển hóa; bụng <strong>ít chướng hoặc chỉ chướng nhẹ vùng thượng vị</strong>.",
+    distractors: [
+      { key: "A, C", reason: "Sai. Đây là bệnh cảnh đặc trưng của tắc đại tràng (tắc thấp)." }
+    ],
+    whatIf: [
+      { cond: "Tắc ruột thấp (u đại tràng trái / tắc van hồi manh tràng đóng kín)", action: "Bụng chướng căng khổng lồ, bí trung đại tiện xuất hiện sớm, nôn muộn", note: "Nguy cơ vỡ manh tràng do áp lực lòng đại tràng tăng quá cao (Định luật Laplace)." }
+    ],
+    takeaway: "[Vị trí tắc] Tắc cao = Nôn sớm, bụng ít chướng, mất nước nhanh; Tắc thấp = Bụng chướng to, bí sớm, nôn muộn."
+  },
+
+  {
+    id: 17, topic: "TR", tag: "Lồng Ruột Cấp Ở Trẻ Nhũ Nhi",
+    vignette: "Bé trai 8 tháng tuổi, thể trạng bụ bẫm, đang chơi đột ngột khóc thét từng cơn, hai chân co lên bụng, bỏ bú, nôn ra sữa 3 lần. Sau 6 giờ, trẻ đi ngoài ra phân có nhầy lẫn máu màu đỏ nâu như thạch máu cá. Khám thực thể lúc trẻ nằm yên: hố chậu phải rỗng, sờ thấy một khối dài chắc di động ở vùng hạ sườn phải.",
+    leadIn: "Dấu hiệu khám thực thể và hình ảnh cận lâm sàng đặc hiệu giúp chẩn đoán xác định là gì?",
+    options: [
+      "Sờ thấy khối lồng + Dấu hiệu Dance (HCP rỗng); Siêu âm có hình ảnh 'Bia bắn' (Target sign) trên mặt cắt ngang",
+      "Bụng cứng như gỗ; X-quang bụng có liềm hơi dưới vòm hoành phải",
+      "Sờ thấy u phân hố chậu trái; Chụp CT-Scanner sọ não",
+      "Nghe tiếng thổi tâm thu vùng thượng vị; Tăng men Amylase máu"
+    ],
+    ans: 0,
+    evidence: "Tam chứng lâm sàng lồng ruột cấp ở trẻ bú mẹ: <strong>Cơn khóc thét ngắt quãng + Nôn + Ỉa phân nhầy máu</strong>. Khám thực thể thấy <strong>khối lồng</strong> và <strong>Dấu hiệu Dance</strong> (hố chậu phải rỗng do manh tràng bị kéo lồng lên cao). <strong>Siêu âm</strong> là tiêu chuẩn vàng với độ nhạy > 98%: mặt cắt ngang thấy hình <strong>Bia bắn (Target sign)</strong> hoặc hình bánh mỳ sandwich/giả thận trên mặt cắt dọc.",
+    distractors: [
+      { key: "B", reason: "Sai. Chỉ xuất hiện khi lồng ruột hoại tử thủng gây viêm phúc mạc." }
+    ],
+    whatIf: [
+      { cond: "Lồng ruột ở trẻ lớn trên 2 tuổi hoặc người trưởng thành", action: "Cần tìm nguyên nhân thực thể dẫn đầu khối lồng (Lead point)", note: "Thường do polyp ruột non, túi thừa Meckel hoặc khối u đường tiêu hóa." }
+    ],
+    takeaway: "[Lồng ruột trẻ em] Khóc thét cơn + Ỉa máu cá + Khối lồng/HCP rỗng + Siêu âm hình Bia bắn."
+  },
+
+  {
+    id: 18, topic: "TR", tag: "Tháo Lồng Ruột Bằng Hơi",
+    vignette: "Trẻ nam 8 tháng tuổi được chẩn đoán lồng ruột cấp hồi - manh tràng đến sớm ở giờ thứ 6. Khám toàn thân: trẻ không sốt, bụng mềm, không có phản ứng thành bụng hay dấu hiệu mất nước nặng.",
+    leadIn: "Phương pháp điều trị can thiệp ĐẦU TAY được chỉ định cho bệnh nhi này là gì?",
+    options: [
+      "Phẫu thuật mở bụng tháo lồng thủ công ngay lập tức",
+      "Tháo lồng không phẫu thuật bằng phương pháp bơm hơi qua đường hậu môn",
+      "Phẫu thuật cắt đoạn hồi manh tràng",
+      "Đặt ống thông hậu môn giải áp và chờ tự tháo"
+    ],
+    ans: 1,
+    evidence: "Khi trẻ được phát hiện sớm (< 24–48 giờ), chưa có biến chứng thủng ruột hay viêm phúc mạc, <strong>tháo lồng bằng hơi</strong> (dưới kiểm soát áp lực không quá 80–120 mmHg) là biện pháp điều trị đầu tay với tỷ lệ thành công trên 90%, an toàn và không cần phẫu thuật.",
+    distractors: [
+      { key: "A, C", reason: "Sai. Chỉ định phẫu thuật khi tháo lồng hơi thất bại sau 3 lần bơm, đến muộn có hoại tử/thủng ruột." }
+    ],
+    whatIf: [
+      { cond: "Trẻ đến muộn ở giờ thứ 48, có biểu hiện sốc nhiễm khuẩn, bụng chướng cứng, X-quang có liềm hơi", action: "Chống chỉ định tuyệt đối tháo lồng hơi ➔ Hồi sức và phẫu thuật cấp cứu ngay", note: "Bơm hơi trong tình trạng hoại tử sẽ làm vỡ toác quai ruột." }
+    ],
+    takeaway: "[Xử trí Lồng ruột] Đến sớm không VPM ➔ Tháo lồng bằng bơm hơi; Có VPM / Thủng / Tháo thất bại ➔ Mổ cấp cứu."
+  },
+
+  {
+    id: 19, topic: "TR", tag: "Xoắn Đại Tràng Sigma",
+    vignette: "Bệnh nhân nam 76 tuổi, tiền sử táo bón mạn tính nằm liệt giường nhiều năm, vào viện vì đau tức bụng và bí trung đại tiện 3 ngày. Khám thực thể: <b>bụng chướng lệch khổng lồ từ hố chậu trái vắt chéo lên hạ sườn phải</b>. Chụp X-quang bụng không chuẩn bị: thấy một quai ruột giãn rất to hình chữ U lộn ngược với hai thành ruột áp sát nhau tạo hình ảnh <b>'Hạt cà phê' (Coffee bean sign)</b>.",
+    leadIn: "Chẩn đoán hình ảnh học phù hợp nhất cho bệnh cảnh này là gì?",
+    options: [
+      "Xoắn manh tràng",
+      "Xoắn đại tràng Sigma",
+      "Tắc tá tràng do dây chằng Ladd",
+      "Hẹp môn vị phì đại"
+    ],
+    ans: 1,
+    evidence: "<strong>Xoắn đại tràng Sigma</strong> là nguyên nhân gây tắc ruột thấp hay gặp ở người cao tuổi có đại tràng Sigma dài và mạc treo hẹp. Hình ảnh X-quang kinh điển là quai Sigma giãn khổng lồ hình <strong>chữ U lộn ngược / Hạt cà phê</strong> hướng từ hố chậu trái lên vùng hạ sườn phải.",
+    distractors: [
+      { key: "A", reason: "Sai. Xoắn manh tràng thường có trục quay từ hố chậu phải hướng lên hạ sườn trái/thượng vị." }
+    ],
+    whatIf: [
+      { cond: "Bệnh nhân xoắn Sigma giai đoạn sớm chưa có dấu hiệu hoại tử ruột hay viêm phúc mạc", action: "Tháo xoắn qua nội soi đại tràng ống mềm đặt ống thông giải áp", note: "Tránh cuộc mổ cấp cứu nặng nề ở người già suy kiệt; sau đó mổ phiên cắt đoạn Sigma dự phòng." }
+    ],
+    takeaway: "[Xoắn Sigma] Người già + Táo bón + Bụng chướng lệch + X-quang hình Hạt cà phê (Coffee bean sign)."
+  },
+
+  // 4. GAN & ĐƯỜNG MẬT
+  {
+    id: 20, topic: "GANMAT", tag: "Trình Tự Tam Chứng Charcot",
+    vignette: "Bệnh nhân nữ 54 tuổi vào viện vì sốt và vàng da. Khai thác bệnh sử ghi nhận bệnh nhân xuất hiện các triệu chứng theo một trình tự thời gian liên tiếp điển hình của sỏi kẹt ống mật chủ gây nhiễm trùng đường mật.",
+    leadIn: "Trình tự xuất hiện kinh điển của TAM CHỨNG CHARCOT theo đúng cơ chế bệnh sinh là gì?",
+    options: [
+      "Vàng da ➔ Sốt rét run ➔ Đau hạ sườn phải",
+      "Sốt rét run ➔ Đau hạ sườn phải ➔ Vàng da",
+      "Đau hạ sườn phải ➔ Sốt cao rét run ➔ Vàng da, vàng mắt",
+      "Đau thượng vị ➔ Nôn ra máu ➔ Vàng da"
+    ],
+    ans: 2,
+    evidence: "Cơ chế bệnh sinh chi phối trình tự: <strong>(1) Đau hạ sườn phải</strong> do viên sỏi di chuyển gây bít tắc cơ học làm tăng áp lực đường mật đột ngột; <strong>(2) Sốt cao rét run</strong> do ứ mật tạo điều kiện vi khuẩn đường ruột phát triển và trào ngược vào tĩnh mạch cửa; <strong>(3) Vàng da</strong> xuất hiện sau cùng khi Bilirubin ứ trệ ngấm vào mô dưới da và niêm mạc.",
+    distractors: [
+      { key: "A, B", reason: "Sai trình tự sinh lý bệnh học." }
+    ],
+    whatIf: [
+      { cond: "Bệnh nhân vàng da tắc mật tăng dần liên tục KHÔNG đau sốt, túi mật căng to không đau", action: "Định luật Courvoisier ➔ Nghĩ tới U đầu tụy hoặc U bóng Vater", note: "Tắc mật do u diễn biến từ từ không gây cơn đau quặn mật hay nhiễm trùng rầm rộ ban đầu." }
+    ],
+    takeaway: "[Tam chứng Charcot] Phải đúng trình tự: 1. Đau HSP ➔ 2. Sốt rét run ➔ 3. Vàng da."
+  },
+
+  {
+    id: 21, topic: "GANMAT", tag: "Ngũ Chứng Reynolds & Giải Áp Cấp Cứu",
+    vignette: "Bệnh nhân nữ trên sau khi nhập viện 12 giờ diễn biến nặng: huyết áp tụt còn 80/50 mmHg, mạch nhanh 126 l/ph, bắt đầu lơ mơ chậm chạp, gọi hỏi đáp ứng chậm (xuất hiện Ngũ chứng Reynolds).",
+    leadIn: "Chẩn đoán xác định mức độ nặng và biện pháp can thiệp cấp cứu mang tính chất QUYẾT ĐỊNH để cứu sống bệnh nhân là gì?",
+    options: [
+      "Viêm túi mật cấp hoại tử ➔ Chỉ định mổ nội soi cắt túi mật sau 48 giờ",
+      "Viêm đường mật cấp nặng có sốc nhiễm khuẩn (Ngũ chứng Reynolds) ➔ Hồi sức tích cực phối hợp giải áp đường mật cấp cứu (ERCP lấy sỏi/đặt stent hoặc dẫn lưu xuyên gan qua da PTBD)",
+      "Suy gan cấp do ngộ độc Paracetamol ➔ Chỉ định lọc huyết tương khẩn cấp",
+      "Hôn mê gan do xơ gan mất bù ➔ Truyền dung dịch Acid amin phân nhánh"
+    ],
+    ans: 1,
+    evidence: "Theo <em>Tokyo Guidelines (TG18)</em>, <strong>Ngũ chứng Reynolds</strong> = Tam chứng Charcot + <strong>Tụt huyết áp (Sốc)</strong> + <strong>Rối loạn tri giác</strong>. Đây là Viêm đường mật cấp mức độ III (nặng). Kháng sinh không thể ngấm hiệu quả vào hệ thống đường mật đang ứ mủ áp lực cao -> Biện pháp cứu mạng bắt buộc là <strong>giải áp đường mật cấp cứu bằng can thiệp ít xâm lấn (ERCP hoặc PTBD)</strong> kết hợp hồi sức sốc.",
+    distractors: [
+      { key: "A", reason: "Sai. Chậm trễ can thiệp dẫn lưu mủ đường mật sẽ dẫn tới suy đa tạng tử vong nhanh chóng." }
+    ],
+    whatIf: [
+      { cond: "Bệnh viện tuyến dưới không có nội soi mật tụy ngược dòng (ERCP) và can thiệp mạch", action: "Chỉ định Mổ mở cấp cứu mở ống mật chủ lấy sỏi và đặt ống dẫn lưu Kehr", note: "Mục tiêu duy nhất là dẫn lưu giải áp mủ ra ngoài thành bụng để cắt nguồn nhiễm trùng." }
+    ],
+    takeaway: "[Ngũ chứng Reynolds] Sốc nhiễm khuẩn đường mật ➔ Bắt buộc GIẢI ÁP ĐƯỜNG MẬT CẤP CỨU (ERCP / PTBD / Dẫn lưu Kehr)."
+  },
+
+  {
+    id: 22, topic: "GANMAT", tag: "Dấu Hiệu Murphy",
+    vignette: "Thăm khám bệnh nhân nữ 45 tuổi đau hạ sườn phải sau bữa ăn thịnh soạn nhiều mỡ. Bác sĩ ấn nhẹ ngón tay vào điểm túi mật dưới bờ sườn phải và yêu cầu bệnh nhân hít vào sâu; khi đáy túi mật chạm vào tay bác sĩ, bệnh nhân đau chói và đột ngột ngừng thở.",
+    leadIn: "Nghiệm pháp lâm sàng trên có tên gọi là gì và gợi ý bệnh lý nào?",
+    options: [
+      "Dấu hiệu Courvoisier, gợi ý U đầu tụy",
+      "Dấu hiệu Murphy (+), gợi ý Viêm túi mật cấp",
+      "Dấu hiệu Mayo-Robson, gợi ý Viêm tụy cấp",
+      "Dấu hiệu Blumberg, gợi ý Thủng dạ dày"
+    ],
+    ans: 1,
+    evidence: "<strong>Dấu hiệu Murphy (+)</strong>: Đáy túi mật viêm hạ xuống chạm vào tay người khám khi hít sâu gây đau chói làm ngừng thì hít vào. Đây là dấu hiệu lâm sàng có độ đặc hiệu cao cho <strong>Viêm túi mật cấp</strong>.",
+    distractors: [
+      { key: "A", reason: "Sai. Dấu hiệu túi mật to không đau kèm vàng da trong u đầu tụy." },
+      { key: "C", reason: "Sai. Điểm sườn lưng trái đau trong viêm tụy cấp." }
+    ],
+    whatIf: [
+      { cond: "Khám thấy phản ứng thành bụng hoặc co cứng lan rộng khắp vùng hạ sườn phải và nửa bụng phải", action: "Túi mật hoại tử thủng gây Viêm phúc mạc mật ➔ Chỉ định mổ cấp cứu", note: "Lúc này không làm nghiệm pháp Murphy nữa vì kích thích phúc mạc đã lan tỏa." }
+    ],
+    takeaway: "[Khám Túi mật] Hít sâu ngừng thở vì đau điểm túi mật = Murphy (+) ➔ Viêm túi mật cấp."
+  },
+
+  {
+    id: 23, topic: "GANMAT", tag: "Tiêu Chuẩn Siêu Âm Viêm Túi Mật Cấp",
+    vignette: "Bác sĩ chẩn đoán hình ảnh thực hiện siêu âm ổ bụng cho bệnh nhân nghi ngờ viêm túi mật cấp do sỏi.",
+    leadIn: "Tổ hợp các dấu hiệu hình ảnh trên siêu âm khẳng định Viêm túi mật cấp bao gồm:",
+    options: [
+      "Túi mật teo nhỏ, thành mỏng < 1 mm, đường mật trong gan giãn lớn hình cành cây",
+      "Sỏi kẹt cổ túi mật, thành túi mật dày > 3–4 mm (phù nề tách lớp), tụ dịch quanh túi mật và dấu hiệu Murphy siêu âm (+)",
+      "Nhiều bóng khí tự do trong đường mật và ổ giảm âm nhu mô gan",
+      "Kích thước tụy to thô toàn bộ, dịch tự do khoang hậu cung mạc nối"
+    ],
+    ans: 1,
+    evidence: "Theo tiêu chuẩn chẩn đoán hình ảnh <em>Tokyo Guidelines</em>, siêu âm chẩn đoán Viêm túi mật cấp dựa vào: Sỏi kẹt vùng phễu/cổ túi mật; <strong>Thành túi mật dày &gt; 3–4 mm</strong> (hình ảnh hai đường viền/tách lớp); Kích thước túi mật căng to (&gt; 8x4 cm); Dịch bao quanh túi mật; và <strong>Murphy siêu âm (+)</strong> (đau chói khi ấn đầu dò siêu âm trực tiếp lên đáy túi mật).",
+    distractors: [
+      { key: "A", reason: "Sai. Hình ảnh viêm túi mật mạn teo xơ." }
+    ],
+    whatIf: [
+      { cond: "Siêu âm thấy sỏi túi mật nhưng thành mỏng < 3 mm, không dịch quanh túi mật, Murphy siêu âm (-)", action: "Chẩn đoán Sỏi túi mật chưa có biến chứng viêm cấp ➔ Phẫu thuật cắt túi mật nội soi phiên", note: "Cơn đau quặn mật thoáng qua do sỏi kẹt tạm thời rồi tự rơi lại lòng túi mật." }
+    ],
+    takeaway: "[Siêu âm Túi mật] Viêm túi mật cấp: Thành dày > 3-4mm + Dịch quanh túi mật + Sỏi kẹt + Murphy siêu âm (+)."
+  },
+
+  {
+    id: 24, topic: "GANMAT", tag: "Tam Chứng Rigler",
+    vignette: "Bệnh nhân nữ 72 tuổi, tiền sử sỏi túi mật lâu năm, vào viện vì hội chứng tắc ruột cơ học. Phim X-quang và CT-Scanner ổ bụng ghi nhận 3 dấu hiệu: (1) Quai ruột non giãn chứa mức nước - mức hơi; (2) Có hơi trong đường mật trong gan (Pneumobilia); (3) Một viên sỏi cản quang lạc chỗ nằm ở vùng hố chậu phải.",
+    leadIn: "Tổ hợp 3 dấu hiệu hình ảnh học kinh điển trên được gọi là gì?",
+    options: [
+      "Tam chứng Charcot",
+      "Tam chứng Rigler (Tắc ruột do sỏi mật - Gallstone ileus)",
+      "Tam chứng Virchow",
+      "Tam chứng Beck"
+    ],
+    ans: 1,
+    evidence: "<strong>Tam chứng Rigler</strong> là dấu hiệu đặc hiệu của <strong>Tắc ruột do sỏi mật (Gallstone ileus)</strong>: Do túi mật viêm dính tạo đường rò mật - tá tràng, viên sỏi lớn rơi vào lòng ruột non và di chuyển tới kẹt ở vị trí hẹp nhất là <strong>đoạn cuối hồi tràng</strong>. Ba dấu hiệu: Tắc ruột non + Hơi đường mật + Sỏi mật cản quang lạc chỗ.",
+    distractors: [
+      { key: "A", reason: "Sai. Đau - Sốt - Vàng da trong sỏi ống mật chủ." },
+      { key: "C", reason: "Sai. Tam chứng tạo huyết khối tĩnh mạch." },
+      { key: "D", reason: "Sai. Tam chứng chèn ép tim cấp." }
+    ],
+    whatIf: [
+      { cond: "Viên sỏi túi mật rò vào tá tràng nhưng kẹt ngay tại môn vị / hành tá tràng gây tắc nghẽn đường ra dạ dày", action: "Chẩn đoán Hội chứng Bouveret", note: "Bệnh nhân nôn ra thức ăn cũ rầm rộ, nội soi dạ dày thấy viên sỏi to kẹt tại tá tràng." }
+    ],
+    takeaway: "[Tam chứng Rigler] Tắc ruột non + Hơi đường mật + Sỏi cản quang lạc chỗ ➔ Tắc ruột do sỏi mật (Gallstone ileus)."
+  },
+
+  {
+    id: 25, topic: "GANMAT", tag: "Áp Xe Gan Amip",
+    vignette: "Bệnh nhân nam 40 tuổi sốt cao, đau tức hạ sườn phải 1 tuần, khám gan to dưới bờ sườn 3 cm, ấn kẽ sườn (+) rõ (Dấu hiệu Ludlow). Siêu âm: một ổ giảm âm kích thước 75 mm nằm ở thùy gan phải. Xét nghiệm huyết thanh chẩn đoán Amip dương tính.",
+    leadIn: "Phác đồ điều trị chuẩn mực cho bệnh nhân áp xe gan Amip kích thước 75 mm hiện nay là gì?",
+    options: [
+      "Điều trị Metronidazole đường uống đơn thuần mà không cần can thiệp chọc hút",
+      "Điều trị Metronidazole đường tĩnh mạch/uống kết hợp chọc hút / dẫn lưu ổ mủ dưới hướng dẫn siêu âm",
+      "Chỉ định cắt thùy gan phải cấp cứu",
+      "Mổ mở thám sát đặt ống dẫn lưu Kehr"
+    ],
+    ans: 1,
+    evidence: "Áp xe gan do Amip đáp ứng đặc hiệu với Metronidazole. Tuy nhiên, chỉ định <strong>chọc hút mủ dưới hướng dẫn siêu âm</strong> được đặt ra khi: Ổ áp xe có kích thước lớn <strong>&gt; 5 cm</strong>, hoặc ổ áp xe nằm ở <strong>gan trái</strong> (nguy cơ vỡ vào khoang màng tim), hoặc bệnh nhân sốt dai dẳng sau 48–72 giờ điều trị thuốc.",
+    distractors: [
+      { key: "A", reason: "Sai. Kích thước 75 mm có nguy cơ vỡ vào màng phổi hoặc ổ bụng, chọc hút giúp giảm áp nhanh." },
+      { key: "C, D", reason: "Sai. Không có chỉ định cắt gan hay dẫn lưu Kehr." }
+    ],
+    whatIf: [
+      { cond: "Ổ áp xe gan Amip kích thước nhỏ 3 cm nằm ở thùy gan phải, lâm sàng giảm sốt nhanh", action: "Chỉ cần điều trị nội khoa đơn thuần bằng Metronidazole (10–14 ngày)", note: "Không cần can thiệp chọc hút xâm lấn." },
+      { cond: "Ổ áp xe nằm ở thùy gan trái dù kích thước chỉ 3–4 cm", action: "Chỉ định chọc hút mủ sớm dưới hướng dẫn siêu âm", note: "Phòng ngừa biến chứng vỡ mủ tối khẩn vào màng tim gây chèn ép tim cấp." }
+    ],
+    takeaway: "[Áp xe gan Amip] Metronidazole + Chọc hút siêu âm khi: Kích thước > 5cm, Nằm ở gan trái, hoặc Thất bại nội khoa 72h."
+  },
+
+  // 5. CHẤN THƯƠNG BỤNG & XHTH
+  {
+    id: 26, topic: "CTB", tag: "Khâu Ngang Ruột Non (Case 2 CBA5)",
+    vignette: "Bệnh nhân nữ 26 tuổi (Case 2 trong CBA5) bị tai nạn xe máy đập hạ sườn trái, vào viện sốt 38°C, đau lan khắp bụng, chưa trung tiện, X-quang có liềm hơi dưới hoành. Mổ mở ổ bụng thám sát phát hiện: <b>một lỗ thủng đơn độc ở bờ tự do của quai hỗng tràng, kích thước lỗ thủng chiếm < 50% chu vi lòng ruột</b>, mép tổn thương sắc gọn, quai ruột hồng tươi, mạch mạc treo đập tốt.",
+    leadIn: "Kỹ thuật phẫu thuật tối ưu và nguyên tắc xử lý tổn thương ruột non này là gì?",
+    options: [
+      "Cắt đoạn ruột non chứa lỗ thủng và lập lại lưu thông tiêu hóa bằng nối tận - tận",
+      "Đưa quai ruột non có lỗ thủng ra ngoài thành bụng làm hậu môn nhân tạo tạm thời",
+      "Cắt lọc mép lỗ thủng (nếu cần) và tiến hành KHÂU KÍN LỖ THỦNG THEO CHIỀU NGANG (vuông góc với trục dọc của ruột)",
+      "Khâu kín lỗ thủng theo chiều dọc theo đúng trục giải phẫu của quai ruột"
+    ],
+    ans: 2,
+    evidence: "Với tổn thương thủng ruột non độ I–II (lỗ thủng đơn độc, nằm ở bờ tự do, <strong>kích thước &lt; 50% chu vi</strong>, mô ruột còn tưới máu hồng hào), phương pháp phẫu thuật bảo tồn chuẩn mực là <strong>khâu lỗ thủng theo chiều ngang</strong> (vuông góc với trục dài quai ruột). Kỹ thuật khâu ngang giúp bảo tồn khẩu kính và chống hẹp lòng ruột sau khi lành sẹo.",
+    distractors: [
+      { key: "A", reason: "Sai. Cắt đoạn ruột chỉ làm khi tổn thương nặng (> 50% chu vi, thiếu máu nuôi, rách mạc treo lớn)." },
+      { key: "B", reason: "Sai. Ruột non hiếm khi đưa ra da làm HMNT (nguy cơ mất nước, suy kiệt nặng do dịch ruột non)." },
+      { key: "D", reason: "Sai. Khâu theo chiều dọc sẽ làm co kéo lòng ruột gây hẹp tắc ruột sau mổ." }
+    ],
+    whatIf: [
+      { cond: "Lỗ thủng dập nát chiếm > 50% chu vi hoặc nhiều lỗ thủng nằm sát nhau hoặc mạc treo bị rách đứt mạch nuôi", action: "Chỉ định Cắt đoạn ruột non hoại tử và nối ruột tận - tận", note: "Khâu ngang lúc này chắc chắn sẽ gây hẹp hoặc bục mối khâu do thiếu máu." }
+    ],
+    takeaway: "[Vỡ Ruột non] Lỗ thủng < 50% chu vi, ruột hồng = Khâu kín THEO CHIỀU NGANG; > 50% chu vi hoặc thiếu máu = Cắt đoạn nối."
+  },
+
+  {
+    id: 27, topic: "CTB", tag: "Dấu Hiệu Kehr & Sốc Mất Máu",
+    vignette: "Bệnh nhân nam 22 tuổi bị chấn thương bụng kín do va đập mạn sườn trái. Vào viện trong tình trạng: da xanh, niêm mạc nhợt, <b>Mạch 120 l/ph, Huyết áp 80/50 mmHg</b>. Bệnh nhân kêu đau dữ dội tại hạ sườn trái và <b>đau nhói lan lên đỉnh vai bên trái (Dấu hiệu Kehr)</b>. Bụng chướng nhẹ, gõ đục vùng thấp.",
+    leadIn: "Cơ chế giải phẫu của Dấu hiệu Kehr và thái độ xử trí cấp cứu đúng đắn là gì?",
+    options: [
+      "Máu tụ dưới hoành kích thích thần kinh hoành (C3-C5) gây đau quy chiếu lên vai trái; Hồi sức tích cực song song MỔ CẤP CỨU NGAY vì huyết động không ổn định",
+      "Gãy xương sườn gây kích thích thần kinh liên sườn; Bó bột cố định và theo dõi nội khoa",
+      "Vỡ dạ dày kích thích dây thần kinh X; Đặt sonde dạ dày và chuyển khoa điều trị nội trú",
+      "Tụ máu ngoài màng cứng tủy sống; Chỉ định chụp MRI cột sống cổ"
+    ],
+    ans: 0,
+    evidence: "Máu chảy từ lách vỡ tụ dưới vòm hoành trái gây kích thích các sợi cảm giác của <strong>thần kinh hoành (rễ cổ C3–C5)</strong>. Do cùng chung khoanh tủy cảm giác với thần kinh trên đòn chi phối vùng vai, não bộ nhận cảm thành đau ở đỉnh vai trái (<strong>Dấu hiệu Kehr</strong>). Bệnh nhân đang có <strong>sốc mất máu (M 120, HA 80/50)</strong> -> Chỉ định mổ mở cấp cứu cầm máu là tuyệt đối.",
+    distractors: [
+      { key: "B, C, D", reason: "Sai. Bệnh nhân có huyết động không ổn định do xuất huyết nội ổ bụng, trì hoãn mổ sẽ gây tử vong." }
+    ],
+    whatIf: [
+      { cond: "Bệnh nhân vỡ lách có dấu hiệu Kehr (+) nhưng sau truyền 500ml dịch, Mạch 80, HA 120/75 mmHg ổn định", action: "Chuyển sang chiến lược Điều trị bảo tồn không phẫu thuật (theo dõi sát)", note: "Huyết động ổn định là điều kiện tiên quyết cho điều trị bảo tồn tạng đặc." }
+    ],
+    takeaway: "[Vỡ Lách] Đau lan đỉnh vai trái = Kehr (+) (Thần kinh hoành C3-C5). Huyết động không ổn định = Mổ cấp cứu ngay."
+  },
+
+  {
+    id: 28, topic: "CTB", tag: "Tiêu Chuẩn Điều Trị Bảo Tồn Tạng Đặc",
+    vignette: "Bệnh nhân nam 25 tuổi chấn thương bụng kín do ngã xe máy. Chụp CT-Scanner ổ bụng có cản quang: ghi nhận đường vỡ lách độ III (theo AAST), có ít dịch máu quanh lách và túi cùng Douglas, <b>không thấy hình ảnh thoát thuốc cản quang thì động mạch (no contrast blush)</b>. Sau hồi sức ban đầu: <b>Mạch 82 l/ph, HA 120/80 mmHg, Hgb 12.5 g/dL ổn định</b>, bụng mềm không có viêm phúc mạc.",
+    leadIn: "Quyết định điều trị nào là phù hợp nhất theo chuẩn ngoại khoa hiện đại?",
+    options: [
+      "Bắt buộc mổ cắt lách cấp cứu vì vỡ lách từ độ III trở lên không thể tự cầm",
+      "Điều trị bảo tồn không phẫu thuật (Non-operative management - NOM) tại đơn vị theo dõi tích cực",
+      "Phẫu thuật nội soi khâu bảo tồn lách ngay",
+      "Cho bệnh nhân xuất viện và hẹn siêu âm kiểm tra sau 1 tuần"
+    ],
+    ans: 1,
+    evidence: "Theo hướng dẫn của <em>World Society of Emergency Surgery (WSES)</em>, tiêu chuẩn quyết định điều trị bảo tồn chấn thương tạng đặc (gan, lách, thận) phụ thuộc chủ yếu vào <strong>TÌNH TRẠNG HUYẾT ĐỘNG</strong> và <strong>không có vỡ tạng rỗng phối hợp</strong>, KHÔNG phụ thuộc đơn thuần vào phân độ vỡ trên CT. Bệnh nhân huyết động ổn định, không thoát thuốc động mạch -> Điều trị bảo tồn là lựa chọn hàng đầu.",
+    distractors: [
+      { key: "A", reason: "Sai. Quan niệm cũ 'độ III cắt lách' đã lạc hậu; hiện nay > 80% vỡ lách độ I-IV huyết động ổn định được bảo tồn thành công." },
+      { key: "D", reason: "Sai. Nguy cơ vỡ thì hai (chảy máu tái phát) trong 48–72 giờ đầu, bắt buộc nằm theo dõi nội trú." }
+    ],
+    whatIf: [
+      { cond: "Huyết động bệnh nhân ổn định nhưng CT thấy có ổ thoát thuốc cản quang thì động mạch (Contrast blush)", action: "Chỉ định Chụp mạch và nút mạch lách chọn lọc (Angio-embolization)", note: "Bịt mạch máu đang chảy giúp nâng cao tỷ lệ thành công của bảo tồn không mổ." },
+      { cond: "Trong quá trình theo dõi bảo tồn, bệnh nhân mạch nhanh dần > 120, HA tụt 80/50, Hgb giảm còn 7.5", action: "Bảo tồn thất bại ➔ Chuyển mổ mở cấp cứu cầm máu", note: "Chảy máu tái phát không đáp ứng hồi sức dịch." }
+    ],
+    takeaway: "[Chấn thương Lách/Gan] HUYẾT ĐỘNG quyết định mổ hay bảo tồn, không phải phân độ trên phim CT."
+  },
+
+  {
+    id: 29, topic: "CTB", tag: "Phân Loại Forrest Xuất Huyết Tiêu Hóa",
+    vignette: "Bệnh nhân nam 48 tuổi vào viện vì nôn ra máu và đi ngoài phân đen do loét hành tá tràng. Tiến hành nội soi dạ dày cấp cứu quan sát thấy ổ loét kích thước 1.5 cm ở mặt sau hành tá tràng, <b>đáy ổ loét có một cục máu đông bám dính chặt, không thấy máu tươi đang chảy hay phun thành tia</b>.",
+    leadIn: "Theo hệ thống phân loại Forrest, tổn thương trên được xếp vào phân độ nào và nguy cơ chảy máu tái phát là bao nhiêu?",
+    options: [
+      "Forrest Ia — Nguy cơ chảy máu tái phát ~90%",
+      "Forrest IIa — Nguy cơ chảy máu tái phát ~50%",
+      "Forrest IIb — Nguy cơ chảy máu tái phát trung bình (~20–30%)",
+      "Forrest III — Nguy cơ chảy máu tái phát < 5%"
+    ],
+    ans: 2,
+    evidence: "Phân loại Forrest trong xuất huyết tiêu hóa do loét: <strong>Ia</strong> (chảy máu phun thành tia, ~90%) • <strong>Ib</strong> (máu rỉ từ đáy loét, ~10–20%) • <strong>IIa</strong> (lộ mạch máu không chảy, ~50%) • <strong>IIb (cục máu đông bám dính, ~20–30%)</strong> • <strong>IIc</strong> (đốm sắc tố đen/nâu, ~5–10%) • <strong>III</strong> (đáy ổ loét sạch sẹo hóa, < 5%).",
+    distractors: [
+      { key: "A, B, D", reason: "Sai phân độ theo định nghĩa của phân loại Forrest." }
+    ],
+    whatIf: [
+      { cond: "Nội soi thấy mạch máu nhô lên khỏi đáy ổ loét nhưng không thấy máu đang chảy (Forrest IIa)", action: "Bắt buộc can thiệp cầm máu qua nội soi (kẹp clip hoặc tiêm xơ)", note: "Nguy cơ tái phát cao tới 50% nếu chỉ điều trị nội khoa." }
+    ],
+    takeaway: "[Forrest] Ia (phun tia) • Ib (rỉ máu) • IIa (lộ mạch) • IIb (cục máu đông bám) • IIc (cặn đen) • III (đáy sạch)."
+  },
+
+  {
+    id: 30, topic: "CTB", tag: "Kỹ Năng Thăm Khám Hậu Phẫu ĐHYHN",
+    vignette: "Sinh viên thực hiện phần thi đánh giá kỹ năng lâm sàng (Mini-CEX) tại Bệnh viện Đại học Y Hà Nội trên bệnh nhân hậu phẫu ngày thứ 4 sau phẫu thuật cắt đoạn đại tràng.",
+    leadIn: "Thao tác thăm khám nào sau đây BẮT BUỘC phải thực hiện để đánh giá chính xác biến chứng nhiễm trùng vết mổ và không bị giảng viên trừ điểm nặng?",
+    options: [
+      "Chỉ vén nhẹ một góc mép băng gạc nhìn qua khe xem có thấm dịch vàng không rồi đậy lại ngay",
+      "Sát khuẩn tay nhanh, mang găng vô khuẩn và BỘC LỘ TOÀN BỘ CHIỀU DÀI VẾT MỔ để quan sát sưng, nóng, đỏ, đau, tụ dịch từ đầu tới cuối vết mổ",
+      "Dùng tay trần ấn trực tiếp vào giữa vết mổ để kiểm tra độ căng",
+      "Hỏi bệnh nhân có đau vết mổ không, nếu không đau thì không cần mở băng kiểm tra"
+    ],
+    ans: 1,
+    evidence: "Theo quy chuẩn thi lâm sàng Bộ môn Ngoại ĐHYHN (Thầy Hưng, Thầy Vinh), sai lầm phổ biến nhất của sinh viên là ngại bộc lộ vết mổ hoặc thăm khám qua loa mép băng. Quy trình chuẩn mực: Khám toàn thân từ trên xuống dưới (môi khô lưỡi bẩn, thông khí phổi) -> Sát khuẩn tay/mang găng -> <strong>Bộc lộ toàn bộ chiều dài vết mổ</strong> để kiểm tra mép khâu, chân chỉ và dịch dẫn lưu.",
+    distractors: [
+      { key: "A, C, D", reason: "Sai. Vi phạm nguyên tắc vô khuẩn và bỏ sót nhiễm trùng chân chỉ/áp xe dưới da." }
+    ],
+    whatIf: [
+      { cond: "Giảng viên hỏi tại buồng bệnh: 'Ngày thứ 4 sau mổ vấn đề hiện tại của BN là gì và xử trí tiếp theo là gì?'", action: "Trả lời đủ 4 trụ cột: (1) Lưu thông ruột (đã trung/đại tiện chưa); (2) Dấu hiệu nhiễm trùng (sốt, vết mổ); (3) Dẫn lưu (số lượng/màu sắc để xét rút); (4) Dinh dưỡng (đã bắt đầu ăn cháo loãng đường miệng chưa)", note: "Đây là 2 câu hỏi cửa miệng của Thầy Hưng khi chấm thi lâm sàng Ngoại Tiêu hóa." }
+    ],
+    takeaway: "[Khám Hậu phẫu ĐHYHN] Khám từ trên xuống dưới + Mang găng vô khuẩn + Bộc lộ TOÀN BỘ chiều dài vết mổ."
+  }
+];
+
+let userAnswers = {};
+let currentTopic = "ALL";
+
+function renderQuestions() {
+  const container = document.getElementById("item-list");
+  container.innerHTML = "";
+
+  const filtered = currentTopic === "ALL" 
+    ? QUESTIONS 
+    : QUESTIONS.filter(q => q.topic === currentTopic);
+
+  filtered.forEach(q => {
+    const card = document.createElement("article");
+    card.className = "item-card";
+    const answered = userAnswers[q.id];
+
+    let html = `
+      <div class="item-header">
+        <span class="item-index">Câu Hỏi ${q.id} · ${getTopicTitle(q.topic)}</span>
+        <span class="item-tag">${q.tag}</span>
+      </div>
+      <div class="vignette">${q.vignette}</div>
+      <div class="lead-in">${q.leadIn}</div>
+      <div class="opt-list">
+    `;
+
+    const keys = ["A", "B", "C", "D"];
+    q.options.forEach((opt, idx) => {
+      let cls = "opt-btn";
+      let dis = "";
+      if (answered !== undefined) {
+        dis = "disabled";
+        if (idx === q.ans) cls += " is-correct";
+        else if (idx === answered && answered !== q.ans) cls += " is-wrong";
+      }
+      html += `
+        <button class="${cls}" ${dis} onclick="onSelectAnswer(${q.id}, ${idx})">
+          <span class="opt-key">${keys[idx]}.</span>
+          <span>${opt}</span>
+        </button>
+      `;
+    });
+
+    html += `</div>`;
+
+    // 4-Layer Rationale Architecture
+    const showCls = answered !== undefined ? "exp-panel show" : "exp-panel";
+    let alertHtml = "";
+    if (answered !== undefined) {
+      alertHtml = answered === q.ans
+        ? `<div class="exp-alert ok">Chính xác (${keys[q.ans]})</div>`
+        : `<div class="exp-alert fail">Phương án đã chọn: ${keys[answered]} · Phương án đúng là ${keys[q.ans]}</div>`;
+    }
+
+    let distractorHtml = "";
+    q.distractors.forEach(d => {
+      distractorHtml += `<div><b>Phương án ${d.key}:</b> ${d.reason}</div>`;
+    });
+
+    let whatIfRows = "";
+    q.whatIf.forEach(w => {
+      whatIfRows += `
+        <tr>
+          <td>${w.cond}</td>
+          <td><b>${w.action}</b></td>
+          <td style="color: #64748b;">${w.note}</td>
+        </tr>
+      `;
+    });
+
+    html += `
+      <div class="${showCls}">
+        ${alertHtml}
+        
+        <div class="exp-section">
+          <span class="exp-label">1. Cơ Chế Bệnh Sinh &amp; Minh Chứng (HMU Guidelines)</span>
+          <div class="exp-body">${q.evidence}</div>
+        </div>
+
+        <div class="exp-section">
+          <span class="exp-label">2. Phân Tích Phương Án Nhiễu</span>
+          <div class="exp-body">${distractorHtml}</div>
+        </div>
+
+        <div class="exp-section">
+          <span class="exp-label">3. Ma Trận Biến Thể Đề Thi (Clinical What-If Matrix)</span>
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th style="width: 38%;">Dữ kiện thay đổi trong ca bệnh</th>
+                <th style="width: 34%;">Chẩn đoán / Hướng xử trí mới</th>
+                <th style="width: 28%;">Ý nghĩa cơ chế</th>
+              </tr>
+            </thead>
+            <tbody>${whatIfRows}</tbody>
+          </table>
+        </div>
+
+        <div class="takeaway-bar">
+          ${q.takeaway}
+        </div>
+      </div>
+    `;
+
+    card.innerHTML = html;
+    container.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function getTopicTitle(t) {
+  const map = {
+    "VPM": "VPM & Thủng DD-TT",
+    "VRT": "Viêm Ruột Thừa",
+    "TR": "Tắc Ruột",
+    "GANMAT": "Gan & Đường Mật",
+    "CTB": "Chấn Thương Bụng & XHTH"
+  };
+  return map[t] || t;
+}
+
+function onSelectAnswer(qId, idx) {
+  userAnswers[qId] = idx;
+  renderQuestions();
+  if (document.getElementById("error-drawer").classList.contains("show")) {
+    syncErrorContent();
+  }
+}
+
+function updateProgress() {
+  const total = QUESTIONS.length;
+  const answeredIds = Object.keys(userAnswers);
+  const doneCount = answeredIds.length;
+  let correctCount = 0;
+
+  answeredIds.forEach(id => {
+    const q = QUESTIONS.find(x => x.id === Number(id));
+    if (q && userAnswers[id] === q.ans) correctCount++;
+  });
+
+  const rate = doneCount === 0 ? 0 : Math.round((correctCount / doneCount) * 100);
+  document.getElementById("stat-progress").innerText = `${doneCount}/${total}`;
+  document.getElementById("stat-rate").innerText = `${rate}% (${correctCount} câu đúng)`;
+  document.getElementById("meter-fill").style.width = `${Math.round((doneCount / total) * 100)}%`;
+}
+
+document.getElementById("filter-container").addEventListener("click", (e) => {
+  if (!e.target.classList.contains("btn-tab")) return;
+  document.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  currentTopic = e.target.getAttribute("data-topic");
+  renderQuestions();
+});
+
+function resetAll() {
+  if (!confirm("Bạn có chắc chắn muốn làm lại từ đầu?")) return;
+  userAnswers = {};
+  document.getElementById("error-drawer").classList.remove("show");
+  renderQuestions();
+}
+
+function toggleErrorDrawer() {
+  const drawer = document.getElementById("error-drawer");
+  drawer.classList.toggle("show");
+  if (drawer.classList.contains("show")) {
+    syncErrorContent();
+    drawer.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function syncErrorContent() {
+  const wrongList = QUESTIONS.filter(q => userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.ans);
+  const keys = ["A", "B", "C", "D"];
+  if (wrongList.length === 0) {
+    document.getElementById("error-content").value = "Hiện tại chưa có câu nào làm sai.";
+    return;
+  }
+  let md = `### Error Log — Ngoại Tiêu Hóa S3.3 (Đồng Bộ Chuẩn A1/A6)\n\n`;
+  wrongList.forEach(q => {
+    const chosen = keys[userAnswers[q.id]];
+    const right = keys[q.ans];
+    md += `- **Câu ${q.id} [${getTopicTitle(q.topic)} - ${q.tag}]:** Chọn nhầm \`${chosen}\` | Đáp án đúng \`${right}\`\n`;
+    md += `  - *Quy tắc lâm sàng:* \`${q.takeaway}\`\n`;
+  });
+  document.getElementById("error-content").value = md;
+}
+
+function copyErrorContent() {
+  const area = document.getElementById("error-content");
+  area.select();
+  document.execCommand("copy");
+  alert("Đã copy toàn bộ Error Log vào bộ nhớ tạm!");
+}
+
+renderQuestions();
+</script>
+</body>
+</html>

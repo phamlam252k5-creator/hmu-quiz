@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HMU S3.3 — Ngân Hàng 45 Câu CTCH &amp; Y Học Thể Thao (Giải Phẫu, A6 &amp; Mini-CEX)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --brand: #0f766e;
+      --brand-light: #f0fdfa;
+      --border: #e2e8f0;
+      --border-dark: #cbd5e1;
+      --correct: #166534;
+      --correct-bg: #f0fdf4;
+      --correct-border: #86efac;
+      --wrong: #991b1b;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #fca5a5;
+      --tag-bg: #f1f5f9;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid #1e293b;
+    }
+    .top-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-badge {
+      background: var(--brand);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .nav-stats {
+      display: flex;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .nav-stats b { color: #ffffff; }
+    .meter-bar {
+      height: 4px;
+      background: #1e293b;
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: #14b8a6;
+      transition: width 0.25s ease;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 12px 48px;
+    }
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .btn-tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-tab.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-action.primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .q-num {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--brand);
+    }
+    .q-tag {
+      font-size: 0.76rem;
+      background: var(--tag-bg);
+      color: var(--text-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .diagram-box {
+      margin: 10px 0 14px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .diagram-cap {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-style: italic;
+    }
+    .q-stem {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+    .q-lead {
+      font-weight: 700;
+      margin-top: 8px;
+      color: #0f172a;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      min-height: 48px;
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      border-radius: 9px;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      line-height: 1.45;
+    }
+    .opt-key {
+      font-weight: 700;
+      min-width: 22px;
+      color: var(--text-muted);
+    }
+    .opt-btn.selected-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+      font-weight: 600;
+    }
+    .opt-btn.selected-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+      font-weight: 600;
+    }
+    .opt-btn.reveal-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+    .exp-box {
+      margin-top: 16px;
+      border-top: 1px dashed var(--border-dark);
+      padding-top: 14px;
+      display: none;
+    }
+    .exp-box.show { display: block; }
+    .exp-section { margin-bottom: 14px; }
+    .exp-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--brand);
+      margin-bottom: 5px;
+    }
+    .exp-body {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+    .distractor-item {
+      margin-bottom: 5px;
+      font-size: 0.89rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .matrix-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .matrix-table th, .matrix-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .matrix-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .takeaway-bar {
+      background: var(--brand-light);
+      border-left: 4px solid var(--brand);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: #134e4a;
+    }
+    .error-drawer {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .error-drawer.show { display: block; }
+    .error-drawer textarea {
+      width: 100%;
+      min-height: 160px;
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <div class="nav-title">
+        <span class="nav-badge">HMU S3.3</span>
+        <span>VRT &amp; Sỏi OMC — 6 Câu Chốt Bẫy A6/SOE</span>
+      </div>
+      <div class="nav-stats">
+        <span>Tiến độ: <b id="stat-progress">0/6</b></span>
+        <span>Chính xác: <b id="stat-rate">0%</b></span>
+      </div>
+    </div>
+    <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="filter-scroll" id="filter-container">
+        <button class="btn-tab active" data-topic="ALL">Tất cả (6)</button>
+        <button class="btn-tab" data-topic="VRT">1. Viêm ruột thừa (3)</button>
+        <button class="btn-tab" data-topic="OMC">2. Sỏi đường mật chính (3)</button>
+      </div>
+      <div class="action-row">
+        <button class="btn-action primary" onclick="toggleErrorDrawer()">Xuất Error Log Câu Sai</button>
+        <button class="btn-action" onclick="resetAll()">Làm Lại Từ Đầu</button>
+      </div>
+    </section>
+
+    <section class="error-drawer" id="error-drawer">
+      <strong>Sổ Ghi Chú Câu Sai (Copy dán vào Error_Log_S3.3_MCQ.md)</strong>
+      <textarea id="error-content" readonly></textarea>
+      <div class="action-row" style="margin-top: 8px;">
+        <button class="btn-action primary" onclick="copyErrorContent()">Copy Toàn Bộ</button>
+        <button class="btn-action" onclick="toggleErrorDrawer()">Đóng</button>
+      </div>
+    </section>
+
+    <section id="quiz-container"></section>
+  </main>
+
+<script>
+const DIAGRAMS = {};
+
+const QUESTIONS = [
+  {
+    "id": 1,
+    "topic": "VRT",
+    "tag": "Lec03 — Siêu âm chẩn đoán Viêm ruột thừa cấp",
+    "stem": "Một bệnh nhân nữ 22 tuổi đau âm ỉ vùng quanh rốn từ 10 giờ trước, nay đau khu trú về hố chậu phải, buồn nôn, sốt 37,9°C, bạch cầu 12,4 G/L.",
+    "lead": "Tiêu chuẩn chẩn đoán Viêm ruột thừa cấp trên siêu âm ổ bụng là gì?",
+    "options": [
+      "Đường kính ruột thừa > 6 mm, thành dày > 2 mm, đè đầu dò không xẹp kèm thâm nhiễm mỡ xung quanh",
+      "Có nhiều mức nước hơi ở hố chậu trái",
+      "Túi mật căng to thành dày 5 mm",
+      "Đường kính ruột thừa ≤ 4 mm và xẹp hoàn toàn khi đè đầu dò"
+    ],
+    "ans": 0,
+    "rationale": "Trên siêu âm, ruột thừa viêm điển hình có đường kính ngoài > 6 mm, ấn đè bằng đầu dò không xẹp, có thể thấy sỏi phân và thâm nhiễm mỡ quanh ruột thừa.",
+    "distractors": [
+      "Phương án nhiễu: Ruột thừa bình thường đường kính ≤ 6 mm và xẹp khi ấn.",
+      "Phương án nhiễu: Không phải dấu hiệu của VRT."
+    ],
+    "whatIf": [
+      [
+        "Bệnh nhân béo phì, nhiều hơi ruột khiến siêu âm không thấy ruột thừa nhưng lâm sàng nghi ngờ cao",
+        "Chụp CT ổ bụng",
+        "CT có độ nhạy và đặc hiệu > 95% trong chẩn đoán VRT"
+      ],
+      [
+        "Phụ nữ trong độ tuổi sinh đẻ đau HCP",
+        "Bắt buộc thử beta-hCG và siêu âm phần phụ",
+        "Loại trừ chửa ngoài tử cung vỡ, nang buồng trứng xoắn"
+      ]
+    ],
+    "takeaway": "[Lec03] Siêu âm VRT: Đường kính > 6 mm, đè không xẹp; phụ nữ trẻ nhớ loại trừ chửa ngoài tử cung."
+  },
+  {
+    "id": 2,
+    "topic": "VRT",
+    "tag": "Lec03 — Xử trí Đám quánh ruột thừa",
+    "stem": "Bệnh nhân nam 45 tuổi đau hố chậu phải đã 6 ngày tự uống thuốc ở nhà. Hiện tại hết sốt, ăn uống được, khám hố chậu phải sờ thấy một mảng cứng ranh giới rõ, ấn đau nhẹ, bạch cầu 9,8 G/L.",
+    "lead": "Hướng xử trí đúng chuẩn nhất cho bệnh nhân này là gì?",
+    "options": [
+      "Mổ mở cắt ruột thừa cấp cứu ngay trong đêm",
+      "Điều trị nội khoa bằng kháng sinh phổ rộng, theo dõi sát và hẹn cắt ruột thừa nguội sau 3–6 tháng",
+      "Cho bệnh nhân về nhà không cần dùng thuốc",
+      "Chọc hút dẫn lưu khối cứng qua da ngay lập tức"
+    ],
+    "ans": 1,
+    "rationale": "Đây là bệnh cảnh Đám quánh ruột thừa (ruột thừa viêm được mạc nối lớn và các quai ruột bao bọc khu trú lại). Mổ cấp cứu lúc này rất khó bóc tách, dễ làm rách ruột và chảy máu nặng; cần điều trị kháng sinh bảo tồn theo dõi và mổ cắt ruột thừa nguội sau 3–6 tháng.",
+    "distractors": [
+      "Phương án nhiễu: Chống chỉ định mổ cấp cứu ở đám quánh ruột thừa ổn định.",
+      "Phương án nhiễu: Đám quánh là khối viêm dính chưa hóa mủ, không chọc hút.",
+      "Phương án nhiễu: Phải dùng kháng sinh và theo dõi đề phòng tiến triển thành áp xe."
+    ],
+    "whatIf": [
+      [
+        "Khối HCP căng đau, ranh giới rõ kèm sốt cao dao động 39°C, siêu âm có ổ dịch mủ",
+        "Áp xe ruột thừa",
+        "Chọc hút dẫn lưu ổ áp xe dưới siêu âm + kháng sinh"
+      ],
+      [
+        "Đám quánh đang điều trị kháng sinh nhưng sốt trở lại, đau lan khắp bụng",
+        "Áp xe vỡ gây viêm phúc mạc",
+        "Chuyển mổ cấp cứu rửa bụng và dẫn lưu"
+      ]
+    ],
+    "takeaway": "[Lec03] Đám quánh RT (ổn định, không sốt) → Kháng sinh bảo tồn, KHÔNG mổ ngay."
+  },
+  {
+    "id": 3,
+    "topic": "VRT",
+    "tag": "Lec03 — Thể lâm sàng VRT sau manh tràng & tiểu khung",
+    "stem": "Một bệnh nhân nam 30 tuổi đau vùng thắt lưng phải và hông phải kèm sốt nhẹ 38°C, phản ứng thành bụng trước hố chậu phải không rõ. Khi cho bệnh nhân nằm nghiêng trái và duỗi quá mức khớp háng phải thì đau tăng chói.",
+    "lead": "Dấu hiệu vừa khám gọi là gì và gợi ý ruột thừa nằm ở vị trí giải phẫu nào?",
+    "options": [
+      "Dấu hiệu Murphy — gợi ý viêm túi mật cấp",
+      "Dấu hiệu Rovsing — gợi ý thủng dạ dày",
+      "Dấu hiệu cơ thắt lưng chậu — gợi ý viêm ruột thừa nằm sau manh tràng",
+      "Dấu hiệu cơ bịt — gợi ý ruột thừa nằm dưới gan"
+    ],
+    "ans": 2,
+    "rationale": "Ruột thừa nằm sau manh tràng áp sát cơ thắt lưng chậu nên khi duỗi đùi làm căng cơ này sẽ gây đau chói (Psoas sign dương tính), đồng thời phản ứng thành bụng trước thường mờ hơn bình thường.",
+    "distractors": [
+      "Phương án nhiễu: Murphy khám viêm túi mật cấp ở hạ sườn phải.",
+      "Phương án nhiễu: Dấu hiệu cơ bịt gợi ý ruột thừa nằm ở tiểu khung.",
+      "Phương án nhiễu: Rovsing (ấn hố chậu trái đau hố chậu phải) gặp trong VRT điển hình."
+    ],
+    "whatIf": [
+      [
+        "Bệnh nhân VRT có triệu chứng đái buốt, đái rắt hoặc mót rặn tiêu chảy",
+        "Ruột thừa nằm ở tiểu khung sát bàng quang/trực tràng",
+        "Làm dấu hiệu cơ bịt và thăm trực tràng đau thành phải"
+      ],
+      [
+        "Thai phụ 30 tuần nghi VRT",
+        "Đau khu trú ở vùng mạng sườn phải hoặc dưới sườn phải",
+        "Do tử cung to đẩy manh tràng và ruột thừa lên cao"
+      ]
+    ],
+    "takeaway": "[Lec03] Psoas (+) = VRT sau manh tràng; Đái buốt/tiêu chảy + cơ bịt (+) = VRT tiểu khung."
+  },
+  {
+    "id": 4,
+    "topic": "OMC",
+    "tag": "Lec04 — Tam chứng Charcot & Ngũ chứng Reynolds",
+    "stem": "Bệnh nhân nữ 56 tuổi nhập viện vì đau dữ dội hạ sườn phải cách đây 1 ngày, sau đó sốt cao rét run 39,5°C và sáng nay xuất hiện vàng mắt vàng da, nước tiểu sẫm màu.",
+    "lead": "Trình tự xuất hiện triệu chứng của Tam chứng Charcot gợi ý bệnh lý nào và tình trạng nào cần báo động cấp cứu tối khẩn cấp?",
+    "options": [
+      "Viêm gan virus cấp — báo động khi AST > 1000 U/L",
+      "U đầu tụy — báo động khi túi mật căng to",
+      "Viêm tụy cấp — báo động khi Amylase tăng gấp 3 lần",
+      "Sỏi ống mật chủ — báo động khi chuyển thành Ngũ chứng Reynolds"
+    ],
+    "ans": 3,
+    "rationale": "Tam chứng Charcot điển hình cho sỏi OMC có nhiễm trùng đường mật với trình tự Đau HSP → Sốt rét run → Vàng da. Khi xuất hiện thêm sốc tụt HA và rối loạn tri giác gọi là Ngũ chứng Reynolds (Sốc nhiễm khuẩn đường mật), phải hồi sức + giải áp đường mật khẩn cấp.",
+    "distractors": [
+      "Phương án nhiễu: Không có trình tự Tam chứng Charcot.",
+      "Phương án nhiễu: U đầu tụy gây vàng da tăng dần KHÔNG đau kèm túi mật to."
+    ],
+    "whatIf": [
+      [
+        "Bệnh nhân vàng da tăng dần không đau, sờ thấy túi mật căng to không đau",
+        "Định luật Courvoisier — gợi ý U đầu tụy hoặc u bóng Vater",
+        "Chụp CT bụng đa dãy đánh giá khối u vùng đầu tụy"
+      ],
+      [
+        "Bệnh nhân có Ngũ chứng Reynolds (HA 75/40, lơ mơ)",
+        "Sốc nhiễm khuẩn đường mật",
+        "Hồi sức + kháng sinh + giải áp đường mật khẩn cấp (ERCP/PTBD/Kehr)"
+      ]
+    ],
+    "takeaway": "[Lec04] Charcot (Đau → Sốt → Vàng da) = Sỏi OMC; Reynolds (+ Sốc + Rối loạn tri giác) = Giải áp khẩn cấp."
+  },
+  {
+    "id": 5,
+    "topic": "OMC",
+    "tag": "Lec04 — Chẩn đoán hình ảnh & Dẫn lưu Kehr",
+    "stem": "Bệnh nhân sỏi ống mật chủ được phẫu thuật mở ống mật chủ lấy sỏi và đặt ống dẫn lưu Kehr (hình chữ T) ra thành bụng.",
+    "lead": "Thời điểm và điều kiện an toàn để rút ống dẫn lưu Kehr là gì?",
+    "options": [
+      "Để tối thiểu 10–14 ngày để tạo đường hầm vững chắc, kẹp thử không đau không sốt và chụp X-quang đường mật qua Kehr thấy thuốc xuống tá tràng thông tốt mới rút",
+      "Để ống Kehr vĩnh viễn suốt đời",
+      "Rút ngay sau mổ 24 giờ khi bệnh nhân trung tiện được",
+      "Rút cố định vào ngày thứ 3 không cần chụp kiểm tra"
+    ],
+    "ans": 0,
+    "rationale": "Ống Kehr cần tối thiểu 10–14 ngày để tổ chức xơ tạo thành đường hầm kín quanh ống từ OMC ra thành bụng; nếu rút sớm mật sẽ tràn vào ổ bụng gây viêm phúc mạc mật. Trước khi rút phải kẹp thử ngắt quãng/liên tục và chụp đường mật qua Kehr xác nhận hết sỏi sót và thuốc thông tốt xuống tá tràng.",
+    "distractors": [
+      "Phương án nhiễu: Rút sớm ngày 1–3 gây rò mật vào ổ bụng cực kỳ nguy hiểm.",
+      "Phương án nhiễu: Không để vĩnh viễn khi đường mật đã thông."
+    ],
+    "whatIf": [
+      [
+        "Cận lâm sàng không xâm lấn tốt nhất để chẩn đoán sỏi OMC trước mổ",
+        "Cộng hưởng từ đường mật (MRCP)",
+        "Độ nhạy và độ đặc hiệu > 90–95%, nhìn rõ toàn bộ cây đường mật"
+      ],
+      [
+        "Biến chứng hay gặp sau nội soi mật tụy ngược dòng (ERCP)",
+        "Viêm tụy cấp sau ERCP, chảy máu, thủng tá tràng",
+        "Theo dõi đau bụng và Amylase sau thủ thuật"
+      ]
+    ],
+    "takeaway": "[Lec04] MRCP = Tiêu chuẩn vàng không xâm lấn; Rút Kehr sau 10–14 ngày sau khi kẹp thử ổn + chụp XQ thông tốt."
+  },
+  {
+    "id": 6,
+    "topic": "VRT",
+    "tag": "Lec03 — Khám & Đọc bảng điểm Alvarado",
+    "stem": "Một bệnh nhân vào viện nghi ngờ Viêm ruột thừa cấp được bác sĩ đánh giá theo thang điểm Alvarado (tổng 10 điểm).",
+    "lead": "Trong thang điểm Alvarado, hai yếu tố nào được tính 2 điểm (nặng ký nhất)?",
+    "options": [
+      "Chán ăn và buồn nôn/nôn",
+      "Ấn đau hố chậu phải và Tăng bạch cầu",
+      "Sốt > 37,3°C và Phản ứng dội (Blumberg)",
+      "Đau di chuyển từ thượng vị xuống HCP và Chuyển trái bạch cầu"
+    ],
+    "ans": 1,
+    "rationale": "Thang điểm Alvarado (MANTRELS - 10 điểm): Di chuyển đau (1), Chán ăn (1), Buồn nôn/nôn (1), Ấn đau HCP (2), Phản ứng dội (1), Sốt (1), Tăng bạch cầu (2), Chuyển trái NEUT (1). ≥ 7 điểm nguy cơ cao VRT.",
+    "distractors": [
+      "A, C, D đều là các tiêu chí chỉ được 1 điểm mỗi mục."
+    ],
+    "whatIf": [
+      [
+        "Alvarado 1–4 điểm",
+        "Nguy cơ thấp",
+        "Tìm nguyên nhân khác hoặc theo dõi ngoại trú"
+      ],
+      [
+        "Alvarado 5–6 điểm",
+        "Nghi ngờ (trung bình)",
+        "Làm siêu âm hoặc CT ổ bụng xác định"
+      ]
+    ],
+    "takeaway": "[Lec03] Alvarado 10 điểm: Ấn đau HCP (2đ) + Tăng bạch cầu (2đ); ≥ 7 điểm khả năng cao VRT."
+  }
+];
+
+let currentTopic = "ALL";
+const STORAGE_KEY = "hmu_s33_vrt_omc_quiz_v1_6q";
+let userAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers));
+}
+
+function getTopicTitle(t) {
+  const map = {
+    "VRT": "Viêm ruột thừa cấp",
+    "OMC": "Sỏi đường mật chính"
+  };
+  return map[t] || t;
+}
+
+function renderQuestions() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  const list = currentTopic === "ALL" ? QUESTIONS : QUESTIONS.filter(q => q.topic === currentTopic);
+  const keys = ["A", "B", "C", "D"];
+
+  list.forEach(q => {
+    const selected = userAnswers[q.id];
+    const isAnswered = selected !== undefined;
+
+    const card = document.createElement("article");
+    card.className = "q-card";
+
+    let diagramHtml = "";
+    if (q.diagram && DIAGRAMS[q.diagram]) {
+      diagramHtml = `
+        <div class="diagram-box">
+          ${DIAGRAMS[q.diagram]}
+          <div class="diagram-cap">Hình minh họa giải phẫu định hướng (trả lời câu hỏi dựa trên các mốc đánh số trên hình)</div>
+        </div>`;
+    }
+
+    let optsHtml = "";
+    q.options.forEach((opt, idx) => {
+      let cls = "opt-btn";
+      if (isAnswered) {
+        if (idx === selected && idx === q.ans) cls += " selected-correct";
+        else if (idx === selected && idx !== q.ans) cls += " selected-wrong";
+        else if (idx === q.ans) cls += " reveal-correct";
+      }
+      optsHtml += `
+        <button class="${cls}" onclick="onSelectAnswer(${q.id}, ${idx})">
+          <span class="opt-key">${keys[idx]}.</span>
+          <span>${opt}</span>
+        </button>`;
+    });
+
+    const distractorHtml = q.distractors.map(d => `<div class="distractor-item">• ${d}</div>`).join("");
+    const whatIfRows = q.whatIf.map(row => `
+      <tr>
+        <td>${row[0]}</td>
+        <td><strong>${row[1]}</strong></td>
+        <td>${row[2]}</td>
+      </tr>`).join("");
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Câu ${q.id} — ${getTopicTitle(q.topic)}</span>
+        <span class="q-tag">${q.tag}</span>
+      </div>
+      ${diagramHtml}
+      <div class="q-stem">
+        <div>${q.stem}</div>
+        <div class="q-lead">${q.lead}</div>
+      </div>
+      <div class="options-list">${optsHtml}</div>
+      <div class="exp-box ${isAnswered ? "show" : ""}">
+        <div class="exp-section">
+          <span class="exp-label">1. Cơ Chế Bệnh Sinh &amp; Minh Chứng</span>
+          <div class="exp-body">${q.rationale}</div>
+        </div>
+        <div class="exp-section">
+          <span class="exp-label">2. Phân Tích Phương Án Nhiễu</span>
+          <div class="exp-body">${distractorHtml}</div>
+        </div>
+        <div class="exp-section">
+          <span class="exp-label">3. Ma Trận Biến Thể Đề Thi</span>
+          <div class="table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th style="width: 36%;">Dữ kiện thay đổi</th>
+                  <th style="width: 34%;">Hướng xử trí mới</th>
+                  <th style="width: 30%;">Cơ chế khác biệt</th>
+                </tr>
+              </thead>
+              <tbody>${whatIfRows}</tbody>
+            </table>
+          </div>
+        </div>
+        <div class="takeaway-bar">${q.takeaway}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function onSelectAnswer(qId, idx) {
+  userAnswers[qId] = idx;
+  saveState();
+  renderQuestions();
+  if (document.getElementById("error-drawer").classList.contains("show")) {
+    syncErrorContent();
+  }
+}
+
+function updateProgress() {
+  const total = QUESTIONS.length;
+  const answeredIds = Object.keys(userAnswers);
+  const doneCount = answeredIds.length;
+  let correctCount = 0;
+
+  answeredIds.forEach(id => {
+    const q = QUESTIONS.find(x => x.id === Number(id));
+    if (q && userAnswers[id] === q.ans) correctCount++;
+  });
+
+  const rate = doneCount === 0 ? 0 : Math.round((correctCount / doneCount) * 100);
+  document.getElementById("stat-progress").innerText = `${doneCount}/${total}`;
+  document.getElementById("stat-rate").innerText = `${rate}% (${correctCount} đúng)`;
+  document.getElementById("meter-fill").style.width = `${Math.round((doneCount / total) * 100)}%`;
+}
+
+document.getElementById("filter-container").addEventListener("click", (e) => {
+  if (!e.target.classList.contains("btn-tab")) return;
+  document.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  currentTopic = e.target.getAttribute("data-topic");
+  renderQuestions();
+});
+
+function resetAll() {
+  if (!confirm("Bạn có chắc chắn muốn xóa tiến độ làm lại từ đầu?")) return;
+  userAnswers = {};
+  saveState();
+  document.getElementById("error-drawer").classList.remove("show");
+  renderQuestions();
+}
+
+function toggleErrorDrawer() {
+  const drawer = document.getElementById("error-drawer");
+  drawer.classList.toggle("show");
+  if (drawer.classList.contains("show")) {
+    syncErrorContent();
+    drawer.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function syncErrorContent() {
+  const wrongList = QUESTIONS.filter(q => userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.ans);
+  const keys = ["A", "B", "C", "D"];
+  if (wrongList.length === 0) {
+    document.getElementById("error-content").value = "Hiện tại chưa có câu nào làm sai.";
+    return;
+  }
+  let md = `### Error Log — CTCH & Y Học Thể Thao S3.3 (30 Câu)\n\n`;
+  wrongList.forEach(q => {
+    const chosen = keys[userAnswers[q.id]];
+    const right = keys[q.ans];
+    md += `- **Câu ${q.id} [${getTopicTitle(q.topic)} - ${q.tag}]:** Chọn nhầm ${chosen} | Đáp án đúng ${right}\n`;
+    md += `  - Quy tắc: ${q.takeaway}\n`;
+  });
+  document.getElementById("error-content").value = md;
+}
+
+function copyErrorContent() {
+  const area = document.getElementById("error-content");
+  area.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(area.value).then(() => alert("Đã copy Error Log!"));
+  } else {
+    document.execCommand("copy");
+    alert("Đã copy Error Log!");
+  }
+}
+
+renderQuestions();
+</script>
+</body>
+</html>

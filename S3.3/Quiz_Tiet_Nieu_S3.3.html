@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HMU S3.3 — Ngân Hàng 45 Câu CTCH &amp; Y Học Thể Thao (Giải Phẫu, A6 &amp; Mini-CEX)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --brand: #0f766e;
+      --brand-light: #f0fdfa;
+      --border: #e2e8f0;
+      --border-dark: #cbd5e1;
+      --correct: #166534;
+      --correct-bg: #f0fdf4;
+      --correct-border: #86efac;
+      --wrong: #991b1b;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #fca5a5;
+      --tag-bg: #f1f5f9;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid #1e293b;
+    }
+    .top-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-badge {
+      background: var(--brand);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .nav-stats {
+      display: flex;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .nav-stats b { color: #ffffff; }
+    .meter-bar {
+      height: 4px;
+      background: #1e293b;
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: #14b8a6;
+      transition: width 0.25s ease;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 12px 48px;
+    }
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .btn-tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-tab.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-action.primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .q-num {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--brand);
+    }
+    .q-tag {
+      font-size: 0.76rem;
+      background: var(--tag-bg);
+      color: var(--text-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .diagram-box {
+      margin: 10px 0 14px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .diagram-cap {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-style: italic;
+    }
+    .q-stem {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+    .q-lead {
+      font-weight: 700;
+      margin-top: 8px;
+      color: #0f172a;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      min-height: 48px;
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      border-radius: 9px;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      line-height: 1.45;
+    }
+    .opt-key {
+      font-weight: 700;
+      min-width: 22px;
+      color: var(--text-muted);
+    }
+    .opt-btn.selected-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+      font-weight: 600;
+    }
+    .opt-btn.selected-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+      font-weight: 600;
+    }
+    .opt-btn.reveal-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+    .exp-box {
+      margin-top: 16px;
+      border-top: 1px dashed var(--border-dark);
+      padding-top: 14px;
+      display: none;
+    }
+    .exp-box.show { display: block; }
+    .exp-section { margin-bottom: 14px; }
+    .exp-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--brand);
+      margin-bottom: 5px;
+    }
+    .exp-body {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+    .distractor-item {
+      margin-bottom: 5px;
+      font-size: 0.89rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .matrix-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .matrix-table th, .matrix-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .matrix-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .takeaway-bar {
+      background: var(--brand-light);
+      border-left: 4px solid var(--brand);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: #134e4a;
+    }
+    .error-drawer {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .error-drawer.show { display: block; }
+    .error-drawer textarea {
+      width: 100%;
+      min-height: 160px;
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <div class="nav-title">
+        <span class="nav-badge">HMU S3.3</span>
+        <span>Ngoại Tiết Niệu S3.3 — 6 Câu Trọng Tâm (Lec06, 07)</span>
+      </div>
+      <div class="nav-stats">
+        <span>Tiến độ: <b id="stat-progress">0/6</b></span>
+        <span>Chính xác: <b id="stat-rate">0%</b></span>
+      </div>
+    </div>
+    <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="filter-scroll" id="filter-container">
+        <button class="btn-tab active" data-topic="ALL">Tất cả (6)</button>
+        <button class="btn-tab" data-topic="SOI">1. Sỏi Tiết Niệu (3)</button>
+        <button class="btn-tab" data-topic="CTT">2. Chấn Thương Thận (2)</button>
+        <button class="btn-tab" data-topic="BT">3. Bí Tiểu Cấp (1)</button>
+      </div>
+      <div class="action-row">
+        <button class="btn-action primary" onclick="toggleErrorDrawer()">Xuất Error Log Câu Sai</button>
+        <button class="btn-action" onclick="resetAll()">Làm Lại Từ Đầu</button>
+      </div>
+    </section>
+
+    <section class="error-drawer" id="error-drawer">
+      <strong>Sổ Ghi Chú Câu Sai (Copy dán vào Error_Log_S3.3_MCQ.md)</strong>
+      <textarea id="error-content" readonly></textarea>
+      <div class="action-row" style="margin-top: 8px;">
+        <button class="btn-action primary" onclick="copyErrorContent()">Copy Toàn Bộ</button>
+        <button class="btn-action" onclick="toggleErrorDrawer()">Đóng</button>
+      </div>
+    </section>
+
+    <section id="quiz-container"></section>
+  </main>
+
+<script>
+const DIAGRAMS = {};
+
+const QUESTIONS = [
+  {
+    "id": 1,
+    "topic": "SOI",
+    "tag": "Lec06 — Đặc điểm các loại sỏi tiết niệu",
+    "stem": "Một bệnh nhân nam 52 tuổi tiền sử bệnh Gút vào viện vì cơn đau quặn thận phải. Siêu âm phát hiện sỏi niệu quản phải 8 mm gây ứ nước thận độ II, nhưng trên phim X-quang hệ tiết niệu không chuẩn bị (KUB) hoàn toàn không thấy bóng cản quang.",
+    "lead": "Bản chất loại sỏi nào phù hợp nhất với bệnh cảnh lâm sàng và hình ảnh học này?",
+    "options": [
+      "Sỏi Acid uric",
+      "Sỏi Struvite (nhiễm trùng)",
+      "Sỏi Calci oxalat",
+      "Sỏi Calci phosphat"
+    ],
+    "ans": 0,
+    "rationale": "Sỏi Acid uric (hay gặp ở bệnh nhân Gút, nước tiểu toan pH < 5,5) là loại sỏi KHÔNG cản quang trên phim X-quang KUB thông thường, nhưng nhìn thấy rõ trên Siêu âm và CT không cản quang.",
+    "distractors": [
+      "Phương án nhiễu: Sỏi Calci oxalat và phosphat cản quang rất mạnh trên KUB.",
+      "Phương án nhiễu: Sỏi Struvite thường tạo sỏi san hô cản quang vừa trong môi trường kiềm do vi khuẩn sinh urease."
+    ],
+    "whatIf": [
+      [
+        "Điều trị hỗ trợ hòa tan sỏi Acid uric",
+        "Kiềm hóa nước tiểu (Natri bicarbonat hoặc Kali citrat) giữ pH 6,5–7,0",
+        "Kết hợp uống nhiều nước và hạ acid uric máu"
+      ],
+      [
+        "Sỏi Struvite san hô",
+        "Liên quan vi khuẩn sinh men urease (Proteus, Klebsiella)",
+        "Gây kiềm hóa nước tiểu (pH > 7,2) và tái phát nhanh nếu còn mảnh sót"
+      ]
+    ],
+    "takeaway": "[Lec06] Sỏi Acid uric không cản quang trên KUB (thấy trên Siêu âm/CT); Sỏi Calci cản quang mạnh."
+  },
+  {
+    "id": 2,
+    "topic": "SOI",
+    "tag": "Lec06 — Cấp cứu sỏi niệu quản có nhiễm khuẩn",
+    "stem": "Bệnh nhân nữ 48 tuổi có sỏi niệu quản trái 1/3 trên kích thước 10 mm. Hiện tại bệnh nhân sốt cao 39,6°C, rét run, đau hố thắt lưng trái, rung thận trái (+), bạch cầu 19,5 G/L, siêu âm thấy thận trái ứ nước độ III dịch không đồng nhất.",
+    "lead": "Hướng xử trí cấp cứu ĐÚNG NHẤT ngay lúc này là gì?",
+    "options": [
+      "Cho uống thuốc giãn cơ và Tamsulosin chờ sỏi tự ra",
+      "Hồi sức, kháng sinh tĩnh mạch phổ rộng và dẫn lưu giải áp bể thận cấp cứu",
+      "Tán sỏi ngoài cơ thể cấp cứu ngay để giải phóng sỏi",
+      "Mổ cắt bỏ ngay thận trái"
+    ],
+    "ans": 1,
+    "rationale": "Sỏi niệu quản gây tắc nghẽn kèm nhiễm khuẩn tiết niệu (thận ứ mủ) là cấp cứu tối khẩn cấp. Chống chỉ định tuyệt đối tán sỏi ngay vì làm vi khuẩn tràn vào máu gây sốc nhiễm khuẩn nặng; bắt buộc dẫn lưu giải áp (sonde JJ hoặc PCN) + kháng sinh, hết nhiễm trùng mới xử trí sỏi thì hai.",
+    "distractors": [
+      "Phương án nhiễu: ESWL chống chỉ định khi đang có nhiễm khuẩn tiết niệu chưa kiểm soát.",
+      "Phương án nhiễu: Không điều trị nội bảo tồn khi thận đã ứ mủ nhiễm trùng.",
+      "Phương án nhiễu: Chỉ cắt thận khi thận mất hoàn toàn chức năng không thể bảo tồn."
+    ],
+    "whatIf": [
+      [
+        "Chỉ định Tán sỏi thận qua da (PCNL)",
+        "Sỏi thận > 2 cm, sỏi san hô, hoặc sỏi đài dưới > 1–1,5 cm",
+        "Hiệu quả sạch sỏi cao với sỏi lớn"
+      ],
+      [
+        "Chỉ định Nội soi niệu quản ngược dòng (URS)",
+        "Sỏi niệu quản 1/3 giữa – dưới (hoặc 1/3 trên thất bại ESWL)",
+        "Tán sỏi trực tiếp bằng laser"
+      ]
+    ],
+    "takeaway": "[Lec06] Sỏi gây tắc + Sốt cao/Thận ứ mủ → Cấm tán sỏi ngay, phải đặt sonde JJ / dẫn lưu thận cấp cứu + KS!"
+  },
+  {
+    "id": 3,
+    "topic": "SOI",
+    "tag": "Lec06 — Chống chỉ định Tán sỏi ngoài cơ thể (ESWL)",
+    "stem": "Bác sĩ Tiết niệu đang cân nhắc chỉ định Tán sỏi ngoài cơ thể (ESWL) cho một bệnh nhân có sỏi bể thận kích thước 14 mm.",
+    "lead": "Yếu tố nào sau đây là CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI của phương pháp tán sỏi ngoài cơ thể?",
+    "options": [
+      "Bệnh nhân 50 tuổi không có tăng huyết áp",
+      "Sỏi cản quang kích thước 14 mm ở bể thận",
+      "Bệnh nhân đang mang thai hoặc có rối loạn đông máu chưa điều chỉnh",
+      "Thận còn chức năng bài tiết bình thường"
+    ],
+    "ans": 2,
+    "rationale": "Chống chỉ định của ESWL gồm: phụ nữ có thai (sóng xung kích ảnh hưởng thai), rối loạn đông máu (nguy cơ tụ máu quanh thận nặng), nhiễm khuẩn tiết niệu chưa kiểm soát, tắc nghẽn đường niệu phía dưới sỏi, phình động mạch thận/động mạch chủ gần sỏi.",
+    "distractors": [
+      "A, C, D đều là các điều kiện thuận lợi cho ESWL."
+    ],
+    "whatIf": [
+      [
+        "Tiêu chuẩn vàng chẩn đoán sỏi tiết niệu (kể cả sỏi không cản quang)",
+        "CT hệ tiết niệu không tiêm thuốc cản quang (NCCT)",
+        "Độ nhạy > 95%, xác định kích thước, vị trí và độ cứng HU"
+      ],
+      [
+        "Quy tắc Đề xuất CLS của BS Ngô Đậu Quyền",
+        "Chỉ liệt kê CLS cần làm tiếp theo",
+        "Không chép lại các CLS đã có kết quả trong hồ sơ"
+      ]
+    ],
+    "takeaway": "[Lec06] ESWL chống chỉ định: Có thai, rối loạn đông máu, nhiễm khuẩn chưa ổn, tắc nghẽn dưới sỏi."
+  },
+  {
+    "id": 4,
+    "topic": "CTT",
+    "tag": "Lec07 — Phân độ Chấn thương thận theo AAST",
+    "stem": "Bệnh nhân nam 26 tuổi tai nạn xe máy đập vùng thắt lưng phải vào thành cầu, vào viện đái máu đại thể toàn bãi. Chụp CT bụng có tiêm thuốc cản quang thấy đường vỡ nhu mô thận phải sâu 2 cm, thông vào hệ thống đài bể thận và có thoát thuốc cản quang ra khoang quanh thận, không tổn thương cuống mạch thận.",
+    "lead": "Tổn thương thận này được phân loại vào độ mấy theo bảng phân độ AAST?",
+    "options": [
+      "Độ V",
+      "Độ III",
+      "Độ II",
+      "Độ IV"
+    ],
+    "ans": 3,
+    "rationale": "Theo phân độ AAST: Độ I (đụng dập/tụ máu dưới bao), Độ II (rách vỏ < 1 cm không thông đài bể thận), Độ III (rách vỏ > 1 cm không thông đài bể thận, không thoát nước tiểu), Độ IV (rách nhu mô thông vào đài bể thận có thoát nước tiểu hoặc tổn thương mạch nhánh/huyết khối tĩnh mạch thận), Độ V (thận vỡ nát nhiều mảnh hoặc đứt rời cuống mạch thận).",
+    "distractors": [
+      "Phương án nhiễu: Độ II và III chưa thông vào hệ thống đài bể thận.",
+      "Phương án nhiễu: Độ V là thận vỡ nát hoặc đứt cuống mạch thận."
+    ],
+    "whatIf": [
+      [
+        "Dấu hiệu quan trọng nhất quyết định MỔ CẤP CỨU trong chấn thương thận",
+        "Huyết động không ổn định (tụt HA, sốc mất máu không đáp ứng hồi sức)",
+        "Độ I–IV huyết động ổn định đa số điều trị bảo tồn thành công"
+      ],
+      [
+        "Nếu khối máu tụ vùng hố thắt lưng to lên nhanh hoặc đái máu đỏ tươi kéo dài cần truyền > 2–3 ĐV máu",
+        "Can thiệp nút mạch chọn lọc (TAE) hoặc mổ thám sát",
+        "Ưu tiên nút mạch nếu huyết động còn giữ được"
+      ]
+    ],
+    "takeaway": "[Lec07] AAST: Độ III (rách > 1cm chưa thông đài bể thận); Độ IV (thông đài bể thận thoát nước tiểu); Mổ ngay khi huyết động không ổn."
+  },
+  {
+    "id": 5,
+    "topic": "CTT",
+    "tag": "Lec07 — Nghiệm pháp 3 cốc & Chỉ định điều trị bảo tồn",
+    "stem": "Một bệnh nhân nam 32 tuổi vào viện vì chấn thương thận kín độ III bên phải. Hiện tại mạch 84 lần/phút, huyết áp 120/75 mmHg, bụng mềm, nước tiểu hồng nhạt.",
+    "lead": "Nguyên tắc điều trị bảo tồn chuẩn mực tại khoa Ngoại Tiết niệu cho bệnh nhân này là gì?",
+    "options": [
+      "Nằm bất động tuyệt đối tại giường, theo dõi sát mạch – huyết áp, độ căng khối máu tụ thắt lưng, màu sắc nước tiểu và Hb/Hct định kỳ; dùng kháng sinh và giảm đau",
+      "Cho bệnh nhân đi lại vận động nhẹ nhàng ngay để tránh huyết khối",
+      "Mổ mở khâu bao thận ngay để phòng xơ hóa",
+      "Đặt sonde niệu đạo bơm rửa bàng quang liên tục bằng nước nóng"
+    ],
+    "ans": 0,
+    "rationale": "Hơn 85–90% chấn thương thận kín (độ I–IV huyết động ổn định) điều trị bảo tồn thành công bằng: bất động tuyệt đối tại giường (thường 1–2 tuần đến khi hết đái máu đại thể), theo dõi sinh hiệu, vòng bụng/khối máu tụ thắt lưng, màu sắc nước tiểu (dán ống nghiệm theo dõi từng bãi), Hb/Hct và dùng kháng sinh phòng bội nhiễm khối máu tụ.",
+    "distractors": [
+      "Phương án nhiễu: Vận động sớm làm bong cục máu đông gây chảy máu tái phát nặng.",
+      "Phương án nhiễu: Không bơm nước nóng và không mổ khi huyết động ổn định."
+    ],
+    "whatIf": [
+      [
+        "Trong theo dõi bảo tồn chấn thương thận, có nên dùng thuốc cầm máu ồ ạt như Tranexamic acid khi đang đái máu đại thể nhiều?",
+        "Thận trọng hoặc tránh nếu đang tắc cục máu đông niệu quản",
+        "Cục máu đông cứng có thể gây bít tắc niệu quản làm cơn đau quặn thận và ứ nước"
+      ],
+      [
+        "Nghiệm pháp 3 cốc trong đái máu",
+        "Đầu bãi (niệu đạo) — Cuối bãi (bàng quang/tiền liệt tuyến) — Toàn bãi (thận/niệu quản)",
+        "Giúp định khu vị trí chảy máu"
+      ]
+    ],
+    "takeaway": "[Lec07] CT thận huyết động ổn → Bảo tồn (nằm bất động tại giường, theo dõi mạch/HA, khối máu tụ, Hb/Hct, nước tiểu)."
+  },
+  {
+    "id": 6,
+    "topic": "BT",
+    "tag": "Tiết niệu — Xử trí Bí tiểu cấp (Chấn thương niệu đạo vs Phì đại TLT)",
+    "stem": "Bệnh nhân nam 35 tuổi sau ngã ngồi dạng chân lên thanh sắt (chấn thương kiểu cưỡi ngựa), vào viện vì bí tiểu hoàn toàn, cầu bàng quang căng to, khám thấy có máu rỉ ra ở lỗ sáo (miệng niệu đạo) và tụ máu hình cánh bướm vùng tầng sinh môn.",
+    "lead": "Hành động xử trí cấp cứu ĐÚNG NHẤT để giải áp bàng quang ở bệnh nhân này là gì?",
+    "options": [
+      "Cho bệnh nhân uống thuốc lợi tiểu Furosemid",
+      "CHỐNG CHỈ ĐỊNH đặt sonde niệu đạo; tiến hành dẫn lưu bàng quang trên xương mu",
+      "Cố gắng đặt thông tiểu qua đường niệu đạo thật nhanh",
+      "Ép mạnh tay lên vùng hạ vị cho nước tiểu tự thoát ra"
+    ],
+    "ans": 1,
+    "rationale": "Chấn thương tầng sinh môn kiểu cưỡi ngựa kèm rỉ máu lỗ sáo và tụ máu hình cánh bướm là dấu hiệu kinh điển của Vỡ/đứt niệu đạo trước. Đặt sonde niệu đạo mù sẽ làm rách rộng thêm niệu đạo (biến đứt bán phần thành hoàn toàn) và nhiễm trùng khối máu tụ → Bắt buộc dẫn lưu bàng quang trên xương mu.",
+    "distractors": [
+      "Phương án nhiễu: Chống chỉ định tuyệt đối đặt sonde niệu đạo khi nghi ngờ tổn thương niệu đạo.",
+      "Phương án nhiễu: Làm bàng quang căng vỡ thêm."
+    ],
+    "whatIf": [
+      [
+        "Bí tiểu cấp ở cụ ông 75 tuổi do tăng sản lành tính tuyến tiền liệt (không chấn thương)",
+        "Đặt sonde tiểu niệu đạo vô khuẩn (hoặc dẫn lưu trên xương mu nếu đặt thất bại/hẹp khít)",
+        "Chú ý xả nước tiểu từ từ nếu cầu bàng quang quá căng để tránh chảy máu bàng quang do giảm áp đột ngột"
+      ],
+      [
+        "Dấu hiệu nghi ngờ vỡ niệu đạo sau trong vỡ khung chậu",
+        "Rỉ máu lỗ sáo, tụ máu tầng sinh môn, thăm trực tràng thấy tuyến tiền liệt bị đẩy lên cao",
+        "Tuyệt đối không đặt sonde niệu đạo, chụp niệu đạo ngược dòng đánh giá"
+      ]
+    ],
+    "takeaway": "[Bí tiểu cấp] Rỉ máu lỗ sáo / tụ máu tầng sinh môn = Nghi vỡ niệu đạo → Cấm đặt sonde niệu đạo, phải dẫn lưu trên xương mu!"
+  }
+];
+
+let currentTopic = "ALL";
+const STORAGE_KEY = "hmu_s33_tiet_nieu_quiz_v1_6q";
+let userAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers));
+}
+
+function getTopicTitle(t) {
+  const map = {
+    "SOI": "Sỏi tiết niệu",
+    "CTT": "Chấn thương thận",
+    "BT": "Bí tiểu cấp"
+  };
+  return map[t] || t;
+}
+
+function renderQuestions() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  const list = currentTopic === "ALL" ? QUESTIONS : QUESTIONS.filter(q => q.topic === currentTopic);
+  const keys = ["A", "B", "C", "D"];
+
+  list.forEach(q => {
+    const selected = userAnswers[q.id];
+    const isAnswered = selected !== undefined;
+
+    const card = document.createElement("article");
+    card.className = "q-card";
+
+    let diagramHtml = "";
+    if (q.diagram && DIAGRAMS[q.diagram]) {
+      diagramHtml = `
+        <div class="diagram-box">
+          ${DIAGRAMS[q.diagram]}
+          <div class="diagram-cap">Hình minh họa giải phẫu định hướng (trả lời câu hỏi dựa trên các mốc đánh số trên hình)</div>
+        </div>`;
+    }
+
+    let optsHtml = "";
+    q.options.forEach((opt, idx) => {
+      let cls = "opt-btn";
+      if (isAnswered) {
+        if (idx === selected && idx === q.ans) cls += " selected-correct";
+        else if (idx === selected && idx !== q.ans) cls += " selected-wrong";
+        else if (idx === q.ans) cls += " reveal-correct";
+      }
+      optsHtml += `
+        <button class="${cls}" onclick="onSelectAnswer(${q.id}, ${idx})">
+          <span class="opt-key">${keys[idx]}.</span>
+          <span>${opt}</span>
+        </button>`;
+    });
+
+    const distractorHtml = q.distractors.map(d => `<div class="distractor-item">• ${d}</div>`).join("");
+    const whatIfRows = q.whatIf.map(row => `
+      <tr>
+        <td>${row[0]}</td>
+        <td><strong>${row[1]}</strong></td>
+        <td>${row[2]}</td>
+      </tr>`).join("");
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Câu ${q.id} — ${getTopicTitle(q.topic)}</span>
+        <span class="q-tag">${q.tag}</span>
+      </div>
+      ${diagramHtml}
+      <div class="q-stem">
+        <div>${q.stem}</div>
+        <div class="q-lead">${q.lead}</div>
+      </div>
+      <div class="options-list">${optsHtml}</div>
+      <div class="exp-box ${isAnswered ? "show" : ""}">
+        <div class="exp-section">
+          <span class="exp-label">1. Cơ Chế Bệnh Sinh &amp; Minh Chứng</span>
+          <div class="exp-body">${q.rationale}</div>
+        </div>
+        <div class="exp-section">
+          <span class="exp-label">2. Phân Tích Phương Án Nhiễu</span>
+          <div class="exp-body">${distractorHtml}</div>
+        </div>
+        <div class="exp-section">
+          <span class="exp-label">3. Ma Trận Biến Thể Đề Thi</span>
+          <div class="table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th style="width: 36%;">Dữ kiện thay đổi</th>
+                  <th style="width: 34%;">Hướng xử trí mới</th>
+                  <th style="width: 30%;">Cơ chế khác biệt</th>
+                </tr>
+              </thead>
+              <tbody>${whatIfRows}</tbody>
+            </table>
+          </div>
+        </div>
+        <div class="takeaway-bar">${q.takeaway}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function onSelectAnswer(qId, idx) {
+  userAnswers[qId] = idx;
+  saveState();
+  renderQuestions();
+  if (document.getElementById("error-drawer").classList.contains("show")) {
+    syncErrorContent();
+  }
+}
+
+function updateProgress() {
+  const total = QUESTIONS.length;
+  const answeredIds = Object.keys(userAnswers);
+  const doneCount = answeredIds.length;
+  let correctCount = 0;
+
+  answeredIds.forEach(id => {
+    const q = QUESTIONS.find(x => x.id === Number(id));
+    if (q && userAnswers[id] === q.ans) correctCount++;
+  });
+
+  const rate = doneCount === 0 ? 0 : Math.round((correctCount / doneCount) * 100);
+  document.getElementById("stat-progress").innerText = `${doneCount}/${total}`;
+  document.getElementById("stat-rate").innerText = `${rate}% (${correctCount} đúng)`;
+  document.getElementById("meter-fill").style.width = `${Math.round((doneCount / total) * 100)}%`;
+}
+
+document.getElementById("filter-container").addEventListener("click", (e) => {
+  if (!e.target.classList.contains("btn-tab")) return;
+  document.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  currentTopic = e.target.getAttribute("data-topic");
+  renderQuestions();
+});
+
+function resetAll() {
+  if (!confirm("Bạn có chắc chắn muốn xóa tiến độ làm lại từ đầu?")) return;
+  userAnswers = {};
+  saveState();
+  document.getElementById("error-drawer").classList.remove("show");
+  renderQuestions();
+}
+
+function toggleErrorDrawer() {
+  const drawer = document.getElementById("error-drawer");
+  drawer.classList.toggle("show");
+  if (drawer.classList.contains("show")) {
+    syncErrorContent();
+    drawer.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function syncErrorContent() {
+  const wrongList = QUESTIONS.filter(q => userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.ans);
+  const keys = ["A", "B", "C", "D"];
+  if (wrongList.length === 0) {
+    document.getElementById("error-content").value = "Hiện tại chưa có câu nào làm sai.";
+    return;
+  }
+  let md = `### Error Log — CTCH & Y Học Thể Thao S3.3 (30 Câu)\n\n`;
+  wrongList.forEach(q => {
+    const chosen = keys[userAnswers[q.id]];
+    const right = keys[q.ans];
+    md += `- **Câu ${q.id} [${getTopicTitle(q.topic)} - ${q.tag}]:** Chọn nhầm ${chosen} | Đáp án đúng ${right}\n`;
+    md += `  - Quy tắc: ${q.takeaway}\n`;
+  });
+  document.getElementById("error-content").value = md;
+}
+
+function copyErrorContent() {
+  const area = document.getElementById("error-content");
+  area.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(area.value).then(() => alert("Đã copy Error Log!"));
+  } else {
+    document.execCommand("copy");
+    alert("Đã copy Error Log!");
+  }
+}
+
+renderQuestions();
+</script>
+</body>
+</html>

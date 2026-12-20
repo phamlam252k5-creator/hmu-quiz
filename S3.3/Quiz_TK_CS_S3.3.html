@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HMU S3.3 — Ngân Hàng 45 Câu CTCH &amp; Y Học Thể Thao (Giải Phẫu, A6 &amp; Mini-CEX)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --brand: #0f766e;
+      --brand-light: #f0fdfa;
+      --border: #e2e8f0;
+      --border-dark: #cbd5e1;
+      --correct: #166534;
+      --correct-bg: #f0fdf4;
+      --correct-border: #86efac;
+      --wrong: #991b1b;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #fca5a5;
+      --tag-bg: #f1f5f9;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid #1e293b;
+    }
+    .top-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-badge {
+      background: var(--brand);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .nav-stats {
+      display: flex;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .nav-stats b { color: #ffffff; }
+    .meter-bar {
+      height: 4px;
+      background: #1e293b;
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: #14b8a6;
+      transition: width 0.25s ease;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 12px 48px;
+    }
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .btn-tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-tab.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-action.primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .q-num {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--brand);
+    }
+    .q-tag {
+      font-size: 0.76rem;
+      background: var(--tag-bg);
+      color: var(--text-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .diagram-box {
+      margin: 10px 0 14px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .diagram-cap {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-style: italic;
+    }
+    .q-stem {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+    .q-lead {
+      font-weight: 700;
+      margin-top: 8px;
+      color: #0f172a;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      min-height: 48px;
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      border-radius: 9px;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      line-height: 1.45;
+    }
+    .opt-key {
+      font-weight: 700;
+      min-width: 22px;
+      color: var(--text-muted);
+    }
+    .opt-btn.selected-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+      font-weight: 600;
+    }
+    .opt-btn.selected-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+      font-weight: 600;
+    }
+    .opt-btn.reveal-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+    .exp-box {
+      margin-top: 16px;
+      border-top: 1px dashed var(--border-dark);
+      padding-top: 14px;
+      display: none;
+    }
+    .exp-box.show { display: block; }
+    .exp-section { margin-bottom: 14px; }
+    .exp-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--brand);
+      margin-bottom: 5px;
+    }
+    .exp-body {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+    .distractor-item {
+      margin-bottom: 5px;
+      font-size: 0.89rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .matrix-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .matrix-table th, .matrix-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .matrix-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .takeaway-bar {
+      background: var(--brand-light);
+      border-left: 4px solid var(--brand);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: #134e4a;
+    }
+    .error-drawer {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .error-drawer.show { display: block; }
+    .error-drawer textarea {
+      width: 100%;
+      min-height: 160px;
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <div class="nav-title">
+        <span class="nav-badge">HMU S3.3</span>
+        <span>Ngoại Thần Kinh &amp; Cột Sống S3.3 — 15 Câu Chuẩn NBME</span>
+      </div>
+      <div class="nav-stats">
+        <span>Tiến độ: <b id="stat-progress">0/15</b></span>
+        <span>Chính xác: <b id="stat-rate">0%</b></span>
+      </div>
+    </div>
+    <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="filter-scroll" id="filter-container">
+        <button class="btn-tab active" data-topic="ALL">Tất cả (15)</button>
+        <button class="btn-tab" data-topic="CTSN">1. Chấn Thương Sọ Não &amp; U Não (8)</button>
+        <button class="btn-tab" data-topic="CTCS">2. Chấn Thương Cột Sống &amp; Rễ (7)</button>
+      </div>
+      <div class="action-row">
+        <button class="btn-action primary" onclick="toggleErrorDrawer()">Xuất Error Log Câu Sai</button>
+        <button class="btn-action" onclick="resetAll()">Làm Lại Từ Đầu</button>
+      </div>
+    </section>
+
+    <section class="error-drawer" id="error-drawer">
+      <strong>Sổ Ghi Chú Câu Sai (Copy dán vào Error_Log_S3.3_MCQ.md)</strong>
+      <textarea id="error-content" readonly></textarea>
+      <div class="action-row" style="margin-top: 8px;">
+        <button class="btn-action primary" onclick="copyErrorContent()">Copy Toàn Bộ</button>
+        <button class="btn-action" onclick="toggleErrorDrawer()">Đóng</button>
+      </div>
+    </section>
+
+    <section id="quiz-container"></section>
+  </main>
+
+<script>
+const DIAGRAMS = {};
+
+const QUESTIONS = [
+  {
+    "id": 1,
+    "topic": "CTSN",
+    "tag": "Chấn thương sọ não & U não (Lec12, CBA03)",
+    "stem": "Một bệnh nhân nam 32 tuổi nhập viện cấp cứu sau tai nạn xe máy đập đầu xuống đường. Lúc mới vào viện bệnh nhân tỉnh táo, thang điểm Glasgow 15 điểm, không liệt khu trú. Ba giờ sau bệnh nhân kêu đau đầu dữ dội, nôn vọt, lơ mơ dần rồi hôn mê. Khám thấy đồng tử phải giãn 6 mm mất phản xạ ánh sáng, liệt nửa người trái. Cấu trúc giải phẫu nào đang bị thoát vị và chèn ép trực tiếp gây ra hội chứng trên?",
+    "lead": "Chọn phương án đúng nhất:",
+    "options": [
+      "Hồi hải mã chèn ép dây thần kinh III cùng bên",
+      "Hồi đai thoát vị qua liềm đại não sang đối bên",
+      "Hạnh nhân tiểu não tụt qua lỗ chẩm vào hành não",
+      "Thùy trán thoát vị lên trên qua khuyết lều tiểu não"
+    ],
+    "ans": 0,
+    "rationale": "Khoảng tỉnh kinh điển sau chấn thương thái dương gợi ý máu tụ ngoài màng cứng do rách động mạch màng não giữa. Khối máu tụ đẩy hồi hải mã thoát vị qua lều tiểu não, chèn các sợi phó giao cảm nằm ở ngoại vi dây thần kinh III gây giãn đồng tử cùng bên và chèn cuống não gây liệt nửa người đối bên. (B sai vì thoát vị dưới liềm chèn động mạch não trước không gây giãn đồng tử sớm; C sai vì thoát vị hạnh nhân tiểu não chèn hành não gây ngừng thở; D sai vì thùy trán không thoát vị hướng lên).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Câu 1] Đáp án A."
+  },
+  {
+    "id": 2,
+    "topic": "CTSN",
+    "tag": "Chấn thương sọ não & U não (Lec12, CBA03)",
+    "stem": "Một bệnh nhân nam 40 tuổi ngã từ trên giàn giáo xuống đất, nhập viện trong tình trạng lơ mơ. Khi gọi hỏi to bệnh nhân không mở mắt và không trả lời; khi cấu véo mạnh vào vùng dưới đòn hoặc giường móng tay bệnh nhân mới mở mắt, phát ra âm thanh ú ớ vô nghĩa và có động tác co rút tay tránh né vị trí kích thích đau. Tổng điểm hôn mê Glasgow của bệnh nhân tại thời điểm thăm khám là bao nhiêu?",
+    "lead": "Chọn phương án đúng nhất:",
+    "options": [
+      "7 điểm",
+      "8 điểm",
+      "9 điểm",
+      "10 điểm"
+    ],
+    "ans": 1,
+    "rationale": "Mắt mở khi kích thích đau là E2. Lời nói phát âm thanh ú ớ vô nghĩa là V2. Vận động co rút tránh né kích thích đau là M4 (gạt đúng vị trí đau là M5, co cứng gập bất thường mất vỏ là M3). Tổng điểm là 2 + 2 + 4 = 8 điểm. (A, C, D sai do chấm nhầm điểm thành phần vận động).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Câu 2] Đáp án B."
+  },
+  {
+    "id": 3,
+    "topic": "CTSN",
+    "tag": "Chấn thương sọ não & U não (Lec12, CBA03)",
+    "stem": "Một bệnh nhân nam 54 tuổi va chạm nhẹ vùng đầu khi đi bộ trượt ngã cách đây 3 giờ, không mất ý thức, hiện tại thang điểm Glasgow 15 điểm. Theo quy tắc Canadian CT Head Rule, đặc điểm nào sau đây là chỉ định bắt buộc phải chụp cắt lớp vi tính sọ não ngay cho bệnh nhân?",
+    "lead": "Chọn phương án đúng nhất:",
+    "options": [
+      "Bệnh nhân nôn vọt hai lần tại phòng cấp cứu",
+      "Bệnh nhân có vết xây xát nhỏ ở vùng trán",
+      "Bệnh nhân có cảm giác chóng mặt thoáng qua",
+      "Bệnh nhân than đau âm ỉ vùng da đầu tại chỗ"
+    ],
+    "ans": 0,
+    "rationale": "Theo quy tắc *Canadian CT Head Rule*, nôn từ 2 lần trở lên là tiêu chuẩn nguy cơ cao bắt buộc chụp cắt lớp vi tính sọ não (cùng với GCS < 15 sau 2 giờ, nghi vỡ/lún sọ, dấu hiệu vỡ nền sọ và tuổi ≥ 65). (B, C, D sai vì vết xây xát ngoài da, chóng mặt thoáng qua và đau da đầu tại chỗ không phải chỉ định chụp CT).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Câu 3] Đáp án A."
+  },
+  {
+    "id": 4,
+    "topic": "CTSN",
+    "tag": "Chấn thương sọ não & U não (Lec12, CBA03)",
+    "stem": "Một bệnh nhân nam 28 tuổi bị chấn thương sọ não do tai nạn giao thông, điểm Glasgow 11 điểm. Phim cắt lớp vi tính sọ não không tiêm thuốc cản quang ghi nhận khối máu tụ ngoài màng cứng vùng thái dương phải hình thấu kính hai mặt lồi, bề dày lớn nhất 17 mm, thể tích ước tính 38 ml, đường giữa di lệch sang trái 6 mm. Thái độ xử trí thích hợp nhất lúc này là gì?",
+    "lead": "Chọn phương án đúng nhất:",
+    "options": [
+      "Theo dõi nội khoa kết hợp truyền Mannitol tại khoa hồi sức",
+      "Phẫu thuật mở sọ lấy máu tụ và cầm máu cấp cứu",
+      "Chụp cộng hưởng từ sọ não để đánh giá thêm nhu mô não",
+      "Chọc dò dịch não tủy thắt lưng làm giảm áp lực nội sọ"
+    ],
+    "ans": 1,
+    "rationale": "Theo hướng dẫn của Bullock và Brain Trauma Foundation, máu tụ ngoài màng cứng có chỉ định phẫu thuật cấp cứu khi thể tích > 30 ml bất kể điểm GCS, hoặc bề dày > 15 mm, hoặc đường giữa lệch > 5 mm. Bệnh nhân này vượt cả ba ngưỡng trên. (A sai vì không điều trị bảo tồn khi đã vượt ngưỡng mổ; C sai vì chụp MRI làm chậm trễ cấp cứu trong khi CT đã đủ chẩn đoán; D sai vì chống chỉ định tuyệt đối chọc dò dịch não tủy khi có khối choán chỗ).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Câu 4] Đáp án B."
+  },
+  {
+    "id": 5,
+    "topic": "CTSN",
+    "tag": "Chấn thương sọ não & U não (Lec12, CBA03)",
+    "stem": "Một bệnh nhân chấn thương sọ não nặng có điểm Glasgow 6 điểm đang được đặt nội khí quản thở máy, đồng tử hai bên đều 3 mm phản xạ ánh sáng dương tính. Hiện tại huyết áp đo được 80/50 mmHg, mạch 118 lần/phút. Bác sĩ quyết định xử trí chống phù não bằng liệu pháp thẩm thấu trong khi chờ kết quả cận lâm sàng. Lựa chọn nào sau đây là phù hợp nhất với tình trạng huyết động hiện tại?",
+    "lead": "Chọn phương án đúng nhất:",
+    "options": [
+      "Truyền nhanh Mannitol 20% để rút nước khỏi nhu mô não",
+      "Tiêm tĩnh mạch Dexamethason liều cao chống phù não",
+      "Truyền dung dịch muối ưu trương kết hợp hồi sức dịch đẳng trương",
+      "Truyền nhanh dung dịch đường ưu trương để bảo vệ tế bào não"
+    ],
+    "ans": 2,
+    "rationale": "Người bệnh đang tụt huyết áp nặng (80/50 mmHg) nên dùng dung dịch muối ưu trương kết hợp hồi sức dịch đẳng trương NaCl 0,9% để vừa giảm phù não vừa nâng huyết áp. (A sai vì Mannitol gây lợi tiểu thẩm thấu làm nặng thêm trụy mạch khi đang tụt huyết áp; B sai vì Corticoid chống chỉ định trong phù não do CTSN; D sai vì dung dịch đường làm nặng thêm phù não và toan lactic).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Câu 5] Đáp án C."
+  },
+  {
+    "id": 6,
+    "topic": "CTSN",
+    "tag": "Chấn thương sọ não & U não (Lec12, CBA03)",
+    "stem": "Một bệnh nhân nam 72 tuổi tiền sử tăng huyết áp và đang uống thuốc chống kết tập tiểu cầu, bị va đầu nhẹ vào cạnh tủ cách đây 4 tuần. Một tuần nay người nhà thấy bệnh nhân chậm chạp, hay quên, đau đầu âm ỉ và yếu nhẹ tay chân bên phải. Trên phim cắt lớp vi tính sọ não nhiều khả năng ghi nhận hình ảnh tổn thương nào?",
+    "lead": "Chọn phương án đúng nhất:",
+    "options": [
+      "Khối tăng tỷ trọng hình thấu kính khu trú vùng thái dương phải",
+      "Khối tăng tỷ trọng hình liềm khu trú vùng chẩm phải",
+      "Khối giảm tỷ trọng hình liềm lan rộng bán cầu trái",
+      "Khối tròn ranh giới rõ kèm phù não quanh nhân bèo"
+    ],
+    "ans": 2,
+    "rationale": "Chấn thương nhẹ nhiều tuần trước ở người cao tuổi dùng thuốc chống kết tập tiểu cầu, yếu nhẹ tay chân bên phải gợi ý máu tụ dưới màng cứng mạn tính ở bán cầu trái (hình liềm giảm tỷ trọng lan rộng). (A sai vì hình thấu kính tăng tỷ trọng là máu tụ ngoài màng cứng cấp và sai bên; B sai vì máu tụ dưới màng cứng cấp tăng tỷ trọng và sai bên; D sai vì khối tròn quanh nhân bèo là xuất huyết nhu mô hoặc u não).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Câu 6] Đáp án C."
+  },
+  {
+    "id": 7,
+    "topic": "CTSN",
+    "tag": "Chấn thương sọ não & U não (Lec12, CBA03)",
+    "stem": "Một bệnh nhân chấn thương sọ não có khối máu tụ lớn vùng thái dương phải nhưng khi thăm khám lâm sàng lại ghi nhận đồng tử bên phải giãn 6 mm kèm liệt nửa người bên phải. Cơ chế giải phẫu nào giải thích cho dấu hiệu liệt nửa người cùng bên với khối máu tụ này?",
+    "lead": "Chọn phương án đúng nhất:",
+    "options": [
+      "Tổn thương đồng thời hai dây thần kinh III hai bên",
+      "Hồi đai chèn ép động mạch não trước bên đối diện",
+      "Hạnh nhân tiểu não ép vào hành não tại lỗ chẩm",
+      "Cuống đại não đối bên bị ép vào bờ tự do lều tiểu não"
+    ],
+    "ans": 3,
+    "rationale": "Đây là dấu hiệu rãnh Kernohan (dấu hiệu định khu giả): khối máu tụ lớn bên phải đẩy lệch thân não sang trái, làm cuống đại não bên trái bị ép chặt vào bờ tự do lều tiểu não gây liệt nửa người bên phải (cùng bên với khối máu tụ). (A sai vì giãn đồng tử chỉ bên phải; B sai vì chèn động mạch não trước gây yếu chân đối bên; C sai vì ép hành não gây ngừng thở).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Câu 7] Đáp án D."
+  },
+  {
+    "id": 8,
+    "topic": "CTSN",
+    "tag": "Chấn thương sọ não & U não (Lec12, CBA03)",
+    "stem": "Một bệnh nhân nam 58 tuổi bị u màng não vùng trán trái kích thước 4 cm, kèm vùng giảm tỷ trọng rộng quanh u trên phim cộng hưởng từ gây đau đầu tăng dần và yếu nhẹ tay phải. Loại phù não nào chiếm ưu thế quanh khối u và thuốc nào giúp cải thiện triệu chứng phù não hiệu quả nhất trước phẫu thuật?",
+    "lead": "Chọn phương án đúng nhất:",
+    "options": [
+      "Phù não độc tế bào và dùng Mannitol truyền tĩnh mạch",
+      "Phù não kẽ và đặt dẫn lưu dịch não tủy não thất",
+      "Phù não vận mạch và dùng Dexamethason tĩnh mạch",
+      "Phù não độc tế bào và dùng Dexamethason tĩnh mạch"
+    ],
+    "ans": 2,
+    "rationale": "Phù não quanh u não là phù não vận mạch do tổn thương hàng rào máu não, đáp ứng rất tốt với Dexamethason tĩnh mạch. (A, D sai vì phù não độc tế bào gặp trong CTSN và nhồi máu não; B sai vì phù não kẽ gặp trong giãn não thất tắc nghẽn).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Câu 8] Đáp án C."
+  },
+  {
+    "id": 9,
+    "topic": "CTCS",
+    "tag": "Chấn thương cột sống & Rễ thần kinh (Lec13)",
+    "stem": "Một bệnh nhân nam 26 tuổi ngã giàn giáo cao 5 mét đập lưng xuống nền cứng. Khám thần kinh ghi nhận mất hoàn toàn vận động hai chân từ ngang mức L1 trở xuống, mất cảm giác nông sâu hai chân nhưng khi thăm trực tràng bệnh nhân vẫn còn cảm giác quanh hậu môn, đồng thời mất hoàn toàn co thắt cơ thắt hậu môn tự ý. Theo thang điểm ASIA, bệnh nhân được phân loại ở mức độ nào?",
+    "lead": "Chọn phương án đúng nhất:",
+    "options": [
+      "ASIA A",
+      "ASIA B",
+      "ASIA C",
+      "ASIA D"
+    ],
+    "ans": 1,
+    "rationale": "Bệnh nhân mất hoàn toàn vận động, mất hoàn toàn co thắt cơ thắt hậu môn tự ý nhưng vẫn còn cảm giác quanh hậu môn (tức còn bảo tồn cảm giác khoanh cùng S4–S5), nên được phân loại là ASIA B. (A sai vì ASIA A mất cả cảm giác lẫn vận động tại S4–S5; C sai vì ASIA C đòi hỏi còn vận động tự ý như co thắt hậu môn tự ý hoặc sức cơ dưới mức tổn thương; D sai vì ASIA D có đa số cơ ≥ 3/5).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Câu 9] Đáp án B."
+  },
+  {
+    "id": 10,
+    "topic": "CTCS",
+    "tag": "Chấn thương cột sống & Rễ thần kinh (Lec13)",
+    "stem": "Một bệnh nhân nam 31 tuổi bị tai nạn xe máy chấn thương cột sống cổ cao C5, nhập viện với mạch 46 lần/phút, huyết áp 82/48 mmHg, da tay chân ấm hồng, liệt mềm tứ chi và mất toàn bộ phản xạ gân xương dưới mức tổn thương. Cơ chế chính gây ra tình trạng tụt huyết áp kèm mạch chậm ở bệnh nhân này là gì?",
+    "lead": "Chọn phương án đúng nhất:",
+    "options": [
+      "Giãn mạch ngoại vi và mất trương lực giao cảm do đứt đường dẫn truyền",
+      "Mất máu ồ ạt trong ổ bụng do vỡ tạng đặc kèm theo chấn thương",
+      "Chèn ép tim cấp tính gây cản trở máu tĩnh mạch về buồng nhĩ phải",
+      "Phù tủy cổ lan lên hành não gây suy hô hấp phản xạ tiến triển"
+    ],
+    "ans": 0,
+    "rationale": "Tổn thương tủy cổ cao trên T6 làm gián đoạn đường giao cảm đi xuống, gây giãn mạch ngoại vi (da ấm) và mất chi phối giao cảm tim nên mạch chậm. (B, C sai vì sốc mất máu và chèn ép tim cấp đều gây mạch nhanh; D sai vì suy hô hấp giai đoạn đầu cũng gây mạch nhanh).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Câu 10] Đáp án A."
+  },
+  {
+    "id": 11,
+    "topic": "CTCS",
+    "tag": "Chấn thương cột sống & Rễ thần kinh (Lec13)",
+    "stem": "Một bệnh nhân chấn thương cột sống cổ sau tai nạn giao thông đang trong tình trạng liệt mềm hai chân và mất phản xạ gân xương. Dấu hiệu lâm sàng nào sau đây xác nhận giai đoạn sốc tủy đã kết thúc để có thể đánh giá chính xác mức độ tổn thương tủy hoàn toàn hay không hoàn toàn?",
+    "lead": "Chọn phương án đúng nhất:",
+    "options": [
+      "Phản xạ gân gối hai bên tăng mạnh trở lại",
+      "Huyết áp tâm thu tự ổn định trên 110 mmHg",
+      "Bệnh nhân tự kiểm soát được hoạt động tiểu tiện",
+      "Phản xạ hành hang dương tính trở lại"
+    ],
+    "ans": 3,
+    "rationale": "Phản xạ hành hang dương tính trở lại là mốc lâm sàng chuẩn xác nhận tình trạng sốc tủy đã kết thúc. Chỉ sau thời điểm này mới kết luận chắc chắn tổn thương tủy hoàn toàn hay không hoàn toàn. (A sai vì phản xạ gân gối có thể phục hồi muộn hơn và không phải mốc chuẩn; B sai vì huyết áp ổn định liên quan sốc thần kinh; C sai vì tự chủ tiểu tiện liên quan chức năng hồi phục tủy chứ không phải mốc hết sốc tủy).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Câu 11] Đáp án D."
+  },
+  {
+    "id": 12,
+    "topic": "CTCS",
+    "tag": "Chấn thương cột sống & Rễ thần kinh (Lec13)",
+    "stem": "Một bệnh nhân nam 38 tuổi ngã từ trên cao xuống ở tư thế đứng bằng hai gót chân. Phim cắt lớp vi tính cột sống thắt lưng thấy xẹp thân đốt sống L1 kèm vỡ tường sau thân đốt sống đẩy mảnh xương lùi vào ống sống, còn cung sau nguyên vẹn. Theo thuyết 3 cột của Denis, tổn thương cột sống này được đánh giá như thế nào?",
+    "lead": "Chọn phương án đúng nhất:",
+    "options": [
+      "Gãy vững vì tổn thương khu trú ở cột trước",
+      "Gãy vững vì cung sau cột sống vẫn nguyên vẹn",
+      "Gãy mất vững vì tổn thương hai cột trước và giữa",
+      "Gãy mất vững vì có mảnh xương chèn ép rễ sau"
+    ],
+    "ans": 2,
+    "rationale": "Theo thuyết 3 cột Denis, vỡ lún kèm vỡ tường sau thân đốt sống đẩy mảnh xương vào ống sống là tổn thương cả cột trước và cột giữa (từ 2 cột trở lên), do đó là gãy mất vững. (A, B sai vì tổn thương cột giữa đã đủ gây mất vững dù cung sau nguyên vẹn; D sai vì định nghĩa mất vững không dựa vào rễ sau).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Câu 12] Đáp án C."
+  },
+  {
+    "id": 13,
+    "topic": "CTCS",
+    "tag": "Chấn thương cột sống & Rễ thần kinh (Lec13)",
+    "stem": "Một bệnh nhân nam 66 tuổi bị ngã đập cằm xuống nền nhà làm cổ ưỡn quá mức. Khi vào viện, khám thấy hai tay yếu nặng gần như không cầm nắm được đồ vật, trong khi hai chân vẫn co duỗi tương đối khá hơn nhiều, kèm rối loạn nhẹ tiểu tiện. Hội chứng tổn thương tủy sống không hoàn toàn nào phù hợp nhất với bệnh cảnh trên?",
+    "lead": "Chọn phương án đúng nhất:",
+    "options": [
+      "Hội chứng tủy trước",
+      "Hội chứng cắt nửa tủy",
+      "Hội chứng chóp tủy",
+      "Hội chứng tủy trung tâm"
+    ],
+    "ans": 3,
+    "rationale": "Chấn thương ưỡn cổ quá mức trên nền thoái hóa hẹp ống sống cổ ở người cao tuổi gây hội chứng tủy trung tâm, đặc trưng bởi yếu hai tay nặng hơn hai chân rõ rệt do bó sợi chi trên nằm phía trong hơn. (A sai vì hội chứng tủy trước gây mất vận động và mất cảm giác đau nhiệt hai bên nhưng còn cảm giác sâu; B sai vì cắt nửa tủy gây liệt cùng bên và mất cảm giác đau nhiệt đối bên; C sai vì hội chứng chóp tủy gây mất cảm giác vùng yên ngựa và rối loạn cơ tròn sớm).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Câu 13] Đáp án D."
+  },
+  {
+    "id": 14,
+    "topic": "CTCS",
+    "tag": "Chấn thương cột sống & Rễ thần kinh (Lec13)",
+    "stem": "Một bệnh nhân nam 42 tuổi đau thắt lưng nhiều tháng nay, hai ngày nay sau khi bê vật nặng đột ngột đau dữ dội lan hai chân, tê bì toàn bộ vùng mông quanh hậu môn và bí tiểu hoàn toàn. Khám thấy cầu bàng quang căng, mất cảm giác vùng yên ngựa và giảm phản xạ gân gót hai bên. Thái độ xử trí cấp cứu ĐÚNG NHẤT là gì?",
+    "lead": "Chọn phương án đúng nhất:",
+    "options": [
+      "Chụp cộng hưởng từ cột sống thắt lưng và phẫu thuật giải áp cấp cứu",
+      "Dùng thuốc giảm đau, giãn cơ và theo dõi ngoại trú 4 tuần",
+      "Tập vật lý trị liệu kéo giãn cột sống thắt lưng ngay lập tức",
+      "Tiêm phong bế rễ thần kinh ngoài màng cứng và hẹn tái khám"
+    ],
+    "ans": 0,
+    "rationale": "Đau lan hai chân, tê vùng yên ngựa và bí tiểu cấp là hội chứng đuôi ngựa — cấp cứu ngoại khoa cột sống bắt buộc chụp cộng hưởng từ xác định chèn ép và phẫu thuật giải áp khẩn cấp trong vòng 24–48 giờ. (B, D sai vì trì hoãn làm liệt và rối loạn cơ tròn vĩnh viễn; C sai vì kéo giãn cột sống khi đang thoát vị lớn có thể làm rách thêm và chèn ép nặng hơn).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Câu 14] Đáp án A."
+  },
+  {
+    "id": 15,
+    "topic": "CTCS",
+    "tag": "Chấn thương cột sống & Rễ thần kinh (Lec13)",
+    "stem": "Một bệnh nhân nữ 48 tuổi đau thắt lưng lan dọc mặt sau đùi, mặt sau cẳng chân xuống gót chân và bờ ngoài bàn chân phải tới ngón út. Khám thấy bệnh nhân không kiễng được bằng mũi chân phải, dấu hiệu Lasègue bên phải dương tính ở góc 40 độ và giảm phản xạ gân gót phải. Rễ thần kinh nào đang bị chèn ép?",
+    "lead": "Chọn phương án đúng nhất:",
+    "options": [
+      "Rễ L3 bên phải",
+      "Rễ L4 bên phải",
+      "Rễ L5 bên phải",
+      "Rễ S1 bên phải"
+    ],
+    "ans": 3,
+    "rationale": "Chèn ép rễ S1 gây đau mặt sau đùi – cẳng chân xuống gót và bờ ngoài bàn chân tới ngón út, yếu gấp gan bàn chân (không kiễng được mũi chân) và giảm/mất phản xạ gân gót. (A sai vì rễ L3 đau mặt trước đùi xuống gối; B sai vì rễ L4 đau mặt trước trong cẳng chân và giảm phản xạ gân gối; C sai vì rễ L5 đau mu bàn chân tới ngón cái và không đi được bằng gót chân).",
+    "distractors": [],
+    "whatIf": [],
+    "takeaway": "[Câu 15] Đáp án D."
+  }
+];
+
+let currentTopic = "ALL";
+const STORAGE_KEY = "hmu_s33_tk_cs_quiz_v2_15q";
+let userAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers));
+}
+
+function getTopicTitle(t) {
+  const map = {
+    "CTSN": "Chấn thương sọ não & U não",
+    "CTCS": "Chấn thương cột sống & Rễ thần kinh"
+  };
+  return map[t] || t;
+}
+
+function renderQuestions() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  const list = currentTopic === "ALL" ? QUESTIONS : QUESTIONS.filter(q => q.topic === currentTopic);
+  const keys = ["A", "B", "C", "D"];
+
+  list.forEach(q => {
+    const selected = userAnswers[q.id];
+    const isAnswered = selected !== undefined;
+
+    const card = document.createElement("article");
+    card.className = "q-card";
+
+    let diagramHtml = "";
+    if (q.diagram && DIAGRAMS[q.diagram]) {
+      diagramHtml = `
+        <div class="diagram-box">
+          ${DIAGRAMS[q.diagram]}
+          <div class="diagram-cap">Hình minh họa giải phẫu định hướng (trả lời câu hỏi dựa trên các mốc đánh số trên hình)</div>
+        </div>`;
+    }
+
+    let optsHtml = "";
+    q.options.forEach((opt, idx) => {
+      let cls = "opt-btn";
+      if (isAnswered) {
+        if (idx === selected && idx === q.ans) cls += " selected-correct";
+        else if (idx === selected && idx !== q.ans) cls += " selected-wrong";
+        else if (idx === q.ans) cls += " reveal-correct";
+      }
+      optsHtml += `
+        <button class="${cls}" onclick="onSelectAnswer(${q.id}, ${idx})">
+          <span class="opt-key">${keys[idx]}.</span>
+          <span>${opt}</span>
+        </button>`;
+    });
+
+    const distractorHtml = q.distractors.map(d => `<div class="distractor-item">• ${d}</div>`).join("");
+    const whatIfRows = q.whatIf.map(row => `
+      <tr>
+        <td>${row[0]}</td>
+        <td><strong>${row[1]}</strong></td>
+        <td>${row[2]}</td>
+      </tr>`).join("");
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Câu ${q.id} — ${getTopicTitle(q.topic)}</span>
+        <span class="q-tag">${q.tag}</span>
+      </div>
+      ${diagramHtml}
+      <div class="q-stem">
+        <div>${q.stem}</div>
+        <div class="q-lead">${q.lead}</div>
+      </div>
+      <div class="options-list">${optsHtml}</div>
+      <div class="exp-box ${isAnswered ? "show" : ""}">
+        <div class="exp-section">
+          <span class="exp-label">1. Cơ Chế Bệnh Sinh &amp; Minh Chứng</span>
+          <div class="exp-body">${q.rationale}</div>
+        </div>
+        <div class="exp-section">
+          <span class="exp-label">2. Phân Tích Phương Án Nhiễu</span>
+          <div class="exp-body">${distractorHtml}</div>
+        </div>
+        <div class="exp-section">
+          <span class="exp-label">3. Ma Trận Biến Thể Đề Thi</span>
+          <div class="table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th style="width: 36%;">Dữ kiện thay đổi</th>
+                  <th style="width: 34%;">Hướng xử trí mới</th>
+                  <th style="width: 30%;">Cơ chế khác biệt</th>
+                </tr>
+              </thead>
+              <tbody>${whatIfRows}</tbody>
+            </table>
+          </div>
+        </div>
+        <div class="takeaway-bar">${q.takeaway}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function onSelectAnswer(qId, idx) {
+  userAnswers[qId] = idx;
+  saveState();
+  renderQuestions();
+  if (document.getElementById("error-drawer").classList.contains("show")) {
+    syncErrorContent();
+  }
+}
+
+function updateProgress() {
+  const total = QUESTIONS.length;
+  const answeredIds = Object.keys(userAnswers);
+  const doneCount = answeredIds.length;
+  let correctCount = 0;
+
+  answeredIds.forEach(id => {
+    const q = QUESTIONS.find(x => x.id === Number(id));
+    if (q && userAnswers[id] === q.ans) correctCount++;
+  });
+
+  const rate = doneCount === 0 ? 0 : Math.round((correctCount / doneCount) * 100);
+  document.getElementById("stat-progress").innerText = `${doneCount}/${total}`;
+  document.getElementById("stat-rate").innerText = `${rate}% (${correctCount} đúng)`;
+  document.getElementById("meter-fill").style.width = `${Math.round((doneCount / total) * 100)}%`;
+}
+
+document.getElementById("filter-container").addEventListener("click", (e) => {
+  if (!e.target.classList.contains("btn-tab")) return;
+  document.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  currentTopic = e.target.getAttribute("data-topic");
+  renderQuestions();
+});
+
+function resetAll() {
+  if (!confirm("Bạn có chắc chắn muốn xóa tiến độ làm lại từ đầu?")) return;
+  userAnswers = {};
+  saveState();
+  document.getElementById("error-drawer").classList.remove("show");
+  renderQuestions();
+}
+
+function toggleErrorDrawer() {
+  const drawer = document.getElementById("error-drawer");
+  drawer.classList.toggle("show");
+  if (drawer.classList.contains("show")) {
+    syncErrorContent();
+    drawer.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function syncErrorContent() {
+  const wrongList = QUESTIONS.filter(q => userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.ans);
+  const keys = ["A", "B", "C", "D"];
+  if (wrongList.length === 0) {
+    document.getElementById("error-content").value = "Hiện tại chưa có câu nào làm sai.";
+    return;
+  }
+  let md = `### Error Log — CTCH & Y Học Thể Thao S3.3 (30 Câu)\n\n`;
+  wrongList.forEach(q => {
+    const chosen = keys[userAnswers[q.id]];
+    const right = keys[q.ans];
+    md += `- **Câu ${q.id} [${getTopicTitle(q.topic)} - ${q.tag}]:** Chọn nhầm ${chosen} | Đáp án đúng ${right}\n`;
+    md += `  - Quy tắc: ${q.takeaway}\n`;
+  });
+  document.getElementById("error-content").value = md;
+}
+
+function copyErrorContent() {
+  const area = document.getElementById("error-content");
+  area.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(area.value).then(() => alert("Đã copy Error Log!"));
+  } else {
+    document.execCommand("copy");
+    alert("Đã copy Error Log!");
+  }
+}
+
+renderQuestions();
+</script>
+</body>
+</html>

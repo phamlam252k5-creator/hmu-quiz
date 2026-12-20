@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HMU S3.3 — Ngân Hàng 45 Câu CTCH &amp; Y Học Thể Thao (Giải Phẫu, A6 &amp; Mini-CEX)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --brand: #0f766e;
+      --brand-light: #f0fdfa;
+      --border: #e2e8f0;
+      --border-dark: #cbd5e1;
+      --correct: #166534;
+      --correct-bg: #f0fdf4;
+      --correct-border: #86efac;
+      --wrong: #991b1b;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #fca5a5;
+      --tag-bg: #f1f5f9;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid #1e293b;
+    }
+    .top-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-badge {
+      background: var(--brand);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .nav-stats {
+      display: flex;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .nav-stats b { color: #ffffff; }
+    .meter-bar {
+      height: 4px;
+      background: #1e293b;
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: #14b8a6;
+      transition: width 0.25s ease;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 12px 48px;
+    }
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .btn-tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-tab.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-action.primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .q-num {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--brand);
+    }
+    .q-tag {
+      font-size: 0.76rem;
+      background: var(--tag-bg);
+      color: var(--text-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .diagram-box {
+      margin: 10px 0 14px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .diagram-cap {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-style: italic;
+    }
+    .q-stem {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+    .q-lead {
+      font-weight: 700;
+      margin-top: 8px;
+      color: #0f172a;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      min-height: 48px;
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      border-radius: 9px;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      line-height: 1.45;
+    }
+    .opt-key {
+      font-weight: 700;
+      min-width: 22px;
+      color: var(--text-muted);
+    }
+    .opt-btn.selected-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+      font-weight: 600;
+    }
+    .opt-btn.selected-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+      font-weight: 600;
+    }
+    .opt-btn.reveal-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+    .exp-box {
+      margin-top: 16px;
+      border-top: 1px dashed var(--border-dark);
+      padding-top: 14px;
+      display: none;
+    }
+    .exp-box.show { display: block; }
+    .exp-section { margin-bottom: 14px; }
+    .exp-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--brand);
+      margin-bottom: 5px;
+    }
+    .exp-body {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+    .distractor-item {
+      margin-bottom: 5px;
+      font-size: 0.89rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .matrix-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .matrix-table th, .matrix-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .matrix-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .takeaway-bar {
+      background: var(--brand-light);
+      border-left: 4px solid var(--brand);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: #134e4a;
+    }
+    .error-drawer {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .error-drawer.show { display: block; }
+    .error-drawer textarea {
+      width: 100%;
+      min-height: 160px;
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <div class="nav-title">
+        <span class="nav-badge">HMU S3.3</span>
+        <span>PTTH &amp; SKL — 20 Câu Thực Chiến (SKL1-4 &amp; Lec17-21)</span>
+      </div>
+      <div class="nav-stats">
+        <span>Tiến độ: <b id="stat-progress">0/20</b></span>
+        <span>Chính xác: <b id="stat-rate">0%</b></span>
+      </div>
+    </div>
+    <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="filter-scroll" id="filter-container">
+        <button class="btn-tab active" data-topic="ALL">Tất cả (20)</button>
+        <button class="btn-tab" data-topic="DC">1. Vô khuẩn &amp; Dụng cụ (6)</button>
+        <button class="btn-tab" data-topic="TH">2. Thành bụng &amp; Tiêu hóa (8)</button>
+        <button class="btn-tab" data-topic="MM">3. Mạch máu, Cắt cụt &amp; SKL (6)</button>
+      </div>
+      <div class="action-row">
+        <button class="btn-action primary" onclick="toggleErrorDrawer()">Xuất Error Log Câu Sai</button>
+        <button class="btn-action" onclick="resetAll()">Làm Lại Từ Đầu</button>
+      </div>
+    </section>
+
+    <section class="error-drawer" id="error-drawer">
+      <strong>Sổ Ghi Chú Câu Sai (Copy dán vào Error_Log_S3.3_MCQ.md)</strong>
+      <textarea id="error-content" readonly></textarea>
+      <div class="action-row" style="margin-top: 8px;">
+        <button class="btn-action primary" onclick="copyErrorContent()">Copy Toàn Bộ</button>
+        <button class="btn-action" onclick="toggleErrorDrawer()">Đóng</button>
+      </div>
+    </section>
+
+    <section id="quiz-container"></section>
+  </main>
+
+<script>
+const DIAGRAMS = {};
+
+const QUESTIONS = [
+  {
+    "id": 1,
+    "topic": "DC",
+    "tag": "Vô khuẩn — Rửa tay & Mặc áo mổ",
+    "stem": "Khi thực hiện rửa tay ngoại khoa và mặc áo mổ vô khuẩn trước khi vào bàn mổ tại phòng PTTH.",
+    "lead": "Thao tác nào sau đây ĐÚNG nguyên tắc vô khuẩn ngoại khoa?",
+    "options": [
+      "Rửa tay từ đầu ngón tay xuống khuỷu tay, luôn giữ bàn tay cao hơn khuỷu tay; khi mặc áo chỉ chạm mặt trong của áo",
+      "Có thể tự buộc dây áo phía sau lưng nếu đã đi găng vô khuẩn trước đó",
+      "Rửa tay từ khuỷu tay xuống đầu ngón tay và để xuôi tay cho ráo nước",
+      "Đi găng vô khuẩn trước rồi mới mặc áo mổ để tránh chạm tay trần vào tay áo"
+    ],
+    "ans": 0,
+    "rationale": "Vùng đầu ngón tay là vùng sạch nhất, nước chảy từ vùng sạch (bàn tay) xuống vùng kém sạch hơn (khuỷu tay) nên luôn giữ bàn tay cao hơn khuỷu. Khi mặc áo mổ chỉ chạm mặt trong, nhờ người phụ (vòng ngoài) kéo và buộc dây sau lưng; mặc áo xong mới đi găng vô khuẩn.",
+    "distractors": [
+      "Phương án nhiễu: Để xuôi tay làm nước từ khuỷu tay chảy ngược xuống bàn tay gây nhiễm bẩn.",
+      "Phương án nhiễu: Vùng lưng áo mổ không được coi là vùng vô khuẩn.",
+      "Phương án nhiễu: Phải mặc áo mổ trước rồi mới đi găng phủ lên cổ tay áo mổ."
+    ],
+    "whatIf": [
+      [
+        "Tay vô tình chạm dưới thắt lưng hoặc sau lưng",
+        "Mất vô khuẩn",
+        "Phải thay găng hoặc thay áo mổ ngay"
+      ],
+      [
+        "Đi găng kiểu kín vs kiểu mở",
+        "Kiểu kín an toàn hơn",
+        "Tay không lộ ra khỏi cổ tay áo khi xỏ găng"
+      ]
+    ],
+    "takeaway": "[Vô khuẩn] Bàn tay luôn cao hơn khuỷu; mặc áo chạm mặt trong, mặc áo trước rồi mới đi găng."
+  },
+  {
+    "id": 2,
+    "topic": "DC",
+    "tag": "Dụng cụ — Phân biệt Kéo Mayo vs Metzenbaum",
+    "stem": "Trên bàn dụng cụ phẫu thuật cơ bản có hai loại kéo đầu tù thường đặt cạnh nhau.",
+    "lead": "Sự khác biệt chính về cấu tạo và công dụng giữa kéo Mayo và kéo Metzenbaum là gì?",
+    "options": [
+      "Kéo Mayo luôn có đầu nhọn, kéo Metzenbaum luôn có răng cưa",
+      "Kéo Mayo bản dày, khỏe dùng cắt chỉ, gạc và cân cơ; kéo Metzenbaum thân mảnh, đầu thon dùng phẫu tích bóc tách mô mềm tinh tế",
+      "Cả hai đều chỉ dùng để cắt chỉ thép và xương sườn",
+      "Kéo Mayo thon dài, mảnh hơn để phẫu tích mô mềm; kéo Metzenbaum dày khỏe để cắt chỉ và cân"
+    ],
+    "ans": 1,
+    "rationale": "Kéo Mayo khỏe, lưỡi dày dùng cho các mô cứng (cân, mô xơ) và cắt chỉ; kéo Metzenbaum nhẹ, mảnh, tỷ lệ cán dài hơn lưỡi dùng để phẫu tích bóc tách mô mềm, mạch máu, thanh mạc ruột tránh làm dập nát mô.",
+    "distractors": [
+      "Phương án nhiễu: Đảo ngược hoàn toàn công dụng của hai loại kéo.",
+      "Phương án nhiễu: Không dùng hai loại kéo này cắt chỉ thép hay xương.",
+      "Phương án nhiễu: Kéo Metzenbaum đầu tù tròn để không chọc thủng mô khi bóc tách."
+    ],
+    "whatIf": [
+      [
+        "Phẫu thuật viên yêu cầu cắt chỉ khâu da bằng kéo Metzenbaum",
+        "Không nên dùng",
+        "Làm cùn và hỏng kéo phẫu tích mô mềm"
+      ],
+      [
+        "Độ dài chỉ cắt để lại trong mổ bụng vs khâu da",
+        "Trong bụng cắt sát (~2–3 mm), khâu da để ~1 cm",
+        "Chỉ dài dễ cắt chỉ, trong bụng cắt ngắn tránh kích thích mô"
+      ]
+    ],
+    "takeaway": "[Dụng cụ] Kéo Mayo = cắt chỉ/cân; Kéo Metzenbaum = phẫu tích mô mềm."
+  },
+  {
+    "id": 3,
+    "topic": "DC",
+    "tag": "Dụng cụ — Panh có mấu vs Không mấu & Kẹp ruột",
+    "stem": "Trong phẫu thuật tiêu hóa (SKL3–SKL4), phẫu thuật viên cần cầm giữ thành ruột non để khâu nối.",
+    "lead": "Loại kẹp nào phù hợp nhất để giữ thành ruột hoặc thanh mạc ruột mà ít gây dập nát niêm mạc?",
+    "options": [
+      "Panh phẫu tích có mấu (răng chuột)",
+      "Kẹp gạc (Foerster) bấm hết nấc",
+      "Kẹp Babcock hoặc panh phẫu tích không mấu",
+      "Kẹp Kocher có mấu"
+    ],
+    "ans": 2,
+    "rationale": "Kẹp Babcock có đầu tròn, rộng, không răng giúp ôm giữ ruột hoặc ruột thừa nhẹ nhàng không gây sang chấn; panh không mấu giữ mô mềm mỏng không làm thủng ruột.",
+    "distractors": [
+      "Phương án nhiễu: Kẹp Kocher có mấu nhọn ở đầu, dùng kẹp cân cơ hoặc mô chắc sắp cắt bỏ, kẹp ruột sẽ làm thủng/dập.",
+      "Phương án nhiễu: Panh có mấu chỉ dùng kẹp da hoặc cân cơ.",
+      "Phương án nhiễu: Bấm chặt làm thiếu máu dập nát thành ruột."
+    ],
+    "whatIf": [
+      [
+        "Phân biệt Allis và Babcock",
+        "Allis có răng nhỏ kẹp mô chắc/cân/mép ruột sắp cắt; Babcock không răng kẹp mô lành",
+        "Không dùng Allis kẹp trực tiếp đoạn ruột giữ lại"
+      ],
+      [
+        "Kẹp Kelly vs Mosquito (Halsted)",
+        "Mosquito nhỏ đầu mảnh kẹp mạch nhỏ/mô nông; Kelly to hơn kẹp mạch trung bình",
+        "Răng kẹp Kelly chỉ khía 1/2 hàm, Crile khía hết hàm"
+      ]
+    ],
+    "takeaway": "[Kẹp mô] Da/cân = Kocher/Panh có mấu; Ruột lành/ruột thừa = Babcock/Panh không mấu."
+  },
+  {
+    "id": 4,
+    "topic": "DC",
+    "tag": "Chỉ phẫu thuật — Chỉ tiêu vs Không tiêu, Đơn sợi vs Đa sợi",
+    "stem": "Trong bài khâu nối ống tiêu hóa và đóng thành bụng (Lec17, Lec18), lựa chọn đúng loại chỉ quyết định nguy cơ xì rò và nhiễm trùng.",
+    "lead": "Phát biểu nào sau đây ĐÚNG về đặc tính chỉ phẫu thuật?",
+    "options": [
+      "Chỉ Catgut thường giữ lực căng tốt trong 60 ngày nên dùng đóng cân thành bụng",
+      "Chỉ khâu mạch máu luôn dùng chỉ đa sợi tiêu nhanh",
+      "Chỉ đa sợi bện ít nguy cơ nhiễm trùng hơn chỉ đơn sợi",
+      "Chỉ đơn sợi không tiêu trơn láng, ít gây phản ứng mô và ít giữ vi khuẩn nhất, thích hợp khâu da và khâu mạch máu"
+    ],
+    "ans": 3,
+    "rationale": "Chỉ đơn sợi (monofilament) không có kẽ hở giữa các sợi nên vi khuẩn khó trú ngụ (hiện tượng mao dẫn thấp), bề mặt trơn dễ rút khi cắt chỉ da và an toàn cho mạch máu (Prolene). Chỉ đa sợi dễ buộc nút chắc hơn nhưng dễ giữ vi khuẩn trong môi trường nhiễm.",
+    "distractors": [
+      "Phương án nhiễu: Chỉ đa sợi có khoảng trống giữa các sợi nên dễ lưu giữ vi khuẩn hơn đơn sợi.",
+      "Phương án nhiễu: Catgut tiêu rất nhanh (7–10 ngày), phản ứng viêm mạnh, không dùng đóng cân.",
+      "Phương án nhiễu: Mạch máu bắt buộc dùng chỉ đơn sợi không tiêu (Prolene) để giữ vững vĩnh viễn và không tạo huyết khối."
+    ],
+    "whatIf": [
+      [
+        "Đóng cân thành bụng đường trắng giữa",
+        "Dùng chỉ tiêu chậm (PDS) hoặc không tiêu bền lực",
+        "Cân lành chậm, cần giữ lực ít nhất 4–6 tuần tránh thoát vị vết mổ"
+      ],
+      [
+        "Khâu nối ống tiêu hóa",
+        "Chỉ tiêu tổng hợp (Vicryl / PDS) số 3/0 hoặc 4/0 kim tròn",
+        "Không dùng kim tam giác cắt rách thành ruột"
+      ]
+    ],
+    "takeaway": "[Chỉ PT] Đơn sợi (Nylon/Prolene) = da, mạch máu; Tiêu tổng hợp kim tròn (Vicryl/PDS 3/0-4/0) = ống tiêu hóa."
+  },
+  {
+    "id": 5,
+    "topic": "DC",
+    "tag": "Kỹ thuật buộc chỉ — Nút vuông & Cầm kẹp mang kim",
+    "stem": "Khi thi thực hành SKL, giám khảo quan sát thao tác buộc chỉ bằng tay và cầm kẹp mang kim.",
+    "lead": "Lỗi kỹ thuật nào thường gặp nhất khiến nút buộc chỉ bằng tay bị tuột (tạo nút trượt thay vì nút vuông)?",
+    "options": [
+      "Kéo hai đầu chỉ lệch góc hoặc không bắt chéo đổi chiều tay ở nhịp thứ hai khiến nút thắt không đối xứng",
+      "Đâm kim vuông góc 90° với mặt da",
+      "Cầm kẹp mang kim bằng ngón 1 và ngón 4",
+      "Để ngón trỏ tựa lên thân kẹp mang kim để giữ thăng bằng"
+    ],
+    "ans": 0,
+    "rationale": "Để tạo nút vuông (Square knot) chắc chắn, ở nhịp 1 và nhịp 2 hai tay phải đổi chiều kéo ngược nhau trên cùng mặt phẳng ngang vết mổ. Nếu kéo một tay giữ căng thẳng đứng còn tay kia kéo vòng quanh sẽ tạo nút trượt (Slip knot) rất dễ tuột.",
+    "distractors": [
+      "A, C, D đều là kỹ thuật cầm kẹp mang kim và đâm kim chuẩn xác."
+    ],
+    "whatIf": [
+      [
+        "Khi buộc chỉ vùng sâu (trong ổ bụng)",
+        "Dùng đầu ngón trỏ đẩy nút xuống sát mô",
+        "Không giật mạnh gây đứt mạch máu hoặc rách mô"
+      ],
+      [
+        "Vị trí đặt kẹp mang kim trên thân kim",
+        "Ở 1/3 sau nối 2/3 trước thân kim",
+        "Giúp kim không bị cong gãy và dễ xoay cổ tay"
+      ]
+    ],
+    "takeaway": "[Buộc chỉ] Đổi chiều kéo hai tay trên mặt phẳng ngang để tạo nút vuông; kẹp kim ở 1/3 sau."
+  },
+  {
+    "id": 6,
+    "topic": "DC",
+    "tag": "Mũi khâu cơ bản — Chữ X, Donati, Mũi đơn",
+    "stem": "Trong cấp cứu ngoại khoa và thi PTTH, bác sĩ cần chọn đúng kiểu mũi khâu theo tính chất vết thương.",
+    "lead": "Mũi khâu nào được ưu tiên chọn để cầm máu tại chỗ (như vết thương da đầu chảy máu) hoặc đóng nhanh lớp cân?",
+    "options": [
+      "Mũi khâu vắt dưới da",
+      "Mũi khâu chữ X (Figure-of-eight)",
+      "Mũi khâu Donati (xa-xa gần-gần)",
+      "Mũi khâu túi"
+    ],
+    "ans": 1,
+    "rationale": "Mũi chữ X tạo hai đường xuyên song song bắt chéo ép chặt khối mô và mạch máu bên dưới nên cầm máu cực tốt (đặc biệt vết thương da đầu) và đóng cân chắc. Mũi Donati dùng cho vùng da căng giúp lộn mép da ra ngoài; mũi đơn dùng vết thương phần mềm thông thường hoặc nhiễm nhẹ.",
+    "distractors": [
+      "Phương án nhiễu: Khâu dưới da dùng cho vết thương sạch nhằm mục đích thẩm mỹ, không cầm máu cấp.",
+      "Phương án nhiễu: Donati mất thời gian hơn, chuyên chống cuộn mép da ở vùng căng.",
+      "Phương án nhiễu: Mũi túi dùng vùi mỏm ruột thừa hoặc đóng lỗ mở thông ống tiêu hóa."
+    ],
+    "whatIf": [
+      [
+        "Vết thương phần mềm đến muộn > 8 giờ, dập nát bẩn",
+        "Cắt lọc sạch, rửa nhiều NaCl 0,9%, ĐỂ HỞ hoặc khâu thưa",
+        "Tuyệt đối không khâu kín thì đầu vì nguy cơ nhiễm trùng kỵ khí"
+      ],
+      [
+        "Mũi Donati đi theo thứ tự nào?",
+        "Xa - Xa (khép đáy sâu) rồi Gần - Gần (lộn mép da nông)",
+        "Giúp mép da áp sát không bị lộn biểu bì vào trong"
+      ]
+    ],
+    "takeaway": "[Mũi khâu] Chữ X = cầm máu/đóng cân; Donati = vùng da căng lộn mép; Đơn = thông thường/dễ cắt thoát mủ."
+  },
+  {
+    "id": 7,
+    "topic": "TH",
+    "tag": "Lec17 — Mở và đóng thành bụng",
+    "stem": "Theo bài Mở và đóng thành bụng (Lec17, sách PTTH Thầy Đặng Hanh Đệ), đường mở bụng đường trắng giữa trên rốn được sử dụng rất phổ biến trong cấp cứu bụng.",
+    "lead": "Ưu điểm giải phẫu quan trọng nhất của đường mở bụng theo đường trắng giữa là gì?",
+    "options": [
+      "Hoàn toàn không bao giờ xảy ra biến chứng thoát vị thành bụng sau mổ",
+      "Tránh được hoàn toàn dây chằng tròn gan",
+      "Không cắt qua cơ và thần kinh vận động, ít chảy máu, mở và đóng bụng nhanh, dễ mở rộng lên trên hoặc xuống dưới",
+      "Đi qua giữa thân cơ thẳng bụng nên mạch máu nuôi rất phong phú"
+    ],
+    "ans": 2,
+    "rationale": "Đường trắng giữa là nơi đan chéo cân của các cơ thành bụng bên, không có thớ cơ hay thần kinh lớn đi ngang nên rạch vào ít chảy máu, mở rộng linh hoạt và đóng bụng nhanh.",
+    "distractors": [
+      "Phương án nhiễu: Không đi qua thân cơ thẳng bụng.",
+      "Phương án nhiễu: Đường trắng giữa ít mạch nuôi nên nếu đóng cân kém hoặc nhiễm trùng vẫn có nguy cơ toác vết mổ / thoát vị.",
+      "Phương án nhiễu: Đường trắng giữa trên rốn có thể gặp dây chằng tròn gan nằm ngay sau phúc mạc."
+    ],
+    "whatIf": [
+      [
+        "Thứ tự các lớp khi đóng thành bụng đường trắng giữa",
+        "Phúc mạc (tùy trường hợp) → Cân (quan trọng nhất!) → Mô dưới da → Da",
+        "Lớp cân giữ 80% sức chịu lực thành bụng"
+      ],
+      [
+        "Biện chứng toác vết mổ (bung thành bụng) sau mổ",
+        "Thường xảy ra ngày 5–10 với dấu hiệu dịch hồng cá rửa tràn qua băng",
+        "Phải băng ép vô khuẩn giữ ruột và mổ khâu lại toàn bộ các lớp"
+      ]
+    ],
+    "takeaway": "[Lec17] Đường trắng giữa ít máu, không cắt cơ/TK, mở rộng dễ; lớp cân quyết định độ vững khi đóng bụng."
+  },
+  {
+    "id": 8,
+    "topic": "TH",
+    "tag": "Lec17 — Nguyên tắc dẫn lưu ổ bụng",
+    "stem": "Trong phẫu thuật ổ bụng, chỉ định đặt dẫn lưu (số lượng, vị trí, thời điểm rút) là câu hỏi thường gặp cả ở SKL lẫn SOE.",
+    "lead": "Phát biểu nào sau đây ĐÚNG về nguyên tắc đặt và rút dẫn lưu ổ bụng?",
+    "options": [
+      "Mọi cuộc mổ bụng sạch đều bắt buộc đặt dẫn lưu",
+      "Luôn để dẫn lưu ổ bụng tối thiểu 14 ngày mới được rút",
+      "Đưa ống dẫn lưu ra ngoài qua chính đường rạch da vết mổ chính để tiết kiệm đường rạch",
+      "Đặt dẫn lưu ở vùng thấp nhất theo trọng lực, đưa ra ngoài qua lỗ rạch riêng cách vết mổ chính và rút khi hết mục đích"
+    ],
+    "ans": 3,
+    "rationale": "Dẫn lưu phải đặt ở chỗ trũng thấp nhất (như túi cùng Douglas, dưới gan) và đưa ra qua lỗ riêng (tránh nhiễm trùng ngược dòng và thoát vị qua vết mổ chính), cố định chắc vào da. Rút dẫn lưu ngay khi hết dịch bất thường (thường 24–72h nếu dẫn lưu dự phòng/lau rửa).",
+    "distractors": [
+      "Phương án nhiễu: Không đưa dẫn lưu qua vết mổ chính vì làm chậm liền và tăng nguy cơ nhiễm khuẩn/toác vết mổ.",
+      "Phương án nhiễu: Không lạm dụng dẫn lưu trong mổ sạch vì tăng nguy cơ nhiễm trùng ngược dòng.",
+      "Phương án nhiễu: Để càng lâu càng dễ nhiễm khuẩn và dính ruột, rút sớm ngay khi đạt mục đích."
+    ],
+    "whatIf": [
+      [
+        "Dẫn lưu Kehr (ống chữ T) trong mổ sỏi OMC",
+        "Để dẫn lưu dịch mật giảm áp và chụp kiểm tra đường mật",
+        "Chỉ rút sau ~10–14 ngày sau khi kẹp thử không đau/sốt và chụp XQ đường mật thông tốt"
+      ],
+      [
+        "Dẫn lưu qua lỗ riêng bị ra phân/dịch tiêu hóa ngày hậu phẫu 5–7",
+        "Nghi xì rò miệng nối",
+        "Đánh giá có viêm phúc mạc toàn thể không để quyết định điều trị bảo tồn rò có dẫn lưu tốt hay mổ lại"
+      ]
+    ],
+    "takeaway": "[Dẫn lưu] Đặt chỗ thấp, ra lỗ riêng, cố định chắc, rút sớm khi hết mục đích (riêng Kehr 10–14 ngày)."
+  },
+  {
+    "id": 9,
+    "topic": "TH",
+    "tag": "Lec18 — Nguyên tắc cơ bản khâu ống tiêu hóa",
+    "stem": "Khâu nối ống tiêu hóa (SKL3–4, Lec18) là kỹ năng cốt lõi nhất quyết định nguy cơ xì rò miệng nối.",
+    "lead": "Ba điều kiện bắt buộc để một miệng nối ống tiêu hóa liền tốt và không bị xì rò là gì?",
+    "options": [
+      "Hai đầu nối cấp máu tốt, miệng nối không bị căng, và thanh mạc áp sát thanh mạc",
+      "Bóc sạch hết mạc treo sát thành ruột đoạn dài 10 cm hai bên",
+      "Khâu bằng kim tam giác thật dày qua toàn bộ các lớp",
+      "Căng chắc tối đa, lộn niêm mạc ra ngoài và dùng chỉ không tiêu to"
+    ],
+    "ans": 0,
+    "rationale": "Ba nguyên tắc vàng của khâu nối tiêu hóa: (1) Nuôi dưỡng (cấp máu) hai đầu nối thật tốt, (2) Không căng miệng nối, (3) Thanh mạc áp thanh mạc (giấu niêm mạc vào trong để thanh mạc dính liền nhanh trong 24–48h, tránh niêm mạc lộn ra ngoài gây rò).",
+    "distractors": [
+      "Phương án nhiễu: Căng gây thiếu máu, lộn niêm mạc ra ngoài gây xì rò.",
+      "Phương án nhiễu: Bóc mạc treo quá dài làm đoạn ruột thiếu máu hoại tử miệng nối.",
+      "Phương án nhiễu: Bắt buộc dùng kim tròn để không xé rách thành ruột."
+    ],
+    "whatIf": [
+      [
+        "Vai trò của lớp dưới niêm mạc (Submucosa) khi khâu ruột",
+        "Lớp chịu lực chính của thành ống tiêu hóa",
+        "Mũi khâu bắt buộc phải lấy được lớp dưới niêm mạc (nhưng không lấy quá nhiều niêm mạc gây lòi)"
+      ],
+      [
+        "Độ rộng miệng nối khi nối ruột",
+        "Đảm bảo thông thoáng, không hẹp (≥ đường kính lòng ruột)",
+        "Tránh tắc ruột cơ học sau mổ"
+      ]
+    ],
+    "takeaway": "[Lec18] Miệng nối tiêu hóa: Cấp máu tốt + Không căng + Thanh mạc áp thanh mạc (lấy lớp dưới niêm)."
+  },
+  {
+    "id": 10,
+    "topic": "TH",
+    "tag": "Lec18 — Các kiểu khâu nối ống tiêu hóa",
+    "stem": "Khi thực hành SKL4 (khâu nối ống tiêu hóa), sinh viên cần phân biệt nối tận-tận, tận-bên và bên-bên.",
+    "lead": "Kiểu nối nào thường được ưu tiên khi hai đầu ruột có đường kính chênh lệch nhau lớn (ví dụ nối hồi tràng với đại tràng ngang)?",
+    "options": [
+      "Chỉ đặt ống thông dẫn lưu hai đầu ra da",
+      "Nối bên - bên hoặc nối tận - bên",
+      "Nối tận - tận một lớp bắt buộc",
+      "Khâu chồng hai đầu lại bằng mũi chữ X"
+    ],
+    "ans": 1,
+    "rationale": "Khi hai đầu ruột chênh lệch đường kính lớn (hồi tràng nhỏ vs đại tràng lớn), nối bên - bên hoặc tận - bên giúp tạo khẩu kính miệng nối rộng rãi, tránh hẹp miệng nối và dễ thực hiện đều tay (như bài SKL4 nối ruột bên-bên 2 lớp).",
+    "distractors": [
+      "Phương án nhiễu: Hai đầu chênh lệch quá lớn nối tận-tận trực tiếp dễ gây hẹp hoặc hở góc.",
+      "Phương án nhiễu: Không phải kỹ thuật tái lập lưu thông tiêu hóa chuẩn."
+    ],
+    "whatIf": [
+      [
+        "Khâu nối ruột 1 lớp vs 2 lớp (SKL4)",
+        "2 lớp gồm lớp toàn thể (bên trong) + lớp thanh cơ (bên ngoài)",
+        "Lớp thanh cơ ngoài (mũi Lembert) giúp thanh mạc áp thanh mạc kín chắc"
+      ],
+      [
+        "Đóng kín mỏm ruột (SKL4)",
+        "Khâu vắt/rời toàn thể + vùi lớp thanh cơ (mũi túi hoặc Lembert)",
+        "Đảm bảo mỏm đóng kín, không thiếu máu góc"
+      ]
+    ],
+    "takeaway": "[SKL4] Hai đầu chênh đường kính → nối bên-bên hoặc tận-bên; khâu 2 lớp gồm toàn thể + thanh cơ vùi."
+  },
+  {
+    "id": 11,
+    "topic": "TH",
+    "tag": "Lec19 — Mở thông dạ dày & Mở thông hỗng tràng",
+    "stem": "Theo bài Mở thông ống tiêu hóa (Lec19), mở thông dạ dày (kiểu Witzel hoặc Stamm) và mở thông hỗng tràng (kiểu Witzel) được chỉ định trong những tình huống lâm sàng cụ thể.",
+    "lead": "Nguyên tắc kỹ thuật chung của kiểu mở thông Witzel nhằm chống trào ngược dịch tiêu hóa ra da là gì?",
+    "options": [
+      "Khâu trực tiếp thành dạ dày hoặc ruột lên sát mặt da không cần đường hầm",
+      "Dùng ống thông cỡ nhỏ nhất và không cần cố định vào thành bụng",
+      "Tạo một đường hầm thanh cơ bọc quanh ống thông trước khi cố định vào thành bụng",
+      "Khâu kín hai đầu ruột lại rồi đặt ống vào đoạn giữa"
+    ],
+    "ans": 2,
+    "rationale": "Kỹ thuật Witzel tạo đường hầm thanh cơ bọc ngoài ống thông trước khi đưa ống ra thành bụng, tạo van chống trào ngược hiệu quả và khi rút ống đường hầm tự xẹp dính nhanh.",
+    "distractors": [
+      "Phương án nhiễu: Mở thông không có đường hầm dễ rò dịch vị/dịch ruột gây loét da quanh chân ống.",
+      "Phương án nhiễu: Bắt buộc khâu cố định thành dạ dày/ruột vào phúc mạc thành bụng để tránh tụt ống gây viêm phúc mạc.",
+      "Phương án nhiễu: Không khâu tắc ruột khi mở thông nuôi ăn."
+    ],
+    "whatIf": [
+      [
+        "Mở thông dạ dày kiểu Stamm",
+        "Dùng 2 vòng mũi túi lồng nhau cố định ống thông rồi đính dạ dày vào thành bụng",
+        "Áp dụng khi thành dạ dày dày, dễ làm nhanh hơn Witzel"
+      ],
+      [
+        "Tai biến nguy hiểm nhất nếu ống mở thông tụt sớm trong 7 ngày đầu",
+        "Dịch tiêu hóa chảy vào ổ bụng gây viêm phúc mạc",
+        "Không tự ý đút mù ống lại khi đường hầm chưa hình thành"
+      ]
+    ],
+    "takeaway": "[Lec19] Witzel tạo đường hầm thanh cơ chống trào ngược; bắt buộc đính tạng vào thành bụng tránh tụt gây VPM."
+  },
+  {
+    "id": 12,
+    "topic": "TH",
+    "tag": "Lec19 — Dẫn lưu hỗng tràng vs Hậu môn nhân tạo",
+    "stem": "Một bệnh nhân tắc ruột do u đại tràng sigma vỡ gây viêm phúc mạc phân, tình trạng huyết động không ổn định phải mổ cấp cứu.",
+    "lead": "Xử trí nào an toàn nhất sau khi cắt đoạn đại tràng mang u trong bối cảnh ổ bụng nhiễm bẩn và huyết động không ổn định?",
+    "options": [
+      "Mở thông dạ dày nuôi ăn qua da",
+      "Chỉ khâu lỗ thủng và giữ nguyên khối u",
+      "Nối ngay đại tràng tận - tận thì đầu và đóng kín bụng không dẫn lưu",
+      "Không nối ruột ngay mà đưa đầu trên làm hậu môn nhân tạo"
+    ],
+    "ans": 3,
+    "rationale": "Trong viêm phúc mạc phân nặng, ruột phù nề nhiễm bẩn, nối ngay tỷ lệ xì rò miệng nối cực cao. Phẫu thuật Hartmann (cắt đoạn u, đóng đầu dưới, đưa đầu trên làm hậu môn nhân tạo) là lựa chọn an toàn cứu mạng người bệnh.",
+    "distractors": [
+      "Phương án nhiễu: Nối thì đầu trong VPM phân và sốc có nguy cơ xì rò tử vong rất cao.",
+      "Phương án nhiễu: Không giải quyết được nguồn nhiễm bẩn và tắc ruột do u."
+    ],
+    "whatIf": [
+      [
+        "Chăm sóc hậu môn nhân tạo sau mổ",
+        "Theo dõi màu sắc niêm mạc (hồng ẩm là tốt, tím đen là hoại tử)",
+        "Thường bắt đầu ra hơi/phân sau 24–72h"
+      ],
+      [
+        "Phân biệt lỗ HMNT đại tràng vs hồi tràng",
+        "HMNT hồi tràng dịch lỏng giàu men dễ loét da, mất nước điện giải nhiều",
+        "Đại tràng phân sệt/thành khuôn hơn"
+      ]
+    ],
+    "takeaway": "[Lec19] VPM phân + huyết động kém → Cắt u + HMNT (Hartmann), không nối thì đầu."
+  },
+  {
+    "id": 13,
+    "topic": "TH",
+    "tag": "SKL2 — Dẫn lưu màng phổi kín",
+    "stem": "Trong bài SKL2 (Mở đóng thành bụng, dẫn lưu màng phổi), bệnh nhân có tràn máu - tràn khí màng phổi phải lượng nhiều cần đặt dẫn lưu màng phổi kín.",
+    "lead": "Vị trí chọc đặt ống dẫn lưu màng phổi chuẩn và nguyên tắc rạch đi qua bờ trên xương sườn là gì?",
+    "options": [
+      "Khoang liên sườn 4–5 đường nách giữa, đi sát BỜ TRÊN xương sườn dưới để tránh bó mạch thần kinh liên sườn",
+      "Khoang liên sườn 2 đường giữa đòn, đi sát bờ dưới xương sườn",
+      "Khoang liên sườn 8–9 đường nách sau sát bờ dưới xương sườn",
+      "Bất kỳ vị trí nào miễn là ngập dưới nước"
+    ],
+    "ans": 0,
+    "rationale": "Tam giác an toàn là KLS 4–5 đường nách giữa (bờ trước cơ lưng rộng, bờ sau cơ ngực lớn, trên mức vòm hoành) giúp thoát tốt cả khí lẫn máu dịch. Bó mạch thần kinh liên sườn nằm dọc rãnh bờ DƯỚI mỗi xương sườn nên dụng cụ phải đi sát BỜ TRÊN xương sườn dưới.",
+    "distractors": [
+      "Phương án nhiễu: KLS 2 đường giữa đòn chỉ ưu tiên chọc hút/dẫn lưu khí đơn thuần; đi sát bờ dưới dễ rách ĐM liên sườn.",
+      "Phương án nhiễu: KLS 8–9 quá thấp dễ xuyên qua cơ hoành vào gan/lách.",
+      "Phương án nhiễu: Sai vị trí dễ tổn thương mạch hoặc tạng."
+    ],
+    "whatIf": [
+      [
+        "Nguyên tắc bình dẫn lưu 1 bình (hệ thống kín)",
+        "Ống từ BN nối ngập dưới mặt nước 2–3 cm, bình luôn đặt thấp hơn ngực BN 60–100 cm",
+        "Không bao giờ nâng bình cao hơn ngực khi chưa kẹp ống"
+      ],
+      [
+        "Tiêu chuẩn rút dẫn lưu màng phổi",
+        "Hết sủi bọt khí > 24h, dịch < 50–100 ml/24h trong, phổi nở hoàn toàn trên XQ",
+        "Rút lúc BN hít sâu nín thở (hoặc cuối thì thở ra tùy quy trình) + buộc chỉ chờ kín tức thì"
+      ]
+    ],
+    "takeaway": "[SKL2] Dẫn lưu màng phổi: KLS 4–5 đường nách giữa, đi sát BỜ TRÊN xương sườn dưới; bình thấp hơn ngực."
+  },
+  {
+    "id": 14,
+    "topic": "TH",
+    "tag": "SKL3 — Thăm dò ổ bụng trong chấn thương",
+    "stem": "Khi thực hành SKL3 (mở bụng thăm dò ổ bụng), phẫu thuật viên cần kiểm tra toàn diện các tạng có hệ thống.",
+    "lead": "Thứ tự ưu tiên hàng đầu ngay sau khi mở phúc mạc vào ổ bụng có nhiều máu tươi trong chấn thương bụng kín là gì?",
+    "options": [
+      "Khâu đóng ngay vết thương nhỏ ở thành bụng",
+      "Hút máu, chèn gạc 4 góc ổ bụng để tìm và kiểm soát nguồn chảy máu lớn trước rồi mới thăm dò có hệ thống các tạng khác",
+      "Rửa ổ bụng bằng 10 lít nước muối trước khi tìm chỗ chảy máu",
+      "Kiểm tra toàn bộ chiều dài ruột non từ góc Treitz đến góc hồi manh tràng ngay"
+    ],
+    "ans": 1,
+    "rationale": "Nguyên tắc cấp cứu bụng chảy máu: ưu tiên kiểm soát xuất huyết đe dọa tính mạng trước (hút máu + chèn gạc tạm thời kiểm tra lách, gan, mạch lớn mạc treo). Sau khi cầm máu mới thăm dò toàn bộ ống tiêu hóa từ dạ dày, tá tràng, góc Treitz đến hết đại trực tràng tránh bỏ sót tổn thương.",
+    "distractors": [
+      "Phương án nhiễu: Không kiểm soát nguồn chảy máu lớn trước sẽ khiến BN sốc mất máu nặng trên bàn mổ."
+    ],
+    "whatIf": [
+      [
+        "Mốc giải phẫu tìm góc tá hỗng tràng (Treitz)",
+        "Nâng mạc nối lớn và đại tràng ngang lên trên, tìm bên trái cột sống L2",
+        "Là mốc bắt đầu kiểm tra toàn bộ ruột non"
+      ],
+      [
+        "Nếu thấy lỗ thủng ruột non do chấn thương",
+        "Kiểm tra cả mặt trước và mặt sau (bờ mạc treo)",
+        "Không bỏ sót tổn thương xuyên thành hai mặt"
+      ]
+    ],
+    "takeaway": "[SKL3] Mở bụng chấn thương: Hút máu + chèn gạc tìm nguồn chảy máu lớn trước → thăm dò từ góc Treitz."
+  },
+  {
+    "id": 15,
+    "topic": "MM",
+    "tag": "Lec20 — Vết thương mạch máu: Dấu hiệu chắc chắn",
+    "stem": "Theo bài Vết thương mạch máu (Lec20) và Thiếu máu chi cấp (Lec11), khám lâm sàng giúp phân biệt tổn thương mạch máu chắc chắn (Hard signs) cần mổ thám sát ngay.",
+    "lead": "Dấu hiệu nào sau đây thuộc nhóm DẤU HIỆU CHẮC CHẮN (Hard signs) của vết thương động mạch ngoại vi?",
+    "options": [
+      "Vết thương nằm gần đường đi động mạch nhưng mạch ngoại vi bắt rõ",
+      "Tiền sử ngất thoáng qua tại hiện trường nhưng hiện tại huyết áp bình thường",
+      "Chảy máu thành tia, khối máu tụ đập hoặc lan rộng nhanh, mất mạch ngoại vi kèm hội chứng thiếu máu chi cấp, có tiếng thổi hoặc rung miu tại vết thương",
+      "Đau nhẹ phần mềm quanh vết thương, đầu chi hồng ấm"
+    ],
+    "ans": 2,
+    "rationale": "Các Hard signs (chỉ định mổ thám sát phục hồi mạch máu ngay nếu không có chống chỉ định): chảy máu động mạch phun tia, khối máu tụ đập/to nhanh, dấu hiệu thiếu máu chi cấp 6P (đau, tê bì, liệt, nhợt, lạnh, mất mạch), tiếng thổi/rung miu.",
+    "distractors": [
+      "A, C, D thuộc dấu hiệu nghi ngờ (Soft signs) hoặc âm tính, có thể đánh giá bằng chỉ số ABI và siêu âm Doppler / CTA."
+    ],
+    "whatIf": [
+      [
+        "Xử trí sơ cứu chảy máu vết thương động mạch chi tại hiện trường",
+        "Băng ép trực tiếp có trọng điểm tại vết thương (chỉ đặt garo khi cắt cụt/băng ép thất bại)",
+        "Tránh đặt garo bừa bãi gây thiếu máu toàn chi"
+      ],
+      [
+        "Thời gian vàng tái tưới máu trong thiếu máu chi cấp",
+        "Trong vòng 6 giờ đầu",
+        "Quá 6 giờ cơ vân hoại tử nhiều, nguy cơ hội chứng tái tưới máu và cắt cụt cao"
+      ]
+    ],
+    "takeaway": "[Lec20] Hard signs (phun tia, máu tụ đập, mất mạch 6P, tiếng thổi) → Mổ ngay; thời gian vàng 6 giờ."
+  },
+  {
+    "id": 16,
+    "topic": "MM",
+    "tag": "Lec20 — Kỹ thuật khâu nối mạch máu",
+    "stem": "Trong phẫu thuật khâu vết thương thành bên động mạch hoặc nối tận-tận động mạch (Lec20).",
+    "lead": "Kỹ thuật và loại chỉ nào được sử dụng chuẩn mực để khâu nối mạch máu?",
+    "options": [
+      "Khâu bằng chỉ tiêu đa sợi Vicryl 1/0, lộn lớp nội mạc vào trong lòng mạch",
+      "Kẹp thắt luôn động mạch đùi chung hoặc động mạch khoeo",
+      "Đốt điện cầm máu trực tiếp lên lỗ rách động mạch lớn",
+      "Khâu vắt hoặc mũi rời bằng chỉ đơn sợi không tiêu lấy trọn thành mạch, đảm bảo nội mạc áp sát nội mạc và đuổi khí trước khi buộc mũi cuối"
+    ],
+    "ans": 3,
+    "rationale": "Nguyên tắc khâu mạch máu: dùng chỉ đơn sợi không tiêu trơn (Prolene 5/0–7/0 tùy cỡ mạch), nội mạc áp nội mạc tránh lộ lớp áo giữa/áo ngoài gây huyết khối, bơm rửa Heparin pha loãng và đuổi khí (lỏng kẹp đầu gần/xa thoáng qua) trước khi thắt mũi chỉ cuối.",
+    "distractors": [
+      "Phương án nhiễu: Chỉ đa sợi tạo huyết khối và lộn nội mạc vào lòng mạch gây hẹp tắc.",
+      "Phương án nhiễu: Thắt động mạch chính (đùi chung, khoeo) gây hoại tử chi tỷ lệ cắt cụt rất cao."
+    ],
+    "whatIf": [
+      [
+        "Nếu vết thương động mạch mất đoạn > 2 cm không nối trực tiếp được",
+        "Ghép mạch tự thân bằng tĩnh mạch hiển lớn đảo chiều (lấy ở chân lành)",
+        "Đảo chiều để van tĩnh mạch không cản dòng máu động mạch"
+      ],
+      [
+        "Sau nối mạch máu cẳng chân bị căng cứng, đau tăng",
+        "Mở cân giải áp khoang (Fasciotomy) ngay",
+        "Phòng hội chứng chèn ép khoang do tái tưới máu"
+      ]
+    ],
+    "takeaway": "[Lec20] Khâu mạch: Prolene đơn sợi, nội mạc áp nội mạc, đuổi khí; mất đoạn → ghép TM hiển đảo chiều."
+  },
+  {
+    "id": 17,
+    "topic": "MM",
+    "tag": "Lec21 — Đại cương cắt cụt chi: Nguyên tắc chỉ định",
+    "stem": "Theo bài Đại cương cắt cụt chi (Lec21), bác sĩ phải cân nhắc kỹ giữa bảo tồn chi và cắt cụt cứu mạng người bệnh.",
+    "lead": "Nguyên tắc chung về chỉ định và lựa chọn mức cắt cụt chi chuẩn mực là gì?",
+    "options": [
+      "Cắt cụt ở mức thấp nhất có thể nhưng phải đảm bảo đủ mô lành cấp máu tốt để liền sẹo và tạo mỏm cụt thuận lợi cho lắp chi giả",
+      "Khâu đóng thật kín mỏm cụt ở mọi bệnh nhân bị hoại thư sinh hơi",
+      "Không bao giờ bảo tồn khớp gối dù phần mềm cẳng chân còn tốt",
+      "Luôn cắt càng cao càng tốt để khỏi phải mổ lại"
+    ],
+    "ans": 0,
+    "rationale": "Nguyên tắc vàng trong cắt cụt chi: Giữ chiều dài chi tối đa có thể (đặc biệt cố gắng bảo tồn khớp gối nếu cẳng chân đủ cấp máu và vạt da) để giảm tiêu hao năng lượng khi đi chi giả, nhưng phải cắt qua vùng mô đủ tưới máu để vết mổ liền được.",
+    "distractors": [
+      "Phương án nhiễu: Cắt quá cao làm tàn phế nặng nề và khó lắp chi giả.",
+      "Phương án nhiễu: Nhiễm trùng kỵ khí/hoại thư sinh hơi bắt buộc CẮT CỤT ĐỂ HỞ (kiểu khoanh giò / không khâu kín).",
+      "Phương án nhiễu: Bảo tồn khớp gối giúp chức năng phục hồi vượt trội hơn hẳn cắt trên gối."
+    ],
+    "whatIf": [
+      [
+        "Xử trí thần kinh khi cắt cụt chi",
+        "Kéo nhẹ thân thần kinh xuống, cắt gọn bằng dao sắc (hoặc thắt nhẹ) để đầu thần kinh co rút sâu vào mô mềm",
+        "Tránh hình thành u thần kinh (Neuroma) gây đau mỏm cụt và đau chi ma"
+      ],
+      [
+        "Chăm sóc mỏm cụt sau mổ",
+        "Băng ép tạo hình mỏm cụt hình chóp nón, tập vận động khớp trên tránh co rút gấp",
+        "Chuẩn bị lắp chi giả sớm"
+      ]
+    ],
+    "takeaway": "[Lec21] Cắt cụt ở mức thấp nhất đủ cấp máu; kéo cắt ngắn thần kinh tránh u thần kinh; nhiễm kỵ khí → để hở."
+  },
+  {
+    "id": 18,
+    "topic": "MM",
+    "tag": "Lec21 — Chuẩn bị xương & vạt da khi cắt cụt chi",
+    "stem": "Khi thực hiện phẫu thuật cắt cụt cẳng chân 1/3 giữa có kế hoạch lắp chi giả (Lec21).",
+    "lead": "Chi tiết kỹ thuật nào giúp mỏm cụt không bị chọc thủng da hoặc đau khi tỳ vào ổ lắp chi giả?",
+    "options": [
+      "Khâu kéo căng vạt da tối đa lên mặt cắt xương",
+      "Giũa tròn góc trước xương chày, cắt xương mác ngắn hơn xương chày 1–2 cm, đặt đường sẹo mổ tránh vùng tỳ đè chính",
+      "Để nguyên đầu xương chày sắc nhọn và cắt xương mác dài hơn xương chày",
+      "Bóc hết màng xương lên tận đầu gối để xương không mọc lại"
+    ],
+    "ans": 1,
+    "rationale": "Mào trước xương chày sắc dễ chọc thủng vạt da khi tỳ lực nên phải vạt chéo và giũa tròn; xương mác cắt ngắn hơn xương chày 1–2 cm (tránh chồi nhọn ngoài mỏm cụt). Vạt da không được căng và đường khâu không nằm ngay điểm tỳ chính.",
+    "distractors": [
+      "Phương án nhiễu: Đầu xương sắc và xương mác dài gây đau chói và loét tỳ đè.",
+      "Phương án nhiễu: Không bóc màng xương quá mức vì gây hoại tử đầu xương hoặc tạo gai xương.",
+      "Phương án nhiễu: Vạt da căng gây thiếu máu hoại tử mép vạt."
+    ],
+    "whatIf": [
+      [
+        "Cắt cụt cấp cứu trong chấn thương nát chi bẩn / nhiễm khuẩn nặng",
+        "Cắt cụt kiểu vòng tròn (để hở) rồi sửa mỏm cụt thì hai khi hết nhiễm trùng",
+        "An toàn tính mạng trước, tạo hình mỏm cụt sau"
+      ],
+      [
+        "Biến chứng hay gặp nhất ở mỏm cụt trên/dưới gối nếu không tập đúng",
+        "Co rút tư thế gấp khớp háng hoặc gấp khớp gối",
+        "Không kê gối dưới mỏm cụt kéo dài, phải tập duỗi sớm"
+      ]
+    ],
+    "takeaway": "[Lec21] Giũa tròn mào chày, cắt mác ngắn hơn chày 1–2 cm, vạt da không căng, không kê gối gây co rút gấp."
+  },
+  {
+    "id": 19,
+    "topic": "MM",
+    "tag": "Thi SKL Thực hành — Phối hợp nhóm 3 người & Xử lý tình huống",
+    "stem": "Theo Review thi thực hành SKL (PTTH Nhà A3), mỗi kíp thi gồm 3 sinh viên (phẫu thuật viên chính, phụ mổ, dụng cụ viên) thực hiện kỹ thuật khâu/buộc chỉ và trả lời vấn đáp.",
+    "lead": "Thao tác nào của NGƯỜI PHỤ MỔ giúp cuộc khâu hoặc buộc chỉ cầm máu diễn ra chính xác và đạt điểm cao?",
+    "options": [
+      "Luôn cắt sát nút chỉ khâu da chỉ chừa 1 mm",
+      "Đưa dụng cụ bằng tay không cho nhanh",
+      "Thấm máu trường mổ đúng lúc, bộc lộ mép vết thương, giữ nhẹ chỉ không kéo giật và cắt chỉ đúng độ dài theo yêu cầu phẫu thuật viên",
+      "Tự ý giật chỉ thật mạnh ngay khi phẫu thuật viên đang đặt mũi đầu tiên"
+    ],
+    "ans": 2,
+    "rationale": "Phối hợp kíp 3 người là tiêu chí chấm điểm lớn ở thi SKL: dụng cụ viên đưa đúng dụng cụ vào lòng bàn tay PTV (cán hướng về tay PTV); phụ mổ thấm máu, vén bộc lộ rõ phẫu trường, cắt chỉ chuẩn (trong sâu cắt ngắn, khâu da để ~1 cm dễ cắt chỉ).",
+    "distractors": [
+      "Phương án nhiễu: Kéo giật làm đứt mô hoặc bung nút.",
+      "Phương án nhiễu: Vi phạm vô khuẩn tuyệt đối.",
+      "Phương án nhiễu: Cắt quá sát nút khâu da làm tụt nút hoặc không nắm được đầu chỉ khi cắt chỉ."
+    ],
+    "whatIf": [
+      [
+        "Cách đưa kéo/kẹp cho Phẫu thuật viên",
+        "Đặt phần cán (tay cầm) vào lòng bàn tay PTV theo đúng tư thế sử dụng, đầu mũi hướng về phía mình",
+        "Kèm tiếng vỗ nhẹ vào tay để PTV không phải rời mắt khỏi phẫu trường"
+      ],
+      [
+        "Khi giao dao mổ cho PTV",
+        "Cầm sống dao hoặc kẹp khay trung gian, tuyệt đối không đưa lưỡi dao hướng vào tay PTV",
+        "An toàn lao động phòng mổ"
+      ]
+    ],
+    "takeaway": "[Thi SKL] Phối hợp 3 người mượt: Dụng cụ viên đưa cán vào lòng tay PTV; Phụ mổ thấm máu, bộc lộ, cắt chỉ đúng độ dài."
+  },
+  {
+    "id": 20,
+    "topic": "MM",
+    "tag": "SKL1 — Cấp cứu vết thương phần mềm & Uốn ván",
+    "stem": "Một bệnh nhân nam 30 tuổi bị vật sắt gỉ đâm rách da cẳng chân dài 4 cm cách đây 10 giờ, vết thương có ít đất cát, chưa tiêm phòng uốn ván trong 10 năm qua.",
+    "lead": "Hướng xử trí đúng chuẩn Ngoại khoa tại phòng tiểu phẫu cấp cứu là gì?",
+    "options": [
+      "Đắp lá thuốc nam cầm máu",
+      "Chỉ bôi thuốc đỏ rồi cho về, không cần tiêm phòng uốn ván",
+      "Khâu kín ngay bằng chỉ tiêu để vết thương nhanh liền",
+      "Rửa sạch nhiều nước muối sinh lý, sát khuẩn, cắt lọc mô dập nát dị vật, ĐỂ HỞ kết hợp tiêm phòng uốn ván và kháng sinh"
+    ],
+    "ans": 3,
+    "rationale": "Vết thương đến muộn (> 6–8 giờ), nhiễm bẩn đất cát và vật gỉ có nguy cơ nhiễm trùng kỵ khí (uốn ván, hoại thư) rất cao → bắt buộc rửa sạch cắt lọc, KHÔNG khâu kín thì đầu (để hở chăm sóc thay băng), tiêm đồng thời huyết thanh kháng độc tố (SAT) và vaccine (VAT) ở hai vị trí khác nhau + kháng sinh.",
+    "distractors": [
+      "Phương án nhiễu: Khâu kín vết thương bẩn đến muộn tạo môi trường kỵ khí cực kỳ nguy hiểm.",
+      "Phương án nhiễu: Bỏ sót dự phòng uốn ván và xử trí phản khoa học."
+    ],
+    "whatIf": [
+      [
+        "Vết thương mặt sạch, sắc gọn, đến sớm giờ thứ 2",
+        "Có thể cắt lọc tiết kiệm và khâu kín thì đầu bằng chỉ đơn sợi nhỏ (5/0–6/0)",
+        "Vùng mặt giàu mạch máu nuôi và đòi hỏi thẩm mỹ"
+      ],
+      [
+        "Chiều nay thi SKL4 nối ruột / khâu vết thương",
+        "Kiểm tra đủ áo blouse, thẻ SV, mũ mổ, găng vô khuẩn",
+        "Có mặt lúc 13h15 tại A3F1.LAB1"
+      ]
+    ],
+    "takeaway": "[Xử trí VT] Bẩn / > 6–8h → Rửa, cắt lọc, ĐỂ HỞ + SAT/VAT + KS; Sạch / < 6h → Khâu kín thì đầu."
+  }
+];
+
+let currentTopic = "ALL";
+const STORAGE_KEY = "hmu_s33_ptth_skl_quiz_v1_20q";
+let userAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers));
+}
+
+function getTopicTitle(t) {
+  const map = {
+    "DC": "Vô khuẩn & Dụng cụ",
+    "TH": "Thành bụng & Tiêu hóa",
+    "MM": "Mạch máu, Cắt cụt & SKL"
+  };
+  return map[t] || t;
+}
+
+function renderQuestions() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  const list = currentTopic === "ALL" ? QUESTIONS : QUESTIONS.filter(q => q.topic === currentTopic);
+  const keys = ["A", "B", "C", "D"];
+
+  list.forEach(q => {
+    const selected = userAnswers[q.id];
+    const isAnswered = selected !== undefined;
+
+    const card = document.createElement("article");
+    card.className = "q-card";
+
+    let diagramHtml = "";
+    if (q.diagram && DIAGRAMS[q.diagram]) {
+      diagramHtml = `
+        <div class="diagram-box">
+          ${DIAGRAMS[q.diagram]}
+          <div class="diagram-cap">Hình minh họa giải phẫu định hướng (trả lời câu hỏi dựa trên các mốc đánh số trên hình)</div>
+        </div>`;
+    }
+
+    let optsHtml = "";
+    q.options.forEach((opt, idx) => {
+      let cls = "opt-btn";
+      if (isAnswered) {
+        if (idx === selected && idx === q.ans) cls += " selected-correct";
+        else if (idx === selected && idx !== q.ans) cls += " selected-wrong";
+        else if (idx === q.ans) cls += " reveal-correct";
+      }
+      optsHtml += `
+        <button class="${cls}" onclick="onSelectAnswer(${q.id}, ${idx})">
+          <span class="opt-key">${keys[idx]}.</span>
+          <span>${opt}</span>
+        </button>`;
+    });
+
+    const distractorHtml = q.distractors.map(d => `<div class="distractor-item">• ${d}</div>`).join("");
+    const whatIfRows = q.whatIf.map(row => `
+      <tr>
+        <td>${row[0]}</td>
+        <td><strong>${row[1]}</strong></td>
+        <td>${row[2]}</td>
+      </tr>`).join("");
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Câu ${q.id} — ${getTopicTitle(q.topic)}</span>
+        <span class="q-tag">${q.tag}</span>
+      </div>
+      ${diagramHtml}
+      <div class="q-stem">
+        <div>${q.stem}</div>
+        <div class="q-lead">${q.lead}</div>
+      </div>
+      <div class="options-list">${optsHtml}</div>
+      <div class="exp-box ${isAnswered ? "show" : ""}">
+        <div class="exp-section">
+          <span class="exp-label">1. Cơ Chế Bệnh Sinh &amp; Minh Chứng</span>
+          <div class="exp-body">${q.rationale}</div>
+        </div>
+        <div class="exp-section">
+          <span class="exp-label">2. Phân Tích Phương Án Nhiễu</span>
+          <div class="exp-body">${distractorHtml}</div>
+        </div>
+        <div class="exp-section">
+          <span class="exp-label">3. Ma Trận Biến Thể Đề Thi</span>
+          <div class="table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th style="width: 36%;">Dữ kiện thay đổi</th>
+                  <th style="width: 34%;">Hướng xử trí mới</th>
+                  <th style="width: 30%;">Cơ chế khác biệt</th>
+                </tr>
+              </thead>
+              <tbody>${whatIfRows}</tbody>
+            </table>
+          </div>
+        </div>
+        <div class="takeaway-bar">${q.takeaway}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function onSelectAnswer(qId, idx) {
+  userAnswers[qId] = idx;
+  saveState();
+  renderQuestions();
+  if (document.getElementById("error-drawer").classList.contains("show")) {
+    syncErrorContent();
+  }
+}
+
+function updateProgress() {
+  const total = QUESTIONS.length;
+  const answeredIds = Object.keys(userAnswers);
+  const doneCount = answeredIds.length;
+  let correctCount = 0;
+
+  answeredIds.forEach(id => {
+    const q = QUESTIONS.find(x => x.id === Number(id));
+    if (q && userAnswers[id] === q.ans) correctCount++;
+  });
+
+  const rate = doneCount === 0 ? 0 : Math.round((correctCount / doneCount) * 100);
+  document.getElementById("stat-progress").innerText = `${doneCount}/${total}`;
+  document.getElementById("stat-rate").innerText = `${rate}% (${correctCount} đúng)`;
+  document.getElementById("meter-fill").style.width = `${Math.round((doneCount / total) * 100)}%`;
+}
+
+document.getElementById("filter-container").addEventListener("click", (e) => {
+  if (!e.target.classList.contains("btn-tab")) return;
+  document.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  currentTopic = e.target.getAttribute("data-topic");
+  renderQuestions();
+});
+
+function resetAll() {
+  if (!confirm("Bạn có chắc chắn muốn xóa tiến độ làm lại từ đầu?")) return;
+  userAnswers = {};
+  saveState();
+  document.getElementById("error-drawer").classList.remove("show");
+  renderQuestions();
+}
+
+function toggleErrorDrawer() {
+  const drawer = document.getElementById("error-drawer");
+  drawer.classList.toggle("show");
+  if (drawer.classList.contains("show")) {
+    syncErrorContent();
+    drawer.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function syncErrorContent() {
+  const wrongList = QUESTIONS.filter(q => userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.ans);
+  const keys = ["A", "B", "C", "D"];
+  if (wrongList.length === 0) {
+    document.getElementById("error-content").value = "Hiện tại chưa có câu nào làm sai.";
+    return;
+  }
+  let md = `### Error Log — CTCH & Y Học Thể Thao S3.3 (30 Câu)\n\n`;
+  wrongList.forEach(q => {
+    const chosen = keys[userAnswers[q.id]];
+    const right = keys[q.ans];
+    md += `- **Câu ${q.id} [${getTopicTitle(q.topic)} - ${q.tag}]:** Chọn nhầm ${chosen} | Đáp án đúng ${right}\n`;
+    md += `  - Quy tắc: ${q.takeaway}\n`;
+  });
+  document.getElementById("error-content").value = md;
+}
+
+function copyErrorContent() {
+  const area = document.getElementById("error-content");
+  area.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(area.value).then(() => alert("Đã copy Error Log!"));
+  } else {
+    document.execCommand("copy");
+    alert("Đã copy Error Log!");
+  }
+}
+
+renderQuestions();
+</script>
+</body>
+</html>

@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HMU S3.3 — Ngân Hàng 45 Câu CTCH &amp; Y Học Thể Thao (Giải Phẫu, A6 &amp; Mini-CEX)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --brand: #0f766e;
+      --brand-light: #f0fdfa;
+      --border: #e2e8f0;
+      --border-dark: #cbd5e1;
+      --correct: #166534;
+      --correct-bg: #f0fdf4;
+      --correct-border: #86efac;
+      --wrong: #991b1b;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #fca5a5;
+      --tag-bg: #f1f5f9;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid #1e293b;
+    }
+    .top-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-badge {
+      background: var(--brand);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .nav-stats {
+      display: flex;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .nav-stats b { color: #ffffff; }
+    .meter-bar {
+      height: 4px;
+      background: #1e293b;
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: #14b8a6;
+      transition: width 0.25s ease;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 12px 48px;
+    }
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .btn-tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-tab.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-action.primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .q-num {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--brand);
+    }
+    .q-tag {
+      font-size: 0.76rem;
+      background: var(--tag-bg);
+      color: var(--text-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .diagram-box {
+      margin: 10px 0 14px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .diagram-cap {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-style: italic;
+    }
+    .q-stem {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+    .q-lead {
+      font-weight: 700;
+      margin-top: 8px;
+      color: #0f172a;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      min-height: 48px;
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      border-radius: 9px;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      line-height: 1.45;
+    }
+    .opt-key {
+      font-weight: 700;
+      min-width: 22px;
+      color: var(--text-muted);
+    }
+    .opt-btn.selected-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+      font-weight: 600;
+    }
+    .opt-btn.selected-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+      font-weight: 600;
+    }
+    .opt-btn.reveal-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+    .exp-box {
+      margin-top: 16px;
+      border-top: 1px dashed var(--border-dark);
+      padding-top: 14px;
+      display: none;
+    }
+    .exp-box.show { display: block; }
+    .exp-section { margin-bottom: 14px; }
+    .exp-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--brand);
+      margin-bottom: 5px;
+    }
+    .exp-body {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+    .distractor-item {
+      margin-bottom: 5px;
+      font-size: 0.89rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .matrix-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .matrix-table th, .matrix-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .matrix-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .takeaway-bar {
+      background: var(--brand-light);
+      border-left: 4px solid var(--brand);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: #134e4a;
+    }
+    .error-drawer {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .error-drawer.show { display: block; }
+    .error-drawer textarea {
+      width: 100%;
+      min-height: 160px;
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <div class="nav-title">
+        <span class="nav-badge">HMU S3.3</span>
+        <span>CTCH &amp; YHTT — 45 Câu (Giải Phẫu, A6 &amp; Hậu Phẫu Mini-CEX)</span>
+      </div>
+      <div class="nav-stats">
+        <span>Tiến độ: <b id="stat-progress">0/45</b></span>
+        <span>Chính xác: <b id="stat-rate">0%</b></span>
+      </div>
+    </div>
+    <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="filter-scroll" id="filter-container">
+        <button class="btn-tab active" data-topic="ALL">Tất cả (45)</button>
+        <button class="btn-tab" data-topic="ANAT">1. Giải Phẫu &amp; Atlas (10)</button>
+        <button class="btn-tab" data-topic="PROTO">2. Phác Đồ &amp; Review A6 (10)</button>
+        <button class="btn-tab" data-topic="MINI">3. Case Mini-CEX Hôm Nay (10)</button>
+        <button class="btn-tab" data-topic="HAUPHAU">4. Hậu Phẫu &amp; Thầy Quý (15)</button>
+      </div>
+      <div class="action-row">
+        <button class="btn-action primary" onclick="toggleErrorDrawer()">Xuất Error Log Câu Sai</button>
+        <button class="btn-action" onclick="resetAll()">Làm Lại Từ Đầu</button>
+      </div>
+    </section>
+
+    <section class="error-drawer" id="error-drawer">
+      <strong>Sổ Ghi Chú Câu Sai (Copy dán vào Error_Log_S3.3_MCQ.md)</strong>
+      <textarea id="error-content" readonly></textarea>
+      <div class="action-row" style="margin-top: 8px;">
+        <button class="btn-action primary" onclick="copyErrorContent()">Copy Toàn Bộ</button>
+        <button class="btn-action" onclick="toggleErrorDrawer()">Đóng</button>
+      </div>
+    </section>
+
+    <section id="quiz-container"></section>
+  </main>
+
+<script>
+const DIAGRAMS = {
+  HIP_BLOOD: `
+    <svg viewBox="0 0 420 220" width="400" xmlns="http://www.w3.org/2000/svg">
+      <rect width="420" height="220" fill="#ffffff" rx="6"/>
+      <path d="M90,45 Q130,25 165,55 Q195,85 180,125 Q165,155 130,150 Q105,145 95,125 L130,175 L130,210 L85,210 L75,145 Q65,75 90,45 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+      <circle cx="145" cy="78" r="28" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+      <path d="M60,110 Q110,108 175,112" stroke="#dc2127" stroke-width="3" fill="none"/>
+      <path d="M125,112 L135,78" stroke="#dc2127" stroke-width="2.5" stroke-dasharray="4,2" fill="none"/>
+      <path d="M148,112 L152,85" stroke="#dc2127" stroke-width="2.5" stroke-dasharray="4,2" fill="none"/>
+      <path d="M172,72 L215,65" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+      <circle cx="135" cy="111" r="10" fill="#0f766e"/>
+      <text x="135" y="115" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+      <circle cx="195" cy="67" r="10" fill="#0f766e"/>
+      <text x="195" y="71" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">2</text>
+      <circle cx="72" cy="110" r="10" fill="#0f766e"/>
+      <text x="72" y="114" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">3</text>
+      <text x="245" y="45" fill="#0f172a" font-size="12" font-weight="bold">Sơ đồ cấp máu chỏm xương đùi</text>
+      <text x="245" y="70" fill="#475569" font-size="11">[1] Các nhánh lên sát cổ xương đùi</text>
+      <text x="245" y="92" fill="#475569" font-size="11">[2] Động mạch dây chằng tròn</text>
+      <text x="245" y="114" fill="#475569" font-size="11">[3] Vòng mạch ngoài bao khớp</text>
+      <text x="245" y="145" fill="#991b1b" font-size="11" font-weight="bold">Đường gãy nội khớp cắt qua [1]</text>
+    </svg>`,
+  FEMUR_3: `
+    <svg viewBox="0 0 420 220" width="400" xmlns="http://www.w3.org/2000/svg">
+      <rect width="420" height="220" fill="#ffffff" rx="6"/>
+      <rect x="75" y="25" width="22" height="55" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2" transform="rotate(-14 86 52)"/>
+      <rect x="85" y="85" width="22" height="55" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+      <rect x="92" y="146" width="24" height="50" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2" transform="rotate(18 104 171)"/>
+      <path d="M128,135 L128,205" stroke="#dc2127" stroke-width="3" fill="none"/>
+      <path d="M116,172 L152,195" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="4,2" fill="none" marker-end="url(#arrow)"/>
+      <circle cx="62" cy="45" r="10" fill="#0f766e"/><text x="62" y="49" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">A</text>
+      <circle cx="140" cy="165" r="10" fill="#dc2127"/><text x="140" y="169" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">B</text>
+      <circle cx="155" cy="195" r="10" fill="#0f766e"/><text x="155" y="199" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">C</text>
+      <text x="195" y="42" fill="#0f172a" font-size="12" font-weight="bold">Hướng di lệch cơ học thân xương đùi</text>
+      <text x="195" y="68" fill="#475569" font-size="11">[A] Đầu gần 1/3 trên (dạng - gấp - xoay ngoài)</text>
+      <text x="195" y="92" fill="#dc2127" font-size="11" font-weight="bold">[B] Bó mạch khoeo sát mặt sau 1/3 dưới</text>
+      <text x="195" y="116" fill="#475569" font-size="11">[C] Lực kéo ra sau của cơ bụng chân</text>
+      <line x1="70" y1="192" x2="122" y2="192" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="3,2"/>
+      <text x="195" y="142" fill="#2563eb" font-size="11" font-weight="bold">Đường nét đứt xanh: Sụn tiếp hợp đầu dưới</text>
+    </svg>`,
+  KNEE_TOP: `
+    <svg viewBox="0 0 420 220" width="400" xmlns="http://www.w3.org/2000/svg">
+      <rect width="420" height="220" fill="#ffffff" rx="6"/>
+      <ellipse cx="115" cy="110" rx="75" ry="62" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+      <path d="M62,72 Q45,110 64,148 Q84,132 82,110 Q84,88 62,72 Z" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+      <path d="M164,74 Q182,110 162,146 Q142,135 144,110 Q142,85 164,74 Z" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+      <circle cx="112" cy="88" r="9" fill="#dc2127"/><text x="112" y="92" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">1</text>
+      <circle cx="116" cy="140" r="9" fill="#2563eb"/><text x="116" y="144" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">2</text>
+      <circle cx="62" cy="110" r="9" fill="#0f766e"/><text x="62" y="114" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">3</text>
+      <circle cx="164" cy="110" r="9" fill="#0f766e"/><text x="164" y="114" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">4</text>
+      <text x="115" y="34" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">Mặt trước (Xương bánh chè)</text>
+      <text x="215" y="45" fill="#0f172a" font-size="12" font-weight="bold">Mâm chày nhìn từ trên (Gối phải)</text>
+      <text x="215" y="72" fill="#dc2127" font-size="11">[1] Điểm bám trước dây chằng chéo</text>
+      <text x="215" y="95" fill="#2563eb" font-size="11">[2] Điểm bám sau dây chằng chéo</text>
+      <text x="215" y="118" fill="#475569" font-size="11">[3] Sụn hình chữ C rộng (bên trong)</text>
+      <text x="215" y="141" fill="#475569" font-size="11">[4] Sụn hình chữ O kín (bên ngoài)</text>
+    </svg>`,
+  SHOULDER_VELPEAU: `
+    <svg viewBox="0 0 420 210" width="400" xmlns="http://www.w3.org/2000/svg">
+      <rect width="420" height="210" fill="#ffffff" rx="6"/>
+      <rect x="65" y="35" width="32" height="145" rx="12" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+      <line x1="40" y1="68" x2="175" y2="68" stroke="#64748b" stroke-width="6"/>
+      <line x1="40" y1="112" x2="175" y2="112" stroke="#64748b" stroke-width="6"/>
+      <line x1="138" y1="45" x2="138" y2="165" stroke="#94a3b8" stroke-width="6"/>
+      <rect x="97" y="72" width="38" height="36" fill="#fef2f2" stroke="#dc2127" stroke-dasharray="3,2" stroke-width="1.5"/>
+      <path d="M128,88 L72,88" stroke="#eab308" stroke-width="3.5" fill="none"/>
+      <circle cx="116" cy="90" r="10" fill="#dc2127"/><text x="116" y="94" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">X</text>
+      <text x="195" y="42" fill="#0f172a" font-size="12" font-weight="bold">Mặt sau vùng vai — Lỗ tứ giác</text>
+      <text x="195" y="68" fill="#475569" font-size="11">Bờ trên: Cơ tròn bé</text>
+      <text x="195" y="90" fill="#475569" font-size="11">Bờ dưới: Cơ tròn lớn</text>
+      <text x="195" y="112" fill="#475569" font-size="11">Bờ trong: Đầu dài cơ tam đầu</text>
+      <text x="195" y="134" fill="#475569" font-size="11">Bờ ngoài: Cổ phẫu thuật xương cánh tay</text>
+      <text x="195" y="160" fill="#dc2127" font-size="11" font-weight="bold">[X] Thành phần chui qua lỗ tứ giác</text>
+    </svg>`
+};
+
+const QUESTIONS = [
+  // ==================== PHẦN 1: GIẢI PHẪU & ATLAS (10 CÂU) ====================
+  {
+    id: 1,
+    topic: "ANAT",
+    tag: "Giải phẫu vùng đùi — Cơ kéo di lệch",
+    diagram: "FEMUR_3",
+    stem: "Quan sát sơ đồ hướng di lệch cơ học của thân xương đùi. Khi đường gãy nằm ở vị trí 1/3 dưới thân xương đùi, đầu gãy ngoại vi thường bị kéo gập góc ra phía sau.",
+    lead: "Nhóm cơ nào trực tiếp tạo ra lực kéo đầu gãy ngoại vi xoay gập ra sau như mũi tên [C] trên sơ đồ?",
+    options: [
+      "Cơ thắt lưng chậu và cơ lược",
+      "Hai đầu cơ bụng chân vùng cẳng chân",
+      "Nhóm cơ khép lớn và khép dài",
+      "Cơ mông nhỡ và cơ căng mạc đùi"
+    ],
+    ans: 1,
+    rationale: "Hai đầu cơ bụng chân bám nguyên ủy vào mặt sau lồi cầu trong và lồi cầu ngoài xương đùi. Khi xương đùi gãy ở đoạn 1/3 dưới, lực co của cơ bụng chân kéo đoạn ngoại vi xoay gập ra phía sau, ép sát vào bó mạch khoeo [B].",
+    distractors: [
+      "A sai: Cơ thắt lưng chậu bám vào mấu chuyển nhỏ, kéo đoạn gãy gần gấp và xoay ngoài ở gãy 1/3 trên.",
+      "C sai: Nhóm cơ khép bám dọc đường ráp thân xương đùi, kéo đoạn ngoại vi vào trong trong gãy 1/3 trên hoặc 1/3 giữa.",
+      "D sai: Cơ mông nhỡ bám vào mấu chuyển lớn, kéo đoạn gần dạng ra ngoài ở gãy 1/3 trên."
+    ],
+    whatIf: [
+      ["Gãy ở 1/3 trên thân xương đùi", "Đoạn gần dạng, gấp, xoay ngoài", "Do cơ mông và cơ thắt lưng chậu bám ở hai mấu chuyển"],
+      ["Gãy 1/3 dưới đe dọa mạch [B]", "Kiểm tra ngay mạch mu chân và chày sau", "Động mạch khoeo cố định sát mặt sau đầu dưới xương đùi"]
+    ],
+    takeaway: "[Giải phẫu gãy 1/3 dưới đùi] Hai đầu cơ bụng chân kéo đầu ngoại vi gập ra sau → Đe dọa trực tiếp bó mạch khoeo."
+  },
+  {
+    id: 2,
+    topic: "ANAT",
+    tag: "Giải phẫu mạch máu — Cấp máu chỏm xương đùi",
+    diagram: "HIP_BLOOD",
+    stem: "Quan sát sơ đồ cấp máu cho đầu trên xương đùi. Khi xảy ra gãy cổ xương đùi nội khớp có di lệch hoàn toàn, nguy cơ hoại tử chỏm xương đùi vô mạch tăng rất cao.",
+    lead: "Nguồn mạch máu chính nào bị cắt đứt trong gãy cổ xương đùi nội khớp làm chỏm xương đùi mất nuôi dưỡng?",
+    options: [
+      "Các nhánh động mạch dây chằng tròn từ hố ổ cối",
+      "Động mạch mông trên đi qua khuyết ngồi lớn",
+      "Các nhánh động mạch lên xuất phát từ vòng mạch ngoài bao khớp",
+      "Động mạch bịt đi qua lỗ bịt khung chậu"
+    ],
+    ans: 2,
+    rationale: "Nguồn cấp máu chủ yếu cho chỏm xương đùi ở người trưởng thành xuất phát từ vòng mạch ngoài bao khớp (do động mạch mũ đùi trong và ngoài tạo thành), cho các nhánh động mạch lên [1] chạy ngược sát cổ xương đùi dưới màng hoạt dịch. Gãy cổ xương đùi nội khớp làm đứt xoắn các nhánh [1] này.",
+    distractors: [
+      "A sai: Động mạch dây chằng tròn [2] chỉ cung cấp khoảng 10–20% lượng máu cho phần chỏm quanh hố chỏm.",
+      "B sai: Động mạch mông trên nuôi khối cơ vùng mông, không nuôi trực tiếp chỏm xương đùi.",
+      "D sai: Động mạch bịt cho nhánh nhỏ vào dây chằng tròn, không phải nguồn cấp máu chính cho toàn bộ chỏm."
+    ],
+    whatIf: [
+      ["Gãy liên mấu chuyển xương đùi (ngoài bao khớp)", "Hiếm khi hoại tử chỏm vô mạch", "Đường gãy nằm ngoài vòng mạch [3], vùng xương xốp giàu mạch máu dễ liền"],
+      ["Đóng đinh nội tủy qua hố ngón tay ở trẻ em", "Nguy cơ hoại tử chỏm xương đùi", "Làm tổn thương nhánh lên của động mạch mũ đùi trong"]
+    ],
+    takeaway: "[Cấp máu chỏm xương đùi] Nhánh lên từ vòng mạch ngoài bao khớp (đặc biệt ĐM mũ đùi trong) cấp máu chính → Đứt khi gãy cổ nội khớp."
+  },
+  {
+    id: 3,
+    topic: "ANAT",
+    tag: "Giải phẫu mạch máu — Ống cơ khép & Khoeo",
+    stem: "Một bệnh nhân bị mảnh kính đâm sâu vào mặt trong vùng 1/3 dưới đùi ngay phía trên lồi cầu trong xương đùi, máu phun thành tia mạnh. Bác sĩ nghĩ tới tổn thương động mạch đùi tại vị trí chuyển tiếp sang vùng khoeo.",
+    lead: "Cấu trúc giải phẫu nào là ranh giới đánh dấu động mạch đùi đổi tên thành động mạch khoeo?",
+    options: [
+      "Bờ dưới dây chằng bẹn",
+      "Vòng gân cơ khép lớn",
+      "Cung gân cơ dép",
+      "Khuyết ngồi lớn"
+    ],
+    ans: 1,
+    rationale: "Động mạch đùi đi từ dưới dây chằng bẹn qua tam giác đùi, chui vào ống cơ khép và đi qua vòng gân cơ khép lớn ở 1/3 dưới đùi để ra vùng khoeo, tại đây đổi tên thành động mạch khoeo.",
+    distractors: [
+      "A sai: Dưới dây chằng bẹn là nơi động mạch chậu ngoài đổi tên thành động mạch đùi.",
+      "C sai: Cung gân cơ dép là ranh giới dưới nơi động mạch khoeo chia thành động mạch chày trước và thân chày mác.",
+      "D sai: Khuyết ngồi lớn là nơi đi qua của bó mạch thần kinh mông trên, mông dưới và thần kinh tọa."
+    ],
+    whatIf: [
+      ["Vết thương ngang mức dưới cung gân cơ dép", "Tổn thương động mạch chày trước hoặc thân chày mác", "Động mạch khoeo đã chia nhánh tận tại bờ dưới cơ khoeo"],
+      ["Gãy mâm chày phức tạp kèm liệt bàn chân rủ", "Tổn thương thần kinh mác chung ở cổ xương mác", "Kiểm tra động tác gấp mu cổ chân và duỗi các ngón"]
+    ],
+    takeaway: "[Mốc đổi tên ĐM chi dưới] Dây chằng bẹn (chậu ngoài → đùi) | Vòng gân cơ khép lớn (đùi → khoeo) | Cung gân cơ dép (khoeo → chày trước + thân chày mác)."
+  },
+  {
+    id: 4,
+    topic: "ANAT",
+    tag: "Giải phẫu Khớp gối — Dây chằng chéo",
+    diagram: "KNEE_TOP",
+    stem: "Quan sát sơ đồ mâm chày phải nhìn từ trên xuống. Cấu trúc đánh số [1] bám ở vùng gian lồi cầu trước, chạy chếch lên trên, ra sau và ra ngoài để bám vào mặt trong của lồi cầu ngoài xương đùi.",
+    lead: "Chức năng cơ sinh học chính của cấu trúc [1] đối với chuyển động giữa xương chày và xương đùi là gì?",
+    options: [
+      "Hạn chế mâm chày trượt ra trước so với xương đùi",
+      "Hạn chế mâm chày trượt ra sau so với xương đùi",
+      "Chống lực ép vẹo ngoài khớp gối ở tư thế duỗi",
+      "Chống lực ép vẹo trong khớp gối ở tư thế gập"
+    ],
+    ans: 0,
+    rationale: "Cấu trúc [1] là dây chằng chéo trước (ACL), đi từ diện gian lồi cầu trước mâm chày tới mặt trong lồi cầu ngoài xương đùi. Chức năng chính của ACL là ngăn mâm chày trượt ra trước và hạn chế xoay trong quá mức của xương chày.",
+    distractors: [
+      "B sai: Hạn chế mâm chày trượt ra sau là chức năng của dây chằng chéo sau [2] bám ở diện gian lồi cầu sau.",
+      "C sai: Chống lực ép vẹo ngoài là chức năng chính của dây chằng bên trong.",
+      "D sai: Chống lực ép vẹo trong là chức năng chính của dây chằng bên ngoài."
+    ],
+    whatIf: [
+      ["Đứt cấu trúc [2] bám ở diện gian lồi cầu sau", "Mâm chày tụt lùi ra sau (Sag sign)", "Chức năng giữ mâm chày không trượt ra sau bị mất"],
+      ["Chấn thương va đập mặt ngoài gối tạo lực vẹo ngoài", "Rách dây chằng bên trong phối hợp", "Thử nghiệm dạng gối ở 0° và 30° lỏng lẻo"]
+    ],
+    takeaway: "[Atlas khớp gối] ACL bám diện gian lồi cầu trước → mặt trong lồi cầu ngoài đùi, ngăn mâm chày trượt ra trước."
+  },
+  {
+    id: 5,
+    topic: "ANAT",
+    tag: "Giải phẫu Khớp gối — Sụn chêm",
+    diagram: "KNEE_TOP",
+    stem: "Trên sơ đồ mâm chày nhìn từ trên xuống, cấu trúc [3] nằm ở khoang khớp trong và cấu trúc [4] nằm ở khoang khớp ngoài. Trong chấn thương thể thao, cấu trúc [3] có tỷ lệ tổn thương cao hơn đáng kể so với cấu trúc [4].",
+    lead: "Đặc điểm giải phẫu nào lý giải việc cấu trúc [3] dễ bị rách hơn trong động tác xoay vặn khớp gối?",
+    options: [
+      "Cấu trúc [3] có hình chữ O khép kín và hoàn toàn không dính vào bao khớp",
+      "Cấu trúc [3] có hình chữ C mở rộng và bám chặt vào dây chằng bên trong nên ít di động",
+      "Cấu trúc [3] hoàn toàn không có mạch máu nuôi ở cả ba vùng giải phẫu",
+      "Cấu trúc [3] nằm tách biệt khỏi gân cơ khoeo và không chịu lực nén trục"
+    ],
+    ans: 1,
+    rationale: "Sụn chêm trong [3] có hình chữ C mở rộng, sừng sau rộng hơn sừng trước và bám chặt vào bao khớp cũng như dây chằng bên trong (MCL) nên rất kém di động khi xoay gối, dễ bị kẹp và rách hơn sụn chêm ngoài [4] hình chữ O di động linh hoạt hơn.",
+    distractors: [
+      "A sai: Hình chữ O là đặc điểm của sụn chêm ngoài [4], không phải sụn chêm trong.",
+      "C sai: Cả hai sụn chêm đều có mạch máu nuôi ở 1/3 ngoại vi (vùng đỏ–đỏ).",
+      "D sai: Gân cơ khoeo liên quan đến sụn chêm ngoài, không phải nguyên nhân làm sụn chêm trong dễ rách."
+    ],
+    whatIf: [
+      ["Rách vùng 1/3 ngoài sụn chêm [3] ở người trẻ", "Ưu tiên khâu bảo tồn sụn chêm", "Vùng đỏ–đỏ có mao mạch từ bao khớp nuôi dưỡng giúp liền sẹo"],
+      ["Rách vùng bờ tự do bên trong của sụn chêm", "Cắt lọc tạo hình phần rách", "Vùng trắng–trắng vô mạch được nuôi bằng dịch khớp nên không liền nếu khâu"]
+    ],
+    takeaway: "[Sụn chêm trong vs ngoài] Sụn chêm trong hình chữ C, dính chặt MCL → Ít di động nên hay rách hơn sụn chêm ngoài hình chữ O."
+  },
+  {
+    id: 6,
+    topic: "ANAT",
+    tag: "Giải phẫu Vùng vai — Lỗ tứ giác Velpeau",
+    diagram: "SHOULDER_VELPEAU",
+    stem: "Quan sát sơ đồ mặt sau vùng vai mô tả lỗ tứ giác Velpeau, giới hạn bởi cơ tròn bé ở trên, cơ tròn lớn ở dưới, đầu dài cơ tam đầu ở trong và cổ phẫu thuật xương cánh tay ở ngoài.",
+    lead: "Thành phần thần kinh – mạch máu nào đi qua khe giải phẫu đánh dấu [X] trên sơ đồ và dễ bị tổn thương khi trật khớp vai?",
+    options: [
+      "Thần kinh trên vai và động mạch trên vai",
+      "Thần kinh quay và động mạch cánh tay sâu",
+      "Thần kinh nách và động mạch mũ cánh tay sau",
+      "Thần kinh cơ bì và động mạch cánh tay"
+    ],
+    ans: 2,
+    rationale: "Lỗ tứ giác Velpeau cho thần kinh nách (thần kinh mũ) và bó mạch mũ cánh tay sau đi qua để vòng sát cổ phẫu thuật xương cánh tay, chi phối vận động cơ delta, cơ tròn bé và cảm giác vùng da mặt ngoài cơ delta.",
+    distractors: [
+      "A sai: Bó mạch thần kinh trên vai đi qua khuyết trên vai ở bờ trên xương bả vai.",
+      "B sai: Thần kinh quay và động mạch cánh tay sâu đi qua tam giác cánh tay – tam đầu (nằm dưới lỗ tứ giác) để vào rãnh xoắn.",
+      "D sai: Thần kinh cơ bì xuyên qua cơ quạ cánh tay ở mặt trước cánh tay."
+    ],
+    whatIf: [
+      ["Tổn thương thành phần đi qua tam giác cánh tay – tam đầu", "Liệt duỗi cổ tay và các ngón tay", "Tổn thương thần kinh quay ở rãnh thần kinh quay"],
+      ["Khám nhanh thần kinh [X] khi bệnh nhân trật khớp vai đang đau", "Thử cảm giác vùng da mặt ngoài cơ delta", "Bệnh nhân đau không thể dạng vai để thử sức cơ delta trực tiếp"]
+    ],
+    takeaway: "[Lỗ tứ giác Velpeau] Thần kinh nách + ĐM mũ cánh tay sau đi sát cổ phẫu thuật xương cánh tay → Tổn thương trong trật khớp vai / gãy cổ phẫu thuật."
+  },
+  {
+    id: 7,
+    topic: "ANAT",
+    tag: "Giải phẫu Trẻ em — Sụn tiếp hợp",
+    diagram: "FEMUR_3",
+    stem: "Ở bệnh nhi 13 tuổi, phim X-quang đầu dưới xương đùi cho thấy đường sáng thấu quang nằm ngang giữa đầu xương và hành xương (đường nét đứt màu xanh trên sơ đồ).",
+    lead: "Cấu trúc mô học nào của đĩa sụn tăng trưởng dễ bị tổn thương nhất và gây hàn xương sớm nếu đinh hoặc vít kết hợp xương đi xuyên qua?",
+    options: [
+      "Vùng tế bào dự trữ nằm sát đầu xương",
+      "Vùng tế bào sụn phì đại yếu về mặt cơ học",
+      "Vùng cốt hóa nguyên phát sát thân xương",
+      "Màng ngoài xương vùng hành xương"
+    ],
+    ans: 1,
+    rationale: "Đĩa sụn tiếp hợp gồm 4 lớp từ đầu xương xuống hành xương: vùng dự trữ, vùng tăng sinh, vùng phì đại và vùng vôi hóa tạm thời. Vùng phì đại có các tế bào sụn trương to và chất căn bản ít nhất nên yếu nhất về mặt cơ học; tuy nhiên tổn thương xuyên qua vùng dự trữ và vùng tăng sinh hoặc đóng đinh xuyên sụn gây cầu xương nối giữa đầu xương và hành xương là nguyên nhân đóng sụn sớm.",
+    distractors: [
+      "A sai: Vùng dự trữ nằm ngay sát đầu xương có chất căn bản dày đặc hơn vùng phì đại nên chịu lực cắt tốt hơn.",
+      "C sai: Vùng cốt hóa là nơi xương mới đã hình thành, không phải vùng yếu nhất trong đĩa sụn.",
+      "D sai: Màng ngoài xương bao bên ngoài, không phải cấu trúc trong đĩa sụn tiếp hợp."
+    ],
+    whatIf: [
+      ["Đường gãy đi qua sụn tiếp hợp lan lên hành xương", "Phân loại Salter-Harris độ II", "Loại hay gặp nhất ở trẻ em, tiên lượng tốt nếu nắn kín nhẹ nhàng"],
+      ["Đường gãy đi dọc qua đầu xương vào mặt khớp và qua sụn tiếp hợp", "Phân loại Salter-Harris độ IV", "Bắt buộc nắn chính xác mặt khớp và đường sụn tiếp hợp để tránh lệch trục"]
+    ],
+    takeaway: "[Sụn tiếp hợp] Vùng phì đại yếu nhất về cơ học; đóng đinh/vít xuyên qua sụn tiếp hợp tạo cầu xương gây ngắn chi hoặc lệch trục."
+  },
+  {
+    id: 8,
+    topic: "ANAT",
+    tag: "Giải phẫu Chi dưới — Khoang cẳng chân & Thần kinh",
+    stem: "Một bệnh nhân gãy đầu trên xương mác sau va chạm mạnh vùng mặt ngoài gối, sau đó xuất hiện bàn chân rủ không thể gấp mu cổ chân và tê vùng kẽ ngón chân I–II.",
+    lead: "Cấu trúc thần kinh nào đi vòng sát cổ xương mác đã bị tổn thương trong chấn thương này?",
+    options: [
+      "Thần kinh chày sau",
+      "Thần kinh mác chung",
+      "Thần kinh hiển trong",
+      "Thần kinh bắp chân"
+    ],
+    ans: 1,
+    rationale: "Thần kinh mác chung tách từ thần kinh tọa ở đỉnh trám khoeo, chạy dọc bờ trong cơ nhị đầu đùi rồi vòng rất nông ngay dưới da quanh cổ xương mác trước khi chia thành nhánh mác nông và mác sâu. Tổn thương thần kinh mác chung gây liệt nhóm cơ khu trước – ngoài cẳng chân (bàn chân rủ) và mất cảm giác kẽ ngón I–II.",
+    distractors: [
+      "A sai: Thần kinh chày đi sâu ở khoang sau cẳng chân, chi phối gấp lòng cổ chân và cảm giác gan chân.",
+      "C sai: Thần kinh hiển là nhánh cảm giác thuần túy của thần kinh đùi đi dọc mặt trong cẳng chân.",
+      "D sai: Thần kinh bắp chân chỉ chi phối cảm giác mặt sau ngoài cẳng chân và bờ ngoài bàn chân."
+    ],
+    whatIf: [
+      ["Không gấp lòng bàn chân được + mất cảm giác gan chân", "Tổn thương thần kinh chày", "Kiểm tra sau trật khớp gối hoặc gãy đầu dưới xương đùi di lệch ra sau"],
+      ["Đau dữ dội khu trước cẳng chân, căng cứng, tê kẽ ngón I–II", "Chèn ép khoang trước cẳng chân", "Thần kinh mác sâu đi trong khoang trước bị thiếu máu chèn ép sớm"]
+    ],
+    takeaway: "[Cổ xương mác] Thần kinh mác chung vòng sát cổ xương mác → Tổn thương gây bàn chân rủ và tê kẽ ngón I–II."
+  },
+  {
+    id: 9,
+    topic: "ANAT",
+    tag: "Giải phẫu Khớp vai — Đai vai & Cơ delta",
+    stem: "Khi khám bệnh nhân trật khớp vai ra trước, bác sĩ quan sát thấy dấu hiệu vai vuông (dấu hiệu nhát rìu). Bình thường bờ ngoài vùng vai có đường cong tròn đều.",
+    lead: "Cấu trúc giải phẫu nào tạo nên đường cong tròn tự nhiên của vai bình thường và mất đi khi chỏm xương cánh tay trật khỏi ổ chảo?",
+    options: [
+      "Khối cơ delta phủ bên ngoài chỏm xương cánh tay nằm trong ổ chảo",
+      "Đầu ngoài xương đòn khớp với mỏm quạ xương bả vai",
+      "Đầu dài gân cơ nhị đầu bám vào bờ trên ổ chảo",
+      "Khối cơ dưới gai nằm ở hố dưới gai xương bả vai"
+    ],
+    ans: 0,
+    rationale: "Bình thường chỏm xương cánh tay nằm đúng trong ổ chảo đẩy khối cơ delta phồng tròn bên dưới mỏm cùng vai. Khi chỏm trật ra trước và xuống dưới (vào hố dưới mỏm quạ), cơ delta bị kéo dẹt xuống để lộ góc nhọn của mỏm cùng vai, tạo nên hình ảnh vai vuông.",
+    distractors: [
+      "B sai: Đầu ngoài xương đòn khớp với mỏm cùng vai chứ không khớp với mỏm quạ.",
+      "C sai: Gân cơ nhị đầu nằm sâu trong rãnh nhị đầu, không tạo khối tròn của bờ ngoài vai.",
+      "D sai: Cơ dưới gai nằm ở mặt sau xương bả vai, không tạo đường cong ngoài của vai."
+    ],
+    whatIf: [
+      ["Chỏm xương cánh tay trật ra sau", "Mặt trước vai xẹp, mỏm quạ nhô rõ, vai giữ khép xoay trong", "Dễ bỏ sót trên X-quang thẳng nếu không chụp tư thế chữ Y xương bả vai"],
+      ["Gãy trật khớp cùng đòn", "Đầu ngoài xương đòn nhô cao, ấn xuống bật lên", "Dấu hiệu phím đàn, khác với vai vuông của trật khớp ổ chảo – cánh tay"]
+    ],
+    takeaway: "[Dấu hiệu vai vuông] Chỏm xương cánh tay trật khỏi ổ chảo làm cơ delta xẹp xuống, lộ góc mỏm cùng vai."
+  },
+  {
+    id: 10,
+    topic: "ANAT",
+    tag: "Giải phẫu Đùi — Khối cơ & Thể tích máu mất",
+    stem: "Theo bài giảng Ngoại khoa Y4 ĐHYHN, gãy kín một thân xương đùi có thể dẫn đến sốc mất máu nặng dù không có vết thương hở chảy máu ra ngoài.",
+    lead: "Đặc điểm giải phẫu nào của vùng đùi giải thích khả năng chứa lượng máu tụ lớn từ 1.000 đến 1.500 ml khi gãy kín thân xương đùi?",
+    options: [
+      "Màng xương đùi rất mỏng nên không có mạch máu nuôi",
+      "Ba khoang cơ vùng đùi rộng và có sức chứa lớn kèm mạng mạch xuyên dồi dào",
+      "Động mạch đùi nằm hoàn toàn trong ống tủy xương đùi",
+      "Khớp háng thông trực tiếp với khoang sau phúc mạc qua lỗ bịt"
+    ],
+    ans: 1,
+    rationale: "Thân xương đùi là xương ống dài và chắc nhất, bao quanh bởi ba khoang cơ rất lớn có khả năng giãn rộng chứa 1.000–1.500 ml máu mà chưa gây rách da. Hệ thống động mạch nuôi xương từ động mạch đùi sâu và các nhánh xuyên vào cơ khi bị đầu xương sắc nhọn làm rách sẽ chảy máu rất mạnh.",
+    distractors: [
+      "A sai: Xương đùi có màng xương rất dày và giàu mạch máu nuôi.",
+      "C sai: Động mạch đùi nằm trong phần mềm vùng đùi, chỉ cho động mạch nuôi xương chui vào ống tủy.",
+      "D sai: Khớp háng là khớp kín có bao khớp dày, không thông với khoang sau phúc mạc."
+    ],
+    whatIf: [
+      ["Gãy khung chậu mất vững (kiểu mở sách)", "Có thể mất > 2.000–3.000 ml máu", "Khoang sau phúc mạc rộng không giới hạn, dễ sốc mất máu tử vong"],
+      ["Gãy kín hai xương cẳng chân", "Khoang cẳng chân hẹp, cân chắc → ít sốc mất máu hơn", "Nhưng nguy cơ chèn ép khoang cẳng chân cao hơn rất nhiều"]
+    ],
+    takeaway: "[Gãy kín thân xương đùi] Khoang đùi rộng + mạng mạch đùi sâu → Mất 1.000–1.500 ml máu vào ổ gãy gây sốc mất máu."
+  },
+
+  // ==================== PHẦN 2: PHÁC ĐỒ & REVIEW A6 (10 CÂU) ====================
+  {
+    id: 11,
+    topic: "PROTO",
+    tag: "Review A6 — Đọc X-quang thân xương dài",
+    stem: "Một sinh viên trình bày phim X-quang xương đùi thẳng – nghiêng của một bệnh nhân tai nạn giao thông bị đau đùi phải, trên phim chỉ lấy được đoạn thân xương đùi và khớp gối mà không thấy khớp háng.",
+    lead: "Theo quy chuẩn đọc phim X-quang thân xương dài tại BV ĐHYHN và đề thi A6, yêu cầu kỹ thuật bắt buộc nào đã bị thiếu?",
+    options: [
+      "Phim phải chụp ở tư thế đứng chịu lực cả hai chân",
+      "Phim phải lấy đủ hai khớp trên và dưới ổ gãy trên tối thiểu hai bình diện",
+      "Phim phải tiêm thuốc cản quang tĩnh mạch trước khi chụp",
+      "Phim phải chụp thêm khớp cổ chân để đo trục cơ học"
+    ],
+    ans: 1,
+    rationale: "Quy tắc vàng đọc phim X-quang chấn thương xương dài (Lec14 — Thầy Tuấn Anh, Thầy Quang Đức): bắt buộc chụp tối thiểu hai bình diện thẳng – nghiêng và lấy đủ cả khớp trên và khớp dưới ổ gãy. Với thân xương đùi, thiếu khớp háng có thể bỏ sót gãy cổ xương đùi hoặc trật khớp háng phối hợp.",
+    distractors: [
+      "A sai: Bệnh nhân chấn thương cấp tính đang đau không thể đứng chịu lực.",
+      "C sai: X-quang xương chấn thương thường quy không dùng thuốc cản quang.",
+      "D sai: Khớp cổ chân không phải khớp liền kề của thân xương đùi."
+    ],
+    whatIf: [
+      ["Gãy 1/3 giữa xương trụ nhưng chỉ chụp cẳng tay thiếu khớp khuỷu", "Có nguy cơ bỏ sót trật chỏm quay", "Thương tổn Monteggia (gãy xương trụ + trật chỏm quay)"],
+      ["Gãy 1/3 dưới xương quay thiếu khớp cổ tay", "Có nguy cơ bỏ sót trật khớp quay trụ dưới", "Thương tổn Galeazzi"]
+    ],
+    takeaway: "[Quy tắc X-quang thân xương dài] Bắt buộc 2 bình diện (thẳng – nghiêng) + lấy đủ 2 khớp trên và dưới ổ gãy."
+  },
+  {
+    id: 12,
+    topic: "PROTO",
+    tag: "Review A6 — Phân độ Garden & Thay khớp",
+    stem: "Bệnh nhân nữ 79 tuổi ngã trượt chân trong nhà, đau háng trái và không nhấc được gót chân khỏi mặt giường. X-quang khớp háng thẳng thấy đường gãy hoàn toàn cổ xương đùi trái, các bè xương giữa chỏm và cổ lệch trục nhưng hai mặt gãy vẫn còn chạm nhau một phần.",
+    lead: "Phân độ Garden của ca bệnh này và phương pháp điều trị phẫu thuật phù hợp nhất là gì?",
+    options: [
+      "Garden II — Nắn kín bắt 3 vít xốp",
+      "Garden III — Thay khớp háng bán phần hoặc toàn phần",
+      "Garden IV — Kéo liên tục qua lồi cầu đùi 6 tuần",
+      "Garden I — Điều trị bảo tồn tập đi sớm"
+    ],
+    ans: 1,
+    rationale: "Gãy hoàn toàn cổ xương đùi có di lệch một phần, hai mặt gãy còn chạm nhau và đường bè xương gập góc là Garden III. Ở người cao tuổi (> 65 tuổi) gãy di lệch Garden III–IV, nguy cơ hoại tử chỏm và khớp giả rất cao nên chỉ định thay khớp háng để bệnh nhân ngồi dậy và vận động sớm.",
+    distractors: [
+      "A sai: Garden II là gãy hoàn toàn nhưng không có di lệch đường bè xương.",
+      "C sai: Garden IV là di lệch hoàn toàn tách rời hai mặt gãy; kéo liên tục 6 tuần gây nằm lâu dẫn đến loét, viêm phổi, huyết khối.",
+      "D sai: Garden I là gãy không hoàn toàn dạng cài vào nhau."
+    ],
+    whatIf: [
+      ["Người trẻ 35 tuổi gãy cổ xương đùi Garden III–IV", "Nắn kín cấp cứu + kết hợp xương bằng 3 vít xốp hoặc nẹp DHS", "Ưu tiên bảo tồn chỏm xương đùi thật ở người trẻ"],
+      ["Bệnh nhân cao tuổi sức khỏe yếu, ít đi lại ngoài nhà", "Thay khớp háng bán phần (lưỡng cực)", "Thời gian mổ ngắn hơn, ít mất máu hơn thay khớp toàn phần"]
+    ],
+    takeaway: "[Garden III vs IV] Garden III: di lệch một phần (còn chạm); Garden IV: di lệch tách rời hoàn toàn → Người già Garden III–IV thay khớp háng."
+  },
+  {
+    id: 13,
+    topic: "PROTO",
+    tag: "Review A6 — Tắc mạch mỡ vs Thuyên tắc phổi",
+    stem: "Một bệnh nhân nam 28 tuổi gãy kín thân xương đùi phải, chưa được cố định xương vững chắc. Đến giờ thứ 48 sau tai nạn, bệnh nhân đột ngột khó thở, mạch nhanh, lú lẫn và xuất hiện chấm xuất huyết ở kết mạc mắt và vùng ngực trên.",
+    lead: "Đặc điểm lâm sàng nào giúp phân biệt rõ nhất tình trạng này với thuyên tắc động mạch phổi do huyết khối tĩnh mạch sâu?",
+    options: [
+      "Xuất hiện sớm sau 24–72 giờ kèm chấm xuất huyết kết mạc và rối loạn tri giác",
+      "Xuất hiện muộn vào tuần thứ 2 kèm sưng nóng đỏ một bên bắp chân",
+      "Có tiếng ran ẩm hai đáy phổi kèm sốt cao 39,5°C ngay giờ thứ 6",
+      "Đau ngực kiểu màng phổi giảm đi khi bệnh nhân nằm nghiêng sang bên đau"
+    ],
+    ans: 0,
+    rationale: "Hội chứng tắc mạch máu do mỡ (FES) xuất hiện đặc trưng 24–72 giờ sau gãy xương dài chưa cố định tốt với tam chứng Gurd: suy hô hấp, rối loạn tri giác và chấm xuất huyết ở kết mạc mắt, nách, ngực trên. Thuyên tắc phổi do huyết khối tĩnh mạch sâu thường xuất hiện muộn hơn (ngày 4–14) và không có chấm xuất huyết kết mạc.",
+    distractors: [
+      "B sai: Đây là biểu hiện của huyết khối tĩnh mạch sâu biến chứng thuyên tắc phổi.",
+      "C sai: Sốt cao sớm kèm ran phổi gợi ý viêm phổi hoặc hội chứng đáp ứng viêm.",
+      "D sai: Không phải dấu hiệu đặc trưng để phân biệt tắc mạch mỡ."
+    ],
+    whatIf: [
+      ["Dự phòng tốt nhất hội chứng tắc mạch máu do mỡ", "Bất động vững sớm ổ gãy và kết hợp xương kịp thời", "Giảm giải phóng các giọt mỡ từ tủy xương vào tuần hoàn"],
+      ["Điều trị chính hội chứng tắc mạch máu do mỡ", "Hồi sức hô hấp (oxy/thở máy) và cố định ổ gãy", "Không dùng thuốc tiêu sợi huyết vì không phải huyết khối fibrin"]
+    ],
+    takeaway: "[Tắc mạch mỡ vs Thuyên tắc phổi] Tắc mạch mỡ: 24–72h + chấm xuất huyết kết mạc/ngực + lú lẫn | Thuyên tắc phổi: ngày 4–14 + DVT."
+  },
+  {
+    id: 14,
+    topic: "PROTO",
+    tag: "Khám ACL — Cơ chế âm tính giả",
+    stem: "Bệnh nhân nam 20 tuổi vừa ngã đá bóng cách đây 5 giờ, khớp gối sưng căng đau nhiều. Khi khám khớp gối ở tư thế gập 90° để làm nghiệm pháp ngăn kéo trước, bác sĩ thấy mâm chày hầu như không trượt ra trước. Tuy nhiên kết quả MRI sau đó khẳng định đứt hoàn toàn dây chằng chéo trước.",
+    lead: "Nguyên nhân chính gây ra kết quả âm tính giả của nghiệm pháp ngăn kéo trước ở bệnh nhân này là gì?",
+    options: [
+      "Bệnh nhân co cứng cơ ụ ngồi do đau và sừng sau sụn chêm chêm cản mâm chày",
+      "Gân bánh chè kéo giật xương chày trượt quá mức ra phía sau",
+      "Dây chằng bên trong bị giãn làm triệt tiêu lực kéo ra trước",
+      "Tràn máu khớp gối làm tăng độ ma sát giữa sụn khớp đùi và chày"
+    ],
+    ans: 0,
+    rationale: "Trong chấn thương cấp tính, gập gối 90° gây đau khiến bệnh nhân phản xạ gồng chặt khối cơ ụ ngồi kéo lùi mâm chày lại; đồng thời ở góc 90°, sừng sau sụn chêm trong tựa vào lồi cầu đùi cản mâm chày trượt ra trước, gây âm tính giả cho nghiệm pháp ngăn kéo trước.",
+    distractors: [
+      "B sai: Gân bánh chè nằm phía trước, không kéo xương chày ra sau.",
+      "C sai: Giãn dây chằng bên trong làm tăng lỏng khớp chứ không gây âm tính giả.",
+      "D sai: Dịch máu khớp gối không tạo ma sát ngăn trượt mâm chày."
+    ],
+    whatIf: [
+      ["Cần đánh giá ACL ở giai đoạn cấp có sưng đau", "Ưu tiên làm nghiệm pháp Lachman ở góc gập 20–30°", "Cơ ụ ngồi thả lỏng hơn và sừng sau sụn chêm không chêm cản"],
+      ["Khám thấy mâm chày tụt sẵn ra sau (đứt PCL)", "Kéo ngăn kéo trước tạo cảm giác trượt giả", "Chú ý quan sát Sag sign trước khi làm ngăn kéo trước"]
+    ],
+    takeaway: "[Bẫy Ngăn kéo trước 90°] Dễ âm tính giả trong giai đoạn cấp vì đau gây co cứng cơ ụ ngồi và sừng sau sụn chêm chêm cản."
+  },
+  {
+    id: 15,
+    topic: "PROTO",
+    tag: "Y học Thể thao — Đọc MRI & Gãy Segond",
+    stem: "Trên phim X-quang khớp gối thẳng của một bệnh nhân chấn thương thể thao thấy mảnh xương nhỏ bong ở bờ ngoài mâm chày ngay dưới khe khớp. Chụp MRI khớp gối chuỗi xung PD Fat-sat ghi nhận vùng tăng tín hiệu phù tủy xương ở lồi cầu ngoài xương đùi và bờ sau ngoài mâm chày.",
+    lead: "Cặp dấu hiệu hình ảnh học trên có giá trị chẩn đoán đặc hiệu cao nhất cho tổn thương nào?",
+    options: [
+      "Đứt hoàn toàn dây chằng chéo trước",
+      "Đứt đơn thuần dây chằng bên ngoài",
+      "Trật xương bánh chè ra ngoài",
+      "Đứt hoàn toàn dây chằng chéo sau"
+    ],
+    ans: 0,
+    rationale: "Mảnh bong xương bờ ngoài mâm chày là gãy Segond (vị trí bám dây chằng trước ngoài), có độ đặc hiệu rất cao cho đứt dây chằng chéo trước. Hình ảnh phù tủy xương đối xứng ở lồi cầu ngoài xương đùi và bờ sau ngoài mâm chày là dấu vết va chạm cơ học khi mâm chày trượt ra trước và xoay trong lúc đứt ACL.",
+    distractors: [
+      "B sai: Đứt đơn thuần dây chằng bên ngoài không tạo gãy Segond và phù tủy đối xứng kinh điển như trên.",
+      "C sai: Trật xương bánh chè gây phù tủy bờ trong xương bánh chè và mặt ngoài lồi cầu ngoài xương đùi.",
+      "D sai: Đứt PCL thường gây phù tủy mặt trước mâm chày do lực đập trực tiếp từ phía trước."
+    ],
+    whatIf: [
+      ["MRI thấy dây chằng chéo sau cong gập hình dấu hỏi", "Dấu hiệu gián tiếp đứt dây chằng chéo trước", "Mâm chày trượt ra trước làm chùng dây chằng chéo sau"],
+      ["MRI thấy đường tăng tín hiệu sụn chêm cắt thông ra bề mặt khớp", "Rách sụn chêm độ III", "Là độ rách thật sự có chỉ định can thiệp nội soi (độ I–II chỉ là thoái hóa nội sụn)"]
+    ],
+    takeaway: "[MRI & X-quang đứt ACL] Gãy Segond bờ ngoài mâm chày + Phù tủy xương lồi cầu ngoài và mâm chày sau ngoài."
+  },
+  {
+    id: 16,
+    topic: "PROTO",
+    tag: "Y học Thể thao — PHCN sau tái tạo ACL",
+    stem: "Bệnh nhân 24 tuổi sau phẫu thuật nội soi tái tạo dây chằng chéo trước bằng gân cơ chân ngỗng kèm khâu sụn chêm trong. Giảng viên yêu cầu lập kế hoạch tập phục hồi chức năng theo từng mốc thời gian.",
+    lead: "Mốc thời gian và mục tiêu tập luyện nào sau đây tuân thủ đúng nguyên tắc bảo vệ mảnh ghép và sụn chêm khâu?",
+    options: [
+      "Tuần 1 cho phép gấp gối tối đa và tỳ lực hoàn toàn không cần nạng",
+      "Ngày 1–2 tập gồng cơ tứ đầu đùi đẳng trường; 4–6 tuần đầu giới hạn gấp gối dưới 90°",
+      "Tháng thứ 1 bắt đầu tập chạy bộ đường thẳng và nhảy lò cò đổi hướng",
+      "Tháng thứ 3 có thể quay lại thi đấu bóng đá đối kháng nếu hết đau"
+    ],
+    ans: 1,
+    rationale: "Ngay ngày 1–2 sau mổ cần mang nẹp duỗi 0° và tập gồng cơ tứ đầu đùi đẳng trường, nâng chân thẳng để chống teo cơ và huyết khối. Vì có khâu sụn chêm phối hợp, trong 4–6 tuần đầu phải giới hạn gấp gối dưới 90° và hạn chế tỳ đè để sụn chêm liền vững (Cẩm nang YHTT BV ĐHYHN).",
+    distractors: [
+      "A sai: Gấp tối đa và tỳ lực sớm làm rách lại đường khâu sụn chêm.",
+      "C sai: Chạy bộ đường thẳng thường chỉ bắt đầu ở tháng thứ 3–4.",
+      "D sai: Quay lại thể thao đối kháng cần tối thiểu 9–12 tháng khi cơ lực đùi đạt ≥ 90% bên lành."
+    ],
+    whatIf: [
+      ["Tái tạo ACL đơn thuần không khâu sụn chêm", "Tăng biên độ gấp gối đạt 90° ở tuần 2–4 và tỳ nhẹ sớm hơn", "Không phải bảo vệ đường khâu sụn chêm chịu lực nén"],
+      ["Bệnh nhân mất duỗi gối hết (kẹt ở 10°) sau mổ 4 tuần", "Nguy cơ biến chứng xơ hóa trước khớp gối (Cyclops lesion)", "Cần chú trọng bài tập kê gót giữ duỗi thẳng 0° ngay từ ngày đầu"]
+    ],
+    takeaway: "[PHCN ACL + Khâu sụn chêm] Ngày 1 gồng cơ tứ đầu + duỗi 0° | 4–6 tuần đầu gấp < 90° | Tháng 3–4 chạy thẳng | Tháng 9–12 thể thao đối kháng."
+  },
+  {
+    id: 17,
+    topic: "PROTO",
+    tag: "CBA08 — Phân biệt Trật khớp vai",
+    stem: "Một bệnh nhân nam 30 tuổi được đưa vào cấp cứu sau một cơn co giật toàn thân. Bệnh nhân đau nhiều vùng vai phải, cánh tay luôn giữ ở tư thế khép sát thân và xoay trong cố định, không thể xoay ngoài thụ động. Trên phim X-quang khớp vai thẳng thấy chỏm xương cánh tay có hình bóng đèn.",
+    lead: "Chẩn đoán chính xác nhất và cận lâm sàng cần chụp thêm để khẳng định chẩn đoán là gì?",
+    options: [
+      "Trật khớp vai ra trước — Chụp X-quang cột sống cổ",
+      "Trật khớp vai ra sau — Chụp X-quang tư thế chữ Y xương bả vai hoặc tư thế nách",
+      "Trật khớp cùng đòn — Chụp X-quang khớp ức đòn",
+      "Gãy xương đòn 1/3 ngoài — Chụp siêu âm phần mềm vai"
+    ],
+    ans: 1,
+    rationale: "Co giật toàn thân hoặc điện giật gây co thắt mạnh các cơ xoay trong (cơ dưới vai, ngực lớn, lưng rộng) kéo chỏm xương cánh tay trật ra sau. Bệnh nhân giữ tay khép – xoay trong cố định, phim thẳng dễ bỏ sót hoặc thấy hình bóng đèn; cần chụp tư thế chữ Y xương bả vai hoặc tư thế nách để khẳng định.",
+    distractors: [
+      "A sai: Trật khớp vai ra trước giữ tay ở tư thế dạng và xoay ngoài.",
+      "C sai: Trật khớp cùng đòn biểu hiện nhô đầu ngoài xương đòn và dấu hiệu phím đàn.",
+      "D sai: Hình ảnh bóng đèn và khóa xoay ngoài là đặc trưng của trật khớp vai ra sau."
+    ],
+    whatIf: [
+      ["Trật khớp vai ra trước kiểu dưới mỏm quạ", "Cánh tay dạng 30°, xoay ngoài, vai vuông, lò xo Berger", "Chiếm > 95% các trường hợp trật khớp vai"],
+      ["Sau nắn trật khớp vai lần đầu ở người 22 tuổi", "Bất động đai Desault 3 tuần và tập PHCN tránh dạng xoay ngoài sớm", "Tỷ lệ trật tái diễn ở người trẻ < 25 tuổi rất cao nếu bất động kém"]
+    ],
+    takeaway: "[Co giật / Điện giật + Khóa xoay trong + Hình bóng đèn] Trật khớp vai ra sau → Chụp thêm phim chữ Y xương bả vai hoặc nách."
+  },
+  {
+    id: 18,
+    topic: "PROTO",
+    tag: "CBA08 — Chỉ định Bankart vs Latarjet",
+    stem: "Nam 24 tuổi trật khớp vai phải tái diễn 10 lần trong 2 năm. Kết quả chụp cắt lớp vi tính dựng hình 3D cho thấy khuyết xương bờ trước dưới ổ chảo chiếm 27% diện tích bề mặt ổ chảo.",
+    lead: "Lựa chọn phẫu thuật nào mang lại độ vững tối ưu nhất và giảm tỷ lệ trật lại cho bệnh nhân?",
+    options: [
+      "Nội soi khâu phục hồi sụn viền Bankart đơn thuần",
+      "Phẫu thuật Latarjet chuyển khối xương mỏm quạ ra bờ trước ổ chảo",
+      "Nội soi cắt lọc sụn viền rách và bơm rửa khớp",
+      "Cố định đai vai thêm 6 tuần rồi tập tạ cơ delta"
+    ],
+    ans: 1,
+    rationale: "Khi mức độ khuyết xương bờ trước dưới ổ chảo vượt ngưỡng 20–25%, khâu sụn viền Bankart đơn thuần có tỷ lệ tái trật rất cao. Phẫu thuật Latarjet chuyển mỏm quạ cùng gân kết hợp ra bờ trước ổ chảo giúp bù đắp phần xương khuyết và tạo hiệu ứng dây treo giữ chỏm khi dạng xoay ngoài.",
+    distractors: [
+      "A sai: Phẫu thuật Bankart đơn thuần chỉ phù hợp khi khuyết xương ổ chảo dưới 20%.",
+      "C sai: Cắt lọc đơn thuần làm khớp vai càng mất vững hơn.",
+      "D sai: Điều trị bảo tồn không thể phục hồi khuyết xương cơ học đã hình thành."
+    ],
+    whatIf: [
+      ["Trật tái diễn 3 lần, khuyết xương ổ chảo < 15%", "Nội soi khâu sụn viền Bankart", "Ít xâm lấn, giữ nguyên giải phẫu mỏm quạ"],
+      ["Bệnh nhân 68 tuổi rách lớn chóp xoay kèm thoái hóa khớp vai nặng", "Thay khớp vai đảo ngược", "Giúp cơ delta đảm nhiệm động tác nâng tay"]
+    ],
+    takeaway: "[Trật khớp vai tái diễn] Khuyết xương ổ chảo < 20% → Nội soi Bankart | Khuyết xương > 20–25% → Phẫu thuật Latarjet."
+  },
+  {
+    id: 19,
+    topic: "PROTO",
+    tag: "Review A6 — Phân biệt rách chóp xoay",
+    stem: "Bệnh nhân nữ 54 tuổi đau mặt ngoài vai phải âm ỉ 3 tháng, đau tăng về đêm khi nằm nghiêng bên phải và yếu khi giơ tay với đồ trên cao. Khám làm nghiệm pháp đưa tay dạng 90°, đưa ra trước 30°, xoay trong cho ngón cái chúc xuống đất và ấn nhẹ cánh tay xuống thấy bệnh nhân đau nhiều và không giữ được tay.",
+    lead: "Nghiệm pháp vừa thực hiện và gân cơ bị tổn thương là gì?",
+    options: [
+      "Nghiệm pháp Jobe — Tổn thương gân cơ trên gai",
+      "Nghiệm pháp Gerber — Tổn thương gân cơ dưới vai",
+      "Nghiệm pháp Speed — Tổn thương gân cơ nhị đầu",
+      "Nghiệm pháp Apprehension — Mất vững khớp vai ra trước"
+    ],
+    ans: 0,
+    rationale: "Nghiệm pháp Jobe (tư thế lon rỗng: dạng 90°, đưa ra trước 30°, xoay trong ngón cái chúc xuống) dùng để đánh giá riêng biệt sức cơ và đau của gân cơ trên gai — gân hay bị rách nhất trong hội chứng chóp xoay ở người trung niên và cao tuổi.",
+    distractors: [
+      "B sai: Nghiệm pháp Gerber (đưa mu bàn tay ra sau lưng rồi đẩy tách khỏi lưng) khám gân cơ dưới vai.",
+      "C sai: Nghiệm pháp Speed (nâng thẳng tay ra trước chống lại lực cản với lòng bàn tay ngửa) khám gân đầu dài nhị đầu.",
+      "D sai: Apprehension khám mất vững khớp vai ra trước ở tư thế dạng 90° xoay ngoài."
+    ],
+    whatIf: [
+      ["Đau khi ấn tách mu bàn tay ra khỏi vùng thắt lưng (Gerber test)", "Rách gân cơ dưới vai", "Cơ xoay trong chính của chóp xoay"],
+      ["Người > 50 tuổi sau trật khớp vai không giơ được tay dù thần kinh nách bình thường", "Rách chóp xoay cấp tính kèm theo", "Siêu âm hoặc MRI khớp vai kiểm tra gân chóp xoay"]
+    ],
+    takeaway: "[Khám chóp xoay] Jobe (ngón cái chúc xuống) → Cơ trên gai | Gerber (đẩy tay khỏi lưng) → Cơ dưới vai."
+  },
+  {
+    id: 20,
+    topic: "PROTO",
+    tag: "Review A6 — Gãy thân xương đùi hở & Gustilo",
+    stem: "Một người đi xe máy bị tai nạn giao thông vào viện với vết thương rách da mặt trước đùi dài 12 cm, lộ đầu xương gãy nham nhở, phần mềm dập nát nhiều nhưng vẫn còn đủ cơ che phủ xương và mạch mu chân, chày sau bắt rõ.",
+    lead: "Phân độ gãy xương hở theo Gustilo – Anderson và phương tiện cố định xương ban đầu an toàn nhất là gì?",
+    options: [
+      "Gustilo II — Bó bột chậu – lưng – chân",
+      "Gustilo IIIa — Cắt lọc sạch vết thương và cố định xương vững",
+      "Gustilo IIIb — Bắt buộc cắt cụt chi ngay",
+      "Gustilo IIIc — Đóng kín da ngay không cần cắt lọc"
+    ],
+    ans: 1,
+    rationale: "Vết thương gãy hở kích thước trên 10 cm, phần mềm dập nát nhiều nhưng còn đủ phần mềm che phủ được ổ gãy và không có tổn thương mạch máu chính là gãy hở Gustilo độ IIIa. Xử trí chuẩn là kháng sinh tĩnh mạch sớm, cắt lọc triệt để vết thương, tưới rửa và cố định vững xương (khung cố định ngoài hoặc kết hợp xương tùy mức độ nhiễm bẩn).",
+    distractors: [
+      "A sai: Gustilo II có kích thước vết thương từ 1 đến 10 cm và ít dập nát phần mềm.",
+      "C sai: Gustilo IIIb là mất phần mềm rộng lộ xương không khâu che được (cần chuyển vạt), không có chỉ định cắt cụt nếu mạch máu còn nguyên.",
+      "D sai: Gustilo IIIc là gãy hở kèm tổn thương động mạch chính cần khâu nối tái tưới máu."
+    ],
+    whatIf: [
+      ["Vết thương 15 cm lộ xương mất phần mềm hoàn toàn không khâu che được", "Gustilo IIIb", "Cố định ngoài + chuyển vạt cơ/da che phủ xương"],
+      ["Gãy hở đùi kèm mất mạch mu chân, bàn chân lạnh tím", "Gustilo IIIc", "Cấp cứu tối khẩn cố định ngoài nhanh + khâu nối mạch máu"]
+    ],
+    takeaway: "[Gustilo IIIa vs IIIb vs IIIc] IIIa: >10 cm đủ phần mềm che | IIIb: lộ xương cần chuyển vạt | IIIc: kèm tổn thương mạch máu chính."
+  },
+
+  // ==================== PHẦN 3: CASE MINI-CEX HÔM NAY (10 CÂU) ====================
+  {
+    id: 21,
+    topic: "MINI",
+    tag: "Case Mini-CEX — Biện luận chỉ định mổ",
+    stem: "Bệnh nhi nam 13 tuổi (63 kg), tiền sử Hemophilia A nặng có chất ức chế 0,45 BU, bị ngã đập gối phải dẫn đến gãy kín 1/3 dưới thân xương đùi phải có di lệch gập góc kèm mảnh rời. Bệnh nhân được chỉ định phẫu thuật kết hợp xương thay vì bó bột bảo tồn.",
+    lead: "Lý do lâm sàng thuyết phục nhất giải thích việc lựa chọn phẫu thuật kết hợp xương trên bệnh nhân Hemophilia A này là gì?",
+    options: [
+      "Bó bột không thể giữ vững ổ gãy có mảnh rời nên dễ di lệch và gây chảy máu tái diễn",
+      "Bó bột làm tăng nguy cơ xuất hiện chất ức chế yếu tố VIII lên trên 5 BU",
+      "Phẫu thuật kết hợp xương giúp bệnh nhân không cần truyền yếu tố VIII sau mổ",
+      "Bệnh nhân 13 tuổi không thể liền xương nếu điều trị bằng phương pháp bó bột"
+    ],
+    ans: 0,
+    rationale: "Ổ gãy 1/3 dưới có di lệch gập góc và mảnh rời là ổ gãy không vững. Bó bột đơn thuần khó nắn chỉnh hết di lệch, dễ di lệch thứ phát và khiến hai đầu xương cọ xát liên tục vào phần mềm gây chảy máu tái diễn hoặc tụ máu khổng lồ vào khoang đùi trên nền Hemophilia A.",
+    distractors: [
+      "B sai: Bó bột không trực tiếp kích thích cơ thể sinh kháng thể kháng yếu tố VIII.",
+      "C sai: Sau phẫu thuật vẫn bắt buộc truyền duy trì yếu tố VIII ít nhất 5 ngày (và đến khi cắt chỉ/ổn định).",
+      "D sai: Trẻ 13 tuổi vẫn liền xương tốt nếu ổ gãy vững và bất động đúng."
+    ],
+    whatIf: [
+      ["Trẻ 4 tuổi gãy kín 1/3 giữa xương đùi không mảnh rời", "Ưu tiên bó bột chậu – lưng – chân", "Trẻ nhỏ xương tự chỉnh trục tốt và tránh được cuộc mổ trên nền bệnh đông máu"]
+    ],
+    takeaway: "[Case Mini-CEX] Gãy 1/3 dưới di lệch gập góc + mảnh rời là ổ gãy không vững → Mổ KHX để bất động tuyệt đối và cầm máu tại ổ gãy."
+  },
+  {
+    id: 22,
+    topic: "MINI",
+    tag: "Case Mini-CEX — X-quang khớp gối phối hợp",
+    stem: "Trên phim X-quang khớp gối phải của bệnh nhi 13 tuổi (mắc Hemophilia A từ lúc 1 tuổi) ghi nhận hai dấu hiệu: mờ khoang mỡ trước xương đùi và bờ xương diện gian mâm chày không đều, khe khớp không hẹp.",
+    lead: "Cách lý giải đầy đủ và hợp lý nhất về hai dấu hiệu này trên ca bệnh của chúng ta là gì?",
+    options: [
+      "Thoái hóa khớp nguyên phát do tuổi tác kèm vôi hóa gân bánh chè",
+      "Theo dõi tràn máu khớp gối cấp sau chấn thương kèm biến đổi khớp mạn tính do Hemophilia",
+      "Viêm khớp dạng thấp thiếu niên tiến triển kèm gãy trật mâm chày hoàn toàn",
+      "Khối u xương sụn ác tính vùng đầu trên xương chày"
+    ],
+    ans: 1,
+    rationale: "Mờ khoang mỡ trước xương đùi là dấu hiệu gián tiếp kinh điển của tràn dịch/tràn máu khớp gối cấp tính sau chấn thương. Bờ xương diện gian mâm chày không đều trên bệnh nhi mắc Hemophilia A nặng từ 1 tuổi đặt ra khả năng biến đổi bề mặt xương dưới sụn do xuất huyết khớp tái diễn từ nhỏ (hoặc tổn thương xương phối hợp quanh mâm chày).",
+    distractors: [
+      "A sai: Không phù hợp bệnh nhi 13 tuổi.",
+      "C sai: Phim X-quang ghi nhận không trật khớp và khe khớp đều không hẹp.",
+      "D sai: Không có hình ảnh hủy xương hay phản ứng màng xương ác tính."
+    ],
+    whatIf: [
+      ["Sau mổ khớp gối sưng căng to nhanh kèm đau nhức dữ dội", "Theo dõi tràn máu khớp gối cấp", "Cần bổ sung đủ yếu tố VIII và đánh giá lại trước khi chọc hút"]
+    ],
+    takeaway: "[X-quang gối ca bệnh] Mờ khoang mỡ trước xương đùi = tràn máu khớp gối cấp | Bờ diện gian mâm chày không đều = theo dõi bệnh khớp Hemophilia."
+  },
+  {
+    id: 23,
+    topic: "MINI",
+    tag: "Case Mini-CEX — Biện luận Đông máu & APTT",
+    stem: "Kết quả xét nghiệm của bệnh nhi cho thấy: ngày 01/12 PT 80% (INR 1,11), tiểu cầu 367 G/L, APTT bệnh/chứng 1,52; đến chiều ngày 02/12 tiểu cầu 400 G/L, APTT bệnh/chứng tăng lên 1,80.",
+    lead: "Sự biến động của tỷ lệ APTT từ 1,52 lên 1,80 vào chiều ngày 02/12 có ý nghĩa thực hành gì trước cuộc mổ sáng ngày 03/12?",
+    options: [
+      "Cho thấy bệnh nhân đã chuyển sang suy gan cấp tính làm giảm tổng hợp yếu tố đông máu",
+      "Khẳng định nồng độ yếu tố VIII đã giảm dần qua thời gian bán hủy và cần tiêm liều tăng cường trước mổ",
+      "Chứng tỏ bệnh nhân bị giảm tiểu cầu miễn dịch thứ phát sau truyền dịch",
+      "Cho phép phẫu thuật viên hủy hoàn toàn liều yếu tố VIII trước rạch da"
+    ],
+    ans: 1,
+    rationale: "Lần bổ sung yếu tố VIII gần nhất trước đó là lúc 11 giờ ngày 01/12 (nâng yếu tố VIII lên 45%). Do thời gian bán hủy của yếu tố VIII khoảng 8–12 giờ, đến chiều 02/12 nồng độ yếu tố VIII giảm xuống làm APTT kéo dài hơn (1,80), khẳng định bắt buộc phải tiêm bổ sung 1000 UI ngay trước mổ 30 phút.",
+    distractors: [
+      "A sai: AST 17 U/L, ALT 5 U/L và PT 80% cho thấy chức năng tổng hợp của gan bình thường.",
+      "C sai: Tiểu cầu tăng nhẹ từ 367 lên 400 G/L, hoàn toàn bình thường.",
+      "D sai: APTT kéo dài càng khẳng định bắt buộc phải bù yếu tố VIII trước rạch da."
+    ],
+    whatIf: [
+      ["Bệnh nhân thiếu yếu tố VII đơn độc", "PT kéo dài, APTT bình thường", "Yếu tố VII nằm trên đường đông máu ngoại sinh"],
+      ["Bệnh nhân suy gan nặng hoặc đông máu rải rác lòng mạch", "Cả PT và APTT đều kéo dài, tiểu cầu và Fibrinogen giảm", "Khác với Hemophilia A chỉ kéo dài APTT đơn độc"]
+    ],
+    takeaway: "[APTT 1,52 → 1,80] Yếu tố VIII giảm dần theo thời gian bán hủy → Bắt buộc tiêm 1000 UI ngay trước rạch da 30 phút."
+  },
+  {
+    id: 24,
+    topic: "MINI",
+    tag: "Case Mini-CEX — Tính liều Yếu tố VIII",
+    stem: "Bệnh nhi nặng 63 kg, định lượng yếu tố VIII nền 1,5%. Theo phác đồ hội chẩn, liều duy trì mỗi lần tiêm là 1000 UI yếu tố VIII tái tổ hợp Octocog alfa mỗi 12 giờ.",
+    lead: "Áp dụng công thức ước tính liều yếu tố VIII chuẩn (Số UI = Cân nặng × Mức tăng % × 0,5), mỗi mũi tiêm 1000 UI sẽ làm nồng độ yếu tố VIII của bệnh nhi tăng thêm khoảng bao nhiêu phần trăm?",
+    options: [
+      "Khoảng 15%",
+      "Khoảng 32%",
+      "Khoảng 65%",
+      "Khoảng 90%"
+    ],
+    ans: 1,
+    rationale: "Từ công thức Số UI = Cân nặng (kg) × Mức tăng (%) × 0,5, suy ra Mức tăng (%) = 1000 / (63 × 0,5) = 1000 / 31,5 ≈ 31,7%. Điều này phù hợp với mục tiêu duy trì nồng độ yếu tố VIII 40–50% trong ngày 1–2 sau mổ khi kết hợp các mũi cách nhau 12 giờ.",
+    distractors: [
+      "A sai: 15% tương ứng với liều khoảng 470 UI cho trẻ 63 kg.",
+      "C sai: Để tăng thêm 65% ở trẻ 63 kg cần khoảng 2050 UI trong một lần tiêm.",
+      "D sai: Vượt quá mức tăng tính theo công thức chuẩn."
+    ],
+    whatIf: [
+      ["Chảy máu đe dọa tính mạng cần nâng yếu tố VIII lên 80–100% ở trẻ 63 kg", "Liều khởi đầu khoảng 2500–3000 UI", "63 × 90 × 0,5 ≈ 2835 UI"],
+      ["Chất ức chế hiệu giá cao ≥ 5 BU", "Công thức trên không còn tác dụng", "Kháng thể trung hòa yếu tố VIII ngay, phải dùng rFVIIa hoặc aPCC"]
+    ],
+    takeaway: "[Công thức Yếu tố VIII] 1 UI/kg làm tăng khoảng 2% hoạt độ FVIII → 1000 UI ở trẻ 63 kg làm tăng ~31,7%."
+  },
+  {
+    id: 25,
+    topic: "MINI",
+    tag: "Case Mini-CEX — Chất ức chế 0,45 BU",
+    stem: "Phiếu xét nghiệm chuyên khoa tại Viện Huyết học – Truyền máu Trung ương ngày 01/12/2026 ghi nhận bệnh nhi có chất ức chế yếu tố VIII ở mức 0,45 BU (cùng mức ghi nhận tháng 07/2026).",
+    lead: "Ngưỡng hiệu giá Bethesda (BU) nào phân biệt chất ức chế hiệu giá thấp (còn đáp ứng yếu tố VIII liều tăng cường) với chất ức chế hiệu giá cao?",
+    options: [
+      "Ngưỡng 0,5 BU",
+      "Ngưỡng 2,0 BU",
+      "Ngưỡng 5,0 BU",
+      "Ngưỡng 10,0 BU"
+    ],
+    ans: 2,
+    rationale: "Theo Hướng dẫn WFH 2020 và Bộ Y tế Việt Nam, ngưỡng 5,0 BU là ranh giới phân loại: dưới 5 BU là chất ức chế hiệu giá thấp (vẫn đáp ứng khi bù yếu tố VIII liều cao hoặc tăng tần suất); từ 5 BU trở lên là hiệu giá cao (phải dùng tác nhân bắc cầu đông máu).",
+    distractors: [
+      "A sai: 0,5–0,6 BU là ngưỡng phát hiện dương tính có chất ức chế chứ không phải ngưỡng chuyển sang bắc cầu.",
+      "B sai: Không phải ngưỡng phân loại chuẩn của WFH.",
+      "D sai: Ngưỡng 10 BU thường dùng để đánh giá tiên lượng khó thành công khi giải mẫn cảm miễn dịch (ITI)."
+    ],
+    whatIf: [
+      ["Sau mổ 5 ngày, APTT đột ngột kéo dài hơn dù đã truyền đủ yếu tố VIII", "Kiểm tra lại hiệu giá chất ức chế", "Nguy cơ đáp ứng miễn dịch thứ phát làm tăng vọt chất ức chế > 5 BU"]
+    ],
+    takeaway: "[Ngưỡng Bethesda] < 5 BU = Hiệu giá thấp (dùng FVIII tăng cường) | ≥ 5 BU = Hiệu giá cao (dùng tác nhân bắc cầu rFVIIa / aPCC)."
+  },
+  {
+    id: 26,
+    topic: "MINI",
+    tag: "Case Mini-CEX — Biện luận Sốt, CRP & Mono",
+    stem: "Tối 01/12 khi mới chuyển lên khoa CTCH, bệnh nhi sốt 38,3°C. Các test nhanh SARS-CoV-2, Cúm A/B và Dengue NS1Ag đều âm tính. Xét nghiệm có CRP hs 5,25 mg/dL, Fibrinogen 4,65 g/L, bạch cầu tổng số 8,63–8,82 G/L bình thường nhưng tỷ lệ bạch cầu Mono tăng từ 5,7% lên 11,9% vào ngày 02/12.",
+    lead: "Giải thích nào hợp lý nhất cho tình trạng sốt thoáng qua, tăng CRP hs và tăng bạch cầu Mono trước mổ ở bệnh nhi này?",
+    options: [
+      "Nhiễm khuẩn huyết nặng do vi khuẩn kỵ khí tại ổ gãy kín",
+      "Đáp ứng viêm vô khuẩn và quá trình đại thực bào dọn dẹp khối máu tụ lớn",
+      "Bệnh bạch cầu cấp dòng tủy mới khởi phát kèm sốt ác tính",
+      "Biến chứng sốc phản vệ muộn sau truyền Natri clorid 0,9%"
+    ],
+    ans: 1,
+    rationale: "Sau gãy thân xương đùi kín trên nền Hemophilia A, khối máu tụ lớn quanh ổ gãy gây phản ứng viêm vô khuẩn làm tăng CRP hs, tăng nhẹ Fibrinogen (protein pha cấp), gây sốt nhẹ thoáng qua do hấp thu máu tụ và huy động bạch cầu Mono/đại thực bào đến dọn dẹp ổ máu tụ. Bạch cầu tổng số và Neutrophil bình thường giúp ít nghĩ tới nhiễm khuẩn nặng cấp.",
+    distractors: [
+      "A sai: Gãy kín không vết thương hở, WBC và NEUT bình thường, hết sốt nhanh sau 1 liều hạ sốt.",
+      "C sai: Hồng cầu, tiểu cầu và công thức bạch cầu hoàn toàn không có tế bào non ác tính.",
+      "D sai: Không có tụt huyết áp, mày đay hay co thắt phế quản của sốc phản vệ."
+    ],
+    whatIf: [
+      ["Hậu phẫu ngày thứ 4, bệnh nhân sốt cao lại 39°C, vết mổ sưng nóng đỏ, WBC 16 G/L", "Nhiễm khuẩn vết mổ", "Bộc lộ toàn bộ vết mổ, lấy dịch cấy vi khuẩn và điều chỉnh kháng sinh"]
+    ],
+    takeaway: "[Sốt 38,3°C + CRP 5,25 + Mono 11,9% trước mổ] WBC/NEUT bình thường + Test virus âm tính → Phản ứng viêm vô khuẩn và tiêu khối máu tụ."
+  },
+  {
+    id: 27,
+    topic: "MINI",
+    tag: "Case Mini-CEX — Bẫy Sinh hóa Trẻ 13 tuổi",
+    stem: "Trên phiếu kết quả sinh hóa của bệnh nhi 13 tuổi ghi: Ure 3,3 mmol/L; Creatinin 43 µmol/L (khoảng tham chiếu in trên phiếu: 50–77 µmol/L); mức lọc cầu thận ước tính theo CKD-EPI 2021 là 157,8 mL/phút/1,73 m².",
+    lead: "Nhận định chính xác nhất về kết quả Creatinin và mức lọc cầu thận ước tính trên phiếu xét nghiệm này là gì?",
+    options: [
+      "Bệnh nhân bị suy thận giai đoạn 2 cần chạy thận nhân tạo trước mổ",
+      "Creatinin thấp nhẹ phù hợp khối cơ trẻ 13 tuổi và không áp dụng công thức CKD-EPI cho người dưới 18 tuổi",
+      "Bệnh nhân đang bị tiêu cơ vân cấp tính gây giảm mạnh Creatinin máu",
+      "Tăng lọc cầu thận bệnh lý đòi hỏi phải truyền giảm áp lực nội sọ"
+    ],
+    ans: 1,
+    rationale: "Phiếu xét nghiệm BV ĐHYHN có ghi chú rõ điều kiện áp dụng công thức CKD-EPI Creatinine 2021 là bệnh nhân trên 18 tuổi. Ở bệnh nhi 13 tuổi, khối cơ nhỏ hơn người trưởng thành nên Creatinin 43 µmol/L là bình thường/thấp nhẹ sinh lý; muốn ước tính mức lọc cầu thận cho trẻ em phải dùng công thức Schwartz dựa vào chiều cao.",
+    distractors: [
+      "A sai: Suy thận làm Creatinin tăng cao chứ không phải 43 µmol/L.",
+      "C sai: Tiêu cơ vân làm tăng men cơ và nguy cơ suy thận cấp tăng Creatinin.",
+      "D sai: Hoàn toàn không có cơ sở lâm sàng."
+    ],
+    whatIf: [
+      ["Cần tính mức lọc cầu thận cho trẻ 13 tuổi cao 165 cm, Creatinin 43 µmol/L (0,49 mg/dL)", "Dùng công thức Bedside Schwartz: 0,413 × Chiều cao (cm) / Creatinin (mg/dL)", "0,413 × 165 / 0,49 ≈ 139 mL/phút/1,73 m² — chức năng thận hoàn toàn bình thường"]
+    ],
+    takeaway: "[Bẫy Sinh hóa Nhi] Không đọc chỉ số eGFR CKD-EPI trên phiếu máy cho trẻ < 18 tuổi; Creatinin 43 µmol/L phù hợp khối cơ trẻ 13 tuổi."
+  },
+  {
+    id: 28,
+    topic: "MINI",
+    tag: "Case Mini-CEX — Cơ chế Acid tranexamic",
+    stem: "Ngoài yếu tố VIII tái tổ hợp Octocog alfa 1000 UI mỗi 12 giờ, phác đồ của bệnh nhi còn phối hợp Acid tranexamic (Cammic) 3 g/ngày chia 3 lần tiêm tĩnh mạch chậm.",
+    lead: "Cơ chế tác dụng chính của Acid tranexamic khi phối hợp trong phẫu thuật trên bệnh nhân Hemophilia A là gì?",
+    options: [
+      "Kích thích tủy xương tăng sản xuất tiểu cầu gấp đôi",
+      "Ức chế chuyển plasminogen thành plasmin để ngăn tiêu sợi huyết",
+      "Thay thế trực tiếp vai trò của yếu tố VIII trong con đường nội sinh",
+      "Co mạch trực tiếp các tiểu động mạch vùng ổ gãy xương"
+    ],
+    ans: 1,
+    rationale: "Acid tranexamic gắn cạnh tranh vào vị trí gắn lysin trên plasminogen, ngăn cản plasminogen chuyển thành plasmin và ức chế quá trình tiêu sợi huyết (tan cục máu đông), qua đó giúp cục máu đông đã hình thành tại vết mổ bền vững hơn.",
+    distractors: [
+      "A sai: Acid tranexamic không tác động lên mẫu tiểu cầu ở tủy xương.",
+      "C sai: Acid tranexamic là thuốc chống tiêu sợi huyết hỗ trợ, không thay thế được yếu tố VIII.",
+      "D sai: Thuốc không có tác dụng co mạch trực tiếp."
+    ],
+    whatIf: [
+      ["Bệnh nhân Hemophilia A bị đái máu đại thể (chảy máu đường tiết niệu)", "Thận trọng hoặc tránh dùng Acid tranexamic", "Nguy cơ tạo cục máu đông cứng gây tắc nghẽn niệu quản và cơn đau quặn thận"]
+    ],
+    takeaway: "[Acid tranexamic] Ức chế hoạt hóa plasminogen → chống tiêu sợi huyết, bảo vệ cục máu đông (nhưng thận trọng nếu đang đái máu)."
+  },
+  {
+    id: 29,
+    topic: "MINI",
+    tag: "Case Mini-CEX — Chăm sóc dẫn lưu hậu phẫu",
+    stem: "Giả sử trong cuộc mổ sáng ngày 03/12, phẫu thuật viên có đặt một ống dẫn lưu hút kín tại ổ gãy đùi phải. Đến hậu phẫu ngày thứ 2, lượng dịch dẫn lưu giảm còn rất ít, màu hồng nhạt và được chỉ định rút ống dẫn lưu.",
+    lead: "Thao tác chuẩn bị bắt buộc nào cần thực hiện trước khi rút ống dẫn lưu trên bệnh nhân Hemophilia A này?",
+    options: [
+      "Ngừng toàn bộ yếu tố VIII trước khi rút 24 giờ",
+      "Tiêm một liều yếu tố VIII ngay trước thời điểm rút dẫn lưu",
+      "Tiêm bắp một ống Vitamin K1 trước khi rút dẫn lưu",
+      "Cho bệnh nhân dùng Aspirin liều thấp để chống dính ống"
+    ],
+    ans: 1,
+    rationale: "Thao tác rút ống dẫn lưu có thể làm bong các cục máu đông non dọc đường hầm ống trong khối cơ đùi. Do đó trên bệnh nhân Hemophilia A, nguyên tắc an toàn là sắp xếp thời điểm rút dẫn lưu (cũng như cắt chỉ hoặc thay băng sâu) ngay sau khi tiêm một liều yếu tố VIII để đảm bảo đỉnh đông máu bảo vệ.",
+    distractors: [
+      "A sai: Ngừng yếu tố VIII trước khi rút sẽ gây chảy máu ổ mổ ngay lập tức.",
+      "C sai: Hemophilia A không phải thiếu yếu tố phụ thuộc Vitamin K và cấm tuyệt đối tiêm bắp.",
+      "D sai: Cấm dùng Aspirin trên bệnh nhân Hemophilia A."
+    ],
+    whatIf: [
+      ["Cắt chỉ vết mổ đùi vào ngày hậu phẫu 12–14", "Phối hợp tiêm dự phòng yếu tố VIII trước cắt chỉ nếu có chỉ định Huyết học", "Tránh rỉ máu kéo dài từ các chân mũi chỉ"]
+    ],
+    takeaway: "[Thủ thuật hậu phẫu trên BN Hemophilia] Rút dẫn lưu / cắt chỉ / thay băng sâu → Luôn thực hiện ngay sau khi tiêm liều yếu tố VIII."
+  },
+  {
+    id: 30,
+    topic: "MINI",
+    tag: "Case Mini-CEX — Khám hậu phẫu ngày 1 tại giường",
+    stem: "Sáng Thứ Sáu 04/12 (hậu phẫu ngày thứ 1), ThS.BS Cao Quý yêu cầu bạn khám trực tiếp bệnh nhi tại giường để đánh giá kết quả bước đầu sau phẫu thuật kết hợp xương đùi phải.",
+    lead: "Trình tự thao tác nào tại giường thể hiện đúng kỹ năng lâm sàng chuẩn mực và an toàn nhất trước mặt giảng viên?",
+    options: [
+      "Chỉ vạch nhẹ mép băng gạc xem vết mổ rồi thử gập thụ động gối 120°",
+      "Khám toàn thân, bộc lộ toàn bộ vết mổ và dẫn lưu, sờ độ căng khoang đùi, bắt mạch mu chân – chày sau và kiểm tra vận động cổ bàn chân",
+      "Đo ngay chiều dài tuyệt đối hai chân bằng cách xoay mạnh khớp háng và kéo giãn chi mổ",
+      "Yêu cầu bệnh nhân đứng dậy đi lại quanh giường để kiểm tra độ vững nẹp vít"
+    ],
+    ans: 1,
+    rationale: "Theo quy chuẩn khám hậu phẫu CTCH và gu chấm thi của Thầy Cao Quý / Thầy Hưng: phải khám từ toàn thân (thiếu máu, xuất huyết mới) → rửa tay bộc lộ toàn bộ vết mổ và kiểm tra dẫn lưu (không vạch hé) → đánh giá độ căng khoang đùi → bắt mạch mu chân, chày sau và vận động – cảm giác ngọn chi để loại trừ biến chứng mạch máu, thần kinh và chèn ép khoang.",
+    distractors: [
+      "A sai: Vạch hé băng dễ bỏ sót tụ máu phần mềm và gập thụ động gối 120° ngày 1 có thể gây chảy máu ổ mổ ở BN Hemophilia.",
+      "C sai: Kéo xoay mạnh chi mới mổ ngày 1 gây đau đớn và nguy cơ chảy máu thứ phát.",
+      "D sai: Ngày 1 sau mổ kết hợp xương đùi chưa được đứng tỳ lực."
+    ],
+    whatIf: [
+      ["Bệnh nhân hậu phẫu ngày 1 chưa trung tiện, bụng hơi chướng nhẹ", "Đánh giá liệt ruột sinh lý sau gây mê nội khí quản", "Cho nhai kẹo / vận động nhẹ tại giường, theo dõi nhu động ruột"],
+      ["Mạch mu chân yếu, đùi căng cứng, VAS tăng lên 8/10", "Nghi chèn ép khoang đùi sau mổ", "Báo phẫu thuật viên và bác sĩ Huyết học đánh giá khẩn cấp"]
+    ],
+    takeaway: "[Khám hậu phẫu ngày 1 CTCH] Toàn thân → Bộc lộ toàn bộ vết mổ & dẫn lưu → Độ căng khoang → Mạch mu chân, chày sau & vận động ngọn chi."
+  },
+  {
+    "id": 31,
+    "topic": "HAUPHAU",
+    "tag": "Hậu phẫu & Hemophilia A — Định lượng FVIII 1,5% vs Thể nặng",
+    "stem": "Bệnh nhi 13 tuổi (63 kg) nhập viện vì gãy 1/3 dưới xương đùi phải. Tiền sử phát hiện Hemophilia A từ 1 tuổi, mới điều trị chảy máu cơ đáy chậu ra viện 5 ngày. Xét nghiệm tại Viện HH-TM TW lần này ghi nhận yếu tố VIII là 1,5% và chất ức chế yếu tố VIII là 0,45 BU.",
+    "lead": "Vì sao yếu tố VIII đo được 1,5% (ngưỡng trung bình 1–5%) nhưng chẩn đoán vẫn là Hemophilia A mức độ nặng có chất ức chế hiệu giá thấp?",
+    "options": [
+      "Vì có chất ức chế ≥ 0,4 BU thì tự động xếp vào thể nặng bất kể nồng độ FVIII",
+      "Vì 1,5% là nồng độ tồn dư của FVIII ngoại sinh từ đợt truyền 5 ngày trước; phân độ dựa vào FVIII nền lúc chẩn đoán ban đầu (<1%) và kiểu hình chảy máu tự phát",
+      "Vì gãy xương đùi làm tiêu thụ FVIII tại ổ gãy nên kết quả 1,5% bị sai lệch giả tạo",
+      "Vì trẻ 13 tuổi có cân nặng trên 50 kg nên ngưỡng chẩn đoán thể nặng nâng lên dưới 2%"
+    ],
+    "ans": 1,
+    "rationale": "Phân độ Hemophilia A (<1% nặng, 1–5% trung bình, 5–40% nhẹ) dựa vào nồng độ FVIII nền tại thời điểm chẩn đoán ban đầu và kiểu hình lâm sàng chảy máu tự phát (chảy máu cơ đáy chậu). Mức 1,5% lần này là nồng độ tồn dư sau đợt điều trị trước đó 5 ngày.",
+    "distractors": [
+      "A sai: Chất ức chế 0,45 BU (<5 BU) là hiệu giá thấp, không phải tiêu chuẩn phân độ nặng.",
+      "C sai: Không dùng tiêu chuẩn tiêu thụ FVIII tại ổ gãy để phân độ nền.",
+      "D sai: Ngưỡng phân độ Hemophilia không thay đổi theo cân nặng."
+    ],
+    "whatIf": [
+      [
+        "Chất ức chế yếu tố VIII < 5 BU (0,45 BU)",
+        "Hiệu giá thấp",
+        "Vẫn đáp ứng khi tăng liều FVIII tái tổ hợp (Advate), chưa cần rFVIIa/aPCC"
+      ],
+      [
+        "Chất ức chế yếu tố VIII ≥ 5 BU",
+        "Hiệu giá cao",
+        "Phải dùng tác nhân bắc cầu (rFVIIa hoặc aPCC) để cầm máu"
+      ]
+    ],
+    "takeaway": "[Hemophilia A] Phân độ theo FVIII nền lúc chẩn đoán (<1% nặng); 1,5% là tồn dư sau truyền. 0,45 BU (<5 BU) vẫn đáp ứng FVIII."
+  },
+  {
+    "id": 32,
+    "topic": "HAUPHAU",
+    "tag": "Phân loại gãy xương — AO Trẻ em & Winquist–Hansen",
+    "stem": "Trong tường trình mổ ngày 03/12/2026 của bệnh nhi 13 tuổi (sụn tiếp hợp đầu dưới đùi còn mở), tổn thương được mô tả là gãy 1/3 dưới xương đùi phải, đường gãy chéo vát, nhiều mảnh rời nhỏ.",
+    "lead": "Phân loại nào sau đây phản ánh chính xác nhất tổn thương này theo hệ thống AO Nhi khoa (AO PCCF)?",
+    "options": [
+      "32-D/4.1",
+      "32-D/5.2",
+      "33-E/2.1",
+      "32-M/3.1"
+    ],
+    "ans": 1,
+    "rationale": "Theo AO PCCF: 3 = xương đùi, 2 = thân xương, D = đoạn thân xương (diaphyseal), 5 = đường gãy chéo dài hoặc xoắn (>30°), .2 = có nhiều mảnh rời (multifragmentary). Nhánh E là đầu xương phạm sụn tiếp hợp, M là hành xương.",
+    "distractors": [
+      "A sai: 32-D/4.1 là gãy ngang hoặc chéo ngắn đơn giản (<30°).",
+      "C sai: 33-E là gãy đầu dưới xương đùi vùng sụn tiếp hợp (Salter-Harris).",
+      "D sai: 32-M là gãy vùng hành xương không có nhiều mảnh thân xương."
+    ],
+    "whatIf": [
+      [
+        "Winquist–Hansen: Còn tiếp xúc ≥ 50% chu vi vỏ xương",
+        "Độ II",
+        "Vẫn mất vững chiều dài nếu đường gãy chéo vát"
+      ],
+      [
+        "Winquist–Hansen: Tiếp xúc < 50% chu vi vỏ xương",
+        "Độ III",
+        "Bắt buộc kết hợp xương vững chống chồng ngắn và xoay"
+      ]
+    ],
+    "takeaway": "[Phân loại AO Trẻ em] Gãy chéo vát nhiều mảnh thân xương đùi = 32-D/5.2 (Length unstable fracture)."
+  },
+  {
+    "id": 33,
+    "topic": "HAUPHAU",
+    "tag": "Chọn phương tiện KHX — Vì sao chọn Nẹp khóa Mediox",
+    "stem": "Bệnh nhi 13 tuổi (nặng 63 kg, cao 165 cm) gãy chéo vát nhiều mảnh 1/3 dưới thân xương đùi phải, sụn tiếp hợp đầu dưới còn mở rõ trên C-arm.",
+    "lead": "Lý do chính khiến phẫu thuật viên chọn nẹp khóa đa hướng đầu dưới ngoài xương đùi (Mediox 8 lỗ, 12 vít) thay vì đinh nội tủy dẻo (TEN) hoặc đinh cứng ngược dòng?",
+    "options": [
+      "Nẹp khóa rẻ hơn và thời gian mổ luôn ngắn hơn đóng đinh kín",
+      "Trẻ nặng 63 kg (>50 kg) kèm ổ gãy mất vững chiều dài khiến TEN dễ di lệch; đinh ngược dòng xuyên qua sụn tiếp hợp đầu dưới đang mở gây đóng sụn sớm",
+      "Nẹp khóa cho phép bệnh nhân đứng dậy đi lại chịu lực hoàn toàn ngay ngày 1 sau mổ",
+      "Đinh nội tủy chống chỉ định tuyệt đối ở mọi trẻ em dưới 18 tuổi"
+    ],
+    "ans": 1,
+    "rationale": "TEN chỉ phù hợp trẻ <11 tuổi hoặc <45–50 kg với ổ gãy vững; bệnh nhi 63 kg gãy nhiều mảnh sẽ dễ ngắn chi/trồi đinh nếu dùng TEN. Đinh cứng ngược dòng đi qua sụn tiếp hợp đầu dưới (đóng góp ~70% chiều dài xương đùi) dễ gây đóng sụn sớm và lệch trục gối. Nẹp khóa đa hướng bắt vít chắc vào hành xương phía trên sụn tiếp hợp, bảo tồn hoàn toàn sụn tiếp hợp.",
+    "distractors": [
+      "A sai: Mổ mở đặt nẹp không nhằm mục tiêu rẻ hay nhanh hơn, mà để bảo tồn sụn tiếp hợp và cầm máu trực tiếp.",
+      "C sai: Nẹp khóa bắc cầu (load-bearing) ở ổ gãy nhiều mảnh phải kiêng tỳ lực sớm.",
+      "D sai: Trẻ 11–16 tuổi vẫn có thể dùng đinh cứng có chốt đi từ mấu chuyển lớn nếu ổ gãy ở 1/3 giữa."
+    ],
+    "whatIf": [
+      [
+        "Gãy 1/3 giữa thân xương đùi ở trẻ 13 tuổi (63 kg)",
+        "Có thể dùng đinh cứng đi từ mấu chuyển lớn",
+        "Tránh hố ngón tay để không gây hoại tử chỏm xương đùi (AVN)"
+      ],
+      [
+        "Tổn thương sụn tiếp hợp đầu dưới xương đùi",
+        "Ngắn chi hoặc vẹo trục gối (genu valgum/varum)",
+        "Vì sụn tiếp hợp đầu dưới đóng góp ~70% tăng trưởng chiều dài xương đùi"
+      ]
+    ],
+    "takeaway": "[Chọn KHX trẻ 13t 63kg] 1/3 dưới mất vững + sụn mở → Nẹp khóa đầu dưới ngoài bảo tồn sụn tiếp hợp, tránh TEN (<50kg) và đinh ngược dòng."
+  },
+  {
+    "id": 34,
+    "topic": "HAUPHAU",
+    "tag": "Kỹ thuật mổ & Giải phẫu — ORIF trên nền Hemophilia A",
+    "stem": "Khi rạch da mặt ngoài đầu dưới đùi phải qua cân căng mạc đùi và vén cơ rộng ngoài ra trước để bộc lộ ổ gãy (mổ mở ORIF thay vì MIPO), phẫu thuật viên phải kiểm soát cầm máu kỹ bằng đốt điện, 3 miếng Surgicel và tiêm 1 g Cammic tại chỗ.",
+    "lead": "Cấu trúc mạch máu nào chạy xuyên qua vách gian cơ ngoài sát mặt sau – ngoài xương đùi dễ gây chảy máu âm ỉ tạo khối máu tụ lớn nếu không được cầm máu kỹ?",
+    "options": [
+      "Động mạch mũ đùi trong",
+      "Các nhánh xuyên của động mạch đùi sâu",
+      "Động mạch gối xuống từ động mạch đùi nông",
+      "Tĩnh mạch hiển lớn"
+    ],
+    "ans": 1,
+    "rationale": "Đường mổ bên ngoài bộc lộ thân xương đùi đi dọc bờ sau cơ rộng ngoài sát vách gian cơ ngoài, nơi các nhánh xuyên (perforating branches) của động mạch đùi sâu xuyên qua. Nếu bị đứt và tụt vào khoang sau đùi ở BN Hemophilia A sẽ gây tụ máu khổng lồ.",
+    "distractors": [
+      "A sai: ĐM mũ đùi trong nằm ở vùng cổ và đầu trên xương đùi.",
+      "C sai: ĐM gối xuống chạy ở mặt trong vùng 1/3 dưới đùi.",
+      "D sai: Tĩnh mạch hiển lớn chạy nông ở mặt trong đùi và cẳng chân."
+    ],
+    "whatIf": [
+      [
+        "Garo gốc chi khi mổ trên BN Hemophilia A",
+        "Bắt buộc xả garo trước khi đóng vết mổ",
+        "Để kiểm tra và cầm máu các điểm rỉ máu do tăng tưới máu phản ứng (reactive hyperemia)"
+      ],
+      [
+        "Xuất hiện tiểu máu đại thể ở BN Hemophilia A",
+        "Ngừng ngay Tranexamic acid (Cammic)",
+        "Tránh tạo cục máu đông cứng gây tắc niệu quản"
+      ]
+    ],
+    "takeaway": "[Đường mổ ngoài đùi] Chú ý nhánh xuyên ĐM đùi sâu sát vách gian cơ ngoài; xả garo kiểm tra cầm máu kỹ trước đóng da."
+  },
+  {
+    "id": 35,
+    "topic": "HAUPHAU",
+    "tag": "Đọc phim X-quang hậu phẫu — Khí phần mềm sau mổ",
+    "stem": "Kết quả X-quang đùi phải kiểm tra lúc 17h17 ngày 03/12/2026 (sau mổ 2 giờ 44 phút) ghi nhận: trục xương thẳng, nẹp vít khóa bảo tồn sụn tiếp hợp, phù nề kèm khí trong phần mềm vùng đùi đoạn 2/3 dưới.",
+    "lead": "Nhận định nào đúng nhất về hình ảnh 'khí trong phần mềm vùng đùi đoạn 2/3 dưới' trên phim chụp ngay sau mổ này?",
+    "options": [
+      "Dấu hiệu chắc chắn của hoại thư sinh hơi, phải mở toang vết mổ cấp cứu ngay",
+      "Hiện tượng thường gặp ngay sau mổ mở bộc lộ khoang cơ (không khí lọt vào khi mổ) và sẽ tự tiêu; chỉ nghi nhiễm trùng kỵ khí nếu khí lan rộng kèm sốt cao, đau dữ dội, nhiễm độc",
+      "Biểu hiện của tắc mạch khí do tiêm truyền yếu tố VIII tĩnh mạch",
+      "Lỗi kỹ thuật của máy X-quang hoặc do băng ép Coban tạo ra"
+    ],
+    "ans": 1,
+    "rationale": "Sau phẫu thuật mổ mở bộc lộ cơ rộng ngoài, không khí lọt vào khoang mổ để lại các bóng khí rải rác trên phim X-quang ngay sau mổ là bình thường và sẽ tự hấp thu. Cần phân biệt với hoại thư sinh hơi dựa vào lâm sàng (sốt cao, nhiễm độc, đau tăng dữ dội, lạo xạo dưới da lan nhanh).",
+    "distractors": [
+      "A sai: Chẩn đoán hoại thư sinh hơi không chỉ dựa vào khí ngay sau mổ mà phải có hội chứng nhiễm trùng nhiễm độc và khí lan tiến triển.",
+      "C sai: Tắc mạch khí không biểu hiện bằng khí tụ trong khoang cơ đùi trên X-quang.",
+      "D sai: Băng Coban không tạo hình ảnh khí trong khoang mô mềm."
+    ],
+    "whatIf": [
+      [
+        "Kiểm tra C-arm & X-quang 2 bình diện thẳng - nghiêng",
+        "Xác nhận vít đầu xa nằm trên sụn tiếp hợp",
+        "Không xuyên qua sụn tiếp hợp và không chọc quá sâu ra sau vào bó mạch khoeo"
+      ],
+      [
+        "Khoảng làm việc (Working length) của nẹp khóa bắc cầu",
+        "Chừa khoảng trống bắc cầu qua đoạn gãy nhiều mảnh",
+        "Giúp ổ gãy có vi chuyển động kiểm soát để liền xương kỳ hai (tạo can)"
+      ]
+    ],
+    "takeaway": "[X-quang hậu phẫu] Khí phần mềm ngay sau mổ mở là bình thường; chỉ ngại nhiễm trùng kỵ khí khi lan rộng kèm sốt/nhiễm độc."
+  },
+  {
+    "id": 36,
+    "topic": "HAUPHAU",
+    "tag": "Gây mê hồi sức — LMA & Tê thần kinh đùi ở Hemophilia A",
+    "stem": "Ê-kíp gây mê lựa chọn gây mê toàn thân bằng Mask thanh quản (LMA) phối hợp gây tê thần kinh đùi và bì đùi ngoài dưới hướng dẫn siêu âm bằng Ropivacain (Anaropin), thay vì gây tê tủy sống hay đặt ống nội khí quản (NKQ).",
+    "lead": "Hai cạm bẫy hậu phẫu quan trọng nhất mà sinh viên đi buồng phải cảnh giác từ phương pháp vô cảm này là gì?",
+    "options": [
+      "Liệt vĩnh viễn dây thần kinh đùi và suy thận cấp do Ropivacain",
+      "Thuốc tê che lấp triệu chứng đau sớm của chèn ép khoang đùi và làm yếu cơ tứ đầu đùi tạm thời gây nguy cơ té ngã cao",
+      "Tăng huyết áp ác tính và tắc mạch phổi ngay sau rút LMA",
+      "Gây co thắt phế quản kéo dài và liệt ruột cơ năng nặng"
+    ],
+    "ans": 1,
+    "rationale": "LMA tránh sang chấn đặt NKQ (tụ máu hầu họng), tê TK ngoại vi dưới siêu âm ở vùng băng ép được tránh tụ máu ống sống của tê tủy sống. Tuy nhiên mặt trái là: (1) che lấp cơn đau dữ dội sớm nếu có chèn ép khoang trong 12–24h đầu, (2) yếu cơ tứ đầu đùi tạm thời làm điểm té ngã Morse cao (65 điểm) nên cấm trẻ tự đứng dậy trong 24h đầu.",
+    "distractors": [
+      "A sai: Tê thần kinh ngoại vi bằng Ropivacain chỉ tác dụng tạm thời (hết dần vào tối 03/12), không gây liệt vĩnh viễn.",
+      "C sai: Không phải tác dụng đặc trưng của tê TK đùi + LMA.",
+      "D sai: LMA ít kích thích đường thở hơn NKQ."
+    ],
+    "whatIf": [
+      [
+        "Vì sao chống chỉ định tuyệt đối tê tủy sống/NMC?",
+        "Nguy cơ tụ máu ngoài/dưới màng cứng tủy sống",
+        "Gây chèn ép tủy cấp và liệt 2 chi dưới không hồi phục"
+      ],
+      [
+        "18h10 tối ngày mổ, điểm đau tăng từ VAS 2 lên 4/10",
+        "Đau bật lại (Rebound pain) khi thuốc tê hết tác dụng",
+        "Cần giảm đau toàn thân kịp thời (Paracetamol ± Celecoxib)"
+      ]
+    ],
+    "takeaway": "[Vô cảm Hemophilia A] Cấm tê trục TK; LMA + tê TK ngoại vi dưới siêu âm phải cảnh giác che lấp chèn ép khoang & yếu cơ tứ đầu (té ngã)."
+  },
+  {
+    "id": 37,
+    "topic": "HAUPHAU",
+    "tag": "Dược lâm sàng — Celecoxib 200 mg & Kháng sinh tối 03/12",
+    "stem": "Lúc 18h10 tối 03/12, bệnh nhân đau tăng lên VAS 4/10 khi thuốc tê giảm tác dụng. Bác sĩ kê Paracetamol 1g truyền TM kết hợp Celecoxib (Celebrex) 200 mg uống sau ăn, cùng kháng sinh Cefuroxim + Clindamycin.",
+    "lead": "Vì sao Celecoxib 200 mg được phép cân nhắc dùng ngắn ngày trên bệnh nhân Hemophilia A trong khi các NSAIDs cổ điển (Ibuprofen, Diclofenac, Ketorolac) bị chống chỉ định tuyệt đối?",
+    "options": [
+      "Vì Celecoxib làm tăng nồng độ yếu tố VIII nội sinh trong máu",
+      "Vì Celecoxib ức chế chọn lọc COX-2, không ức chế COX-1 tiểu cầu nên không phá vỡ cầm máu kỳ đầu (ngưng tập tiểu cầu)",
+      "Vì Celecoxib chỉ tác dụng tại chỗ trên sụn khớp gối, không hấp thu toàn thân",
+      "Vì Celecoxib trung hòa được chất ức chế yếu tố VIII (0,45 BU)"
+    ],
+    "ans": 1,
+    "rationale": "NSAIDs không chọn lọc ức chế COX-1 tiểu cầu làm mất ngưng tập tiểu cầu (phá vỡ cầm máu kỳ đầu trên nền đã thiếu cầm máu kỳ hai). Celecoxib ức chế chọn lọc COX-2 nên không ảnh hưởng ngưng tập tiểu cầu và ít hại dạ dày hơn; theo WFH có thể dùng liều thấp nhất ngắn ngày khi Paracetamol chưa đủ.",
+    "distractors": [
+      "A sai: Celecoxib không làm tăng yếu tố VIII.",
+      "C sai: Celecoxib hấp thu toàn thân qua đường uống.",
+      "D sai: Celecoxib không tác động lên kháng thể ức chế FVIII."
+    ],
+    "whatIf": [
+      [
+        "Vì sao phối hợp Clindamycin 600 mg với Cefuroxim tối 03/12?",
+        "Mở rộng phổ lên tụ cầu, kỵ khí và thấm rất tốt vào mô xương",
+        "Bảo vệ dụng cụ KHX trên nền có nguy cơ tụ máu ổ mổ + CRP trước mổ 5,25"
+      ],
+      [
+        "Định lượng lại FVIII sau tiêm Advate 1000 UI",
+        "Lấy máu đúng mốc 15 phút sau tiêm",
+        "Đạt nồng độ đỉnh (peak) để đánh giá in vivo recovery trước chất ức chế 0,45 BU"
+      ]
+    ],
+    "takeaway": "[Thuốc tối 03/12] Celecoxib chọn lọc COX-2 không ức chế tiểu cầu (dùng ngắn ngày); Clindamycin thấm xương tốt bảo vệ nẹp vít."
+  },
+  {
+    "id": 38,
+    "topic": "HAUPHAU",
+    "tag": "Diễn biến tối 03/12 — Biện luận triệu chứng chóng mặt",
+    "stem": "Khám hậu phẫu lúc 20h–21h tối 03/12 (giờ thứ 7–8): bệnh nhân tỉnh (Glasgow 15), mạch 80–81 l/p, HA 120/60–120/70 mmHg, băng thấm ít dịch, dẫn lưu ra ít dịch đỏ, nhưng than phiền còn cảm giác chóng mặt.",
+    "lead": "Hành động ưu tiên hợp lý nhất vào sáng 04/12 trước khi quyết định có truyền 2 đơn vị khối hồng cầu O Rh(+) đã dự trù hay không là gì?",
+    "options": [
+      "Truyền ngay cả 2 đơn vị khối hồng cầu mà không cần xét nghiệm lại",
+      "Cho bệnh nhân ngồi dậy đi lại ngay quanh giường để hết chóng mặt tư thế",
+      "Kiểm tra ngay kết quả CTM (Hb, Hct), APTT và định lượng FVIII sáng 04/12 để phân biệt thiếu máu/chảy máu ẩn với tồn dư thuốc mê hoặc tụt HA tư thế",
+      "Ngừng truyền yếu tố VIII vì nghi ngờ chóng mặt là dị ứng thuốc Advate"
+    ],
+    "ans": 2,
+    "rationale": "Huyết động hiện tại ổn định (mạch 80, HA 120/70) và máu mất trong mổ ước tính ~200 ml, nhưng chóng mặt có thể do mất máu ẩn vào khoang đùi, tồn dư thuốc mê sau nhịn ăn kéo dài, hoặc tụt HA tư thế. Phải đối chiếu Hb, Hct, APTT, FVIII sáng 04/12 trước khi truyền máu.",
+    "distractors": [
+      "A sai: Không truyền máu mù khi huyết động ổn định và chưa có chỉ số Hb/Hct.",
+      "B sai: Tuyệt đối không cho trẻ đứng dậy trong 24h đầu vì đang yếu cơ tứ đầu do tê TK đùi.",
+      "D sai: Ngừng FVIII trong 24–48h đầu hậu phẫu sẽ gây chảy máu ổ mổ cực kỳ nguy hiểm."
+    ],
+    "whatIf": [
+      [
+        "Mục tiêu FVIII ngày 1–2 và ngày 3–5 sau mổ",
+        "Ngày 1–2: 40–50%; Ngày 3–5: 30–40%",
+        "Duy trì Advate 1000 UI mỗi 12h trong 3 ngày đầu (t1/2 FVIII = 8–12h)"
+      ],
+      [
+        "Theo dõi tiêu hóa sáng 04/12",
+        "Hỏi xem đã trung tiện chưa",
+        "Đánh giá hồi phục nhu động ruột sau gây mê và nhịn ăn"
+      ]
+    ],
+    "takeaway": "[Chóng mặt tối 03/12] Đối chiếu ngay Hb, Hct, APTT, FVIII sáng 04/12; duy trì FVIII 40–50% ngày 1–2."
+  },
+  {
+    "id": 39,
+    "topic": "HAUPHAU",
+    "tag": "Thủ thuật hậu phẫu — Nguyên tắc rút dẫn lưu & cắt chỉ",
+    "stem": "Bệnh nhân có 01 ống dẫn lưu hút áp lực âm 200 ml đặt tại ổ mổ đùi phải. Dự kiến rút dẫn lưu sau 24–48 giờ khi dịch ít và nhạt màu, và cắt chỉ sau 12–14 ngày.",
+    "lead": "Nguyên tắc bắt buộc phải tuân thủ ngay trước khi rút dẫn lưu hoặc cắt chỉ trên bệnh nhân Hemophilia A này là gì?",
+    "options": [
+      "Cho uống 1 viên Aspirin trước rút 30 phút để tránh tắc ống dẫn lưu",
+      "Thực hiện ngay sau khi tiêm một mũi yếu tố VIII (khi nồng độ đỉnh đang cao), sau rút băng ép chặt tại chỗ tối thiểu 10–15 phút",
+      "Rút dẫn lưu càng chậm càng tốt, không cần băng ép để dịch tự chảy ra ngoài",
+      "Ngừng hết thuốc cầm máu Tranexamic acid trước khi rút dẫn lưu 24 giờ"
+    ],
+    "ans": 1,
+    "rationale": "Mọi thao tác xâm lấn trên bệnh nhân Hemophilia A (rút dẫn lưu, cắt chỉ, rút đường truyền) đều có nguy cơ rỉ máu thứ phát từ mô hạt/chân ống, nên bắt buộc thực hiện khi nồng độ đỉnh FVIII đang cao (ngay sau tiêm mũi FVIII) và băng ép chặt 10–15 phút.",
+    "distractors": [
+      "A sai: Aspirin chống chỉ định tuyệt đối trên Hemophilia A.",
+      "C sai: Không băng ép dễ gây tụ máu chân dẫn lưu hoặc chảy máu kéo dài.",
+      "D sai: Không cần ngừng Tranexamic acid trước khi rút dẫn lưu."
+    ],
+    "whatIf": [
+      [
+        "Cắt chỉ vết mổ sau 12–14 ngày",
+        "Truyền FVIII dự phòng trước khi cắt chỉ theo chỉ định Huyết học",
+        "Tránh rỉ máu mép vết mổ"
+      ],
+      [
+        "Bóng dẫn lưu đầy 200 ml máu đỏ sẫm + đùi căng + mạch yếu (6h sau mổ)",
+        "Nghi chảy máu tiếp diễn / chèn ép khoang bị che bởi thuốc tê",
+        "Hồi sức + XN khẩn + hội chẩn Huyết học bù FVIII + chuẩn bị mổ lại lấy máu tụ"
+      ]
+    ],
+    "takeaway": "[Thủ thuật Hemophilia A] Rút dẫn lưu / cắt chỉ ngay sau mũi tiêm FVIII + băng ép 10–15 phút."
+  },
+  {
+    "id": 40,
+    "topic": "HAUPHAU",
+    "tag": "Biến chứng muộn — Đặc thù trẻ 13 tuổi còn sụn tiếp hợp",
+    "stem": "Trong kế hoạch theo dõi tái khám 1 – 12 tháng sau mổ kết hợp xương thân xương đùi ở bệnh nhi 13 tuổi có nền Hemophilia A, ngoài chậm liền xương, khớp giả hay cứng khớp gối, cần lưu ý rối loạn phát triển chiều dài chi.",
+    "lead": "Hiện tượng nào có thể xảy ra ở trẻ em sau gãy thân xương đùi làm chân gãy DÀI HƠN chân lành 0,5 – 1,5 cm (trái ngược với biến chứng ngắn chi do đóng sụn sớm)?",
+    "options": [
+      "Hoại tử vô mạch chỏm xương đùi (AVN)",
+      "Hiện tượng phát triển quá mức (Overgrowth) do tăng tưới máu kích thích sụn tiếp hợp",
+      "Giả u Hemophilia (Pseudotumor) đẩy dài thân xương",
+      "Co rút cơ tứ đầu đùi kéo giãn xương đùi"
+    ],
+    "ans": 1,
+    "rationale": "Sau gãy thân xương đùi ở trẻ em, phản ứng tăng tưới máu quanh ổ gãy có thể kích thích hoạt động của sụn tiếp hợp, gây hiện tượng phát triển quá mức (overgrowth) làm chi gãy dài hơn bên lành 0,5–1,5 cm. Ngược lại, nếu tổn thương trực tiếp sụn tiếp hợp sẽ gây đóng sụn sớm dẫn đến ngắn chi.",
+    "distractors": [
+      "A sai: Hoại tử chỏm xương đùi gây xẹp chỏm và ngắn chi.",
+      "C sai: Giả u Hemophilia là khối tụ máu phá hủy xương, không làm xương dài ra.",
+      "D sai: Co rút cơ tứ đầu đùi gây hạn chế gấp gối chứ không làm dài xương."
+    ],
+    "whatIf": [
+      [
+        "Gãy xương quanh đầu nẹp (Periprosthetic fracture)",
+        "Do tập trung ứng suất tại đầu thanh nẹp cứng",
+        "Cần theo dõi và lên kế hoạch tháo nẹp sau 1–1,5 năm khi xương liền chắc"
+      ],
+      [
+        "Chuyển đổi sang chất ức chế hiệu giá cao (≥ 5 BU)",
+        "Do đáp ứng nhớ miễn dịch khi truyền FVIII liều cao chu phẫu",
+        "Cần kiểm tra lại định lượng chất ức chế khi theo dõi"
+      ]
+    ],
+    "takeaway": "[Biến chứng muộn trẻ 13t] Tổn thương sụn → ngắn chi/vẹo trục; Tăng tưới máu kích thích sụn → Overgrowth (dài hơn 0,5–1,5 cm)."
+  },
+  {
+    "id": 41,
+    "topic": "HAUPHAU",
+    "tag": "PHCN Gu Thầy Cao Quý — Thời điểm tập & Giai đoạn 1",
+    "stem": "Bệnh nhân nam 13 tuổi hậu phẫu ngày 1 kết hợp xương nẹp vít khóa 1/3 dưới xương đùi phải trên nền Hemophilia A nặng. Thầy Cao Quý hỏi về nguyên tắc Phục hồi chức năng (PHCN) khác biệt nhất ở bệnh nhân này so với người bình thường.",
+    "lead": "Nguyên tắc nào sau đây là ĐÚNG NHẤT khi lên lịch tập PHCN cho bệnh nhân Hemophilia A?",
+    "options": [
+      "Tập càng xa giờ tiêm yếu tố VIII càng tốt để tránh thuốc bị đào thải nhanh",
+      "Luôn sắp xếp tập trong vòng 30 – 60 phút sau khi tiêm yếu tố VIII; tập nhẹ nhàng trong ngưỡng không đau và kê chân cao đều từ cẳng–cổ chân",
+      "Kê một gối tròn dày trực tiếp dưới hố khoeo liên tục cả ngày để giảm đau",
+      "Cho bệnh nhân bẻ gối thụ động tối đa 120° ngay từ ngày thứ 2 để chống cứng khớp"
+    ],
+    "ans": 1,
+    "rationale": "Tập trong vòng 30–60 phút sau tiêm FVIII là lúc nồng độ yếu tố đông máu đạt đỉnh bảo vệ, giảm tối đa nguy cơ chảy máu vi thể trong cơ và tràn máu khớp gối. Kê cao chân đều từ cẳng-cổ chân (không kê gối dưới khoeo kéo dài vì dễ gây co rút gấp gối).",
+    "distractors": [
+      "A sai: Tập khi FVIII thấp dễ gây chảy máu cơ và khớp gối.",
+      "C sai: Kê gối dưới khoeo kéo dài gây co rút gấp khớp gối và chèn ép tĩnh mạch khoeo.",
+      "D sai: Bẻ gối thụ động thô bạo sớm gây chảy máu khớp gối cấp ở BN Hemophilia A."
+    ],
+    "whatIf": [
+      [
+        "Giai đoạn 1 (Ngày 1 – Tuần 2): Mức chịu lực?",
+        "Không tỳ lực (NWB)",
+        "Thở sâu, bơm cổ chân, gồng cơ tĩnh tứ đầu đùi/mông, trượt gót chân không đau"
+      ],
+      [
+        "Giai đoạn 2 (Tuần 3 – Tuần 6): Mức chịu lực?",
+        "NWB → Chạm ngón giữ thăng bằng (TTWB)",
+        "Tăng gấp gối ≥ 90–110°, nâng thẳng chân (SLR), đi 2 nạng 3 điểm"
+      ]
+    ],
+    "takeaway": "[PHCN Hemophilia A] Tập sau tiêm FVIII 30–60 phút; Không đau – Không cưỡng bức; Không kê gối dưới khoeo."
+  },
+  {
+    "id": 42,
+    "topic": "HAUPHAU",
+    "tag": "PHCN — Tiêu chuẩn liền xương bỏ nạng (RUST / mRUST)",
+    "stem": "Ở tuần thứ 12 sau mổ kết hợp xương đùi bằng nẹp khóa bắc cầu (liền xương kỳ hai tạo can), bệnh nhân muốn bỏ nạng hoàn toàn để đi lại bình thường.",
+    "lead": "Tiêu chuẩn X-quang nào cần đạt song song với hết đau lâm sàng trước khi cho phép bỏ nạng hoàn toàn?",
+    "options": [
+      "Chỉ cần thấy vết mổ ngoài da liền sẹo đẹp và hết sưng gối",
+      "Có cầu can xương bắc qua tối thiểu 3/4 vỏ xương trên đủ 2 bình diện thẳng – nghiêng (tương ứng RUST ≥ 9–10/12 hoặc mRUST ≥ 11–13/16), không lỏng vít hay cong gãy nẹp",
+      "Chỉ cần thấy cầu can xương ở 1 vỏ xương phía đối diện nẹp",
+      "Đủ đúng 12 tuần theo lịch là tự động bỏ nạng không cần chụp X-quang"
+    ],
+    "ans": 1,
+    "rationale": "Với nẹp khóa bắc cầu chịu lực (load-bearing) trên ổ gãy nhiều mảnh, tỳ lực hoàn toàn quá sớm trước khi can xương vững sẽ gây mỏi kim loại gãy nẹp hoặc bật vít. Phải đạt đồng thời: hết đau lâm sàng khi gõ dồn/chịu lực + cầu can xương bắc qua ≥ 3/4 vỏ xương trên X-quang (RUST ≥ 9–10/12 hoặc mRUST ≥ 11–13/16).",
+    "distractors": [
+      "A sai: Liền da không phản ánh liền xương.",
+      "C sai: 1/4 vỏ xương chưa đủ chịu lực toàn bộ.",
+      "D sai: Phải đối chiếu X-quang thực tế (mốc tuần 6 cho PWB, mốc tuần 12 đánh giá bỏ nạng)."
+    ],
+    "whatIf": [
+      [
+        "Giai đoạn 3 (Tuần 6 – Tuần 12)",
+        "Chịu lực một phần (PWB 25% → 50%)",
+        "Chỉ tăng tải trọng sau khi X-quang tuần 6 thấy can xương tiến triển tốt"
+      ],
+      [
+        "Nếu nẹp mặt ngoài che khuất vỏ ngoài trên phim thẳng",
+        "Chụp thêm phim X-quang chếch",
+        "Đánh giá đủ 4 vỏ xương trước khi quyết định bỏ nạng"
+      ]
+    ],
+    "takeaway": "[Bỏ nạng tuần 12] Hết đau lâm sàng + Cầu can xương ≥ 3/4 vỏ trên 2 bình diện (RUST ≥ 9–10/12)."
+  },
+  {
+    "id": 43,
+    "topic": "HAUPHAU",
+    "tag": "PHCN — Kỹ thuật chỉnh nạng nách & Đi cầu thang",
+    "stem": "Bệnh nhân cao 165 cm, nặng 63 kg chuẩn bị tập đi 2 nạng nách ở giai đoạn đầu (chân phải không tỳ lực).",
+    "lead": "Hướng dẫn nào sau đây ĐÚNG về kỹ thuật chỉnh nạng và lên xuống cầu thang?",
+    "options": [
+      "Tỳ sát đỉnh nạng vào hõm nách để giảm mỏi tay; lên cầu thang đưa chân bệnh lên trước",
+      "Đỉnh nạng cách hõm nách 3–5 cm, khuỷu gấp 20–30°, dồn lực vào hai bàn tay; lên cầu thang 'lên chân lành trước – xuống chân bệnh trước'",
+      "Đỉnh nạng cách hõm nách 10 cm, tay duỗi thẳng 0°; xuống cầu thang đưa chân lành xuống trước",
+      "Đi nạng 3 điểm là đưa chân trái (lành) lên trước rồi kéo hai nạng theo sau"
+    ],
+    "ans": 1,
+    "rationale": "Đỉnh nạng phải cách hõm nách 3–5 cm để tránh tỳ đè gây liệt thần kinh quay (hoặc tụ máu vùng nách ở BN Hemophilia), khuỷu gấp 20–30° dồn lực lên bàn tay. Đi nạng 3 điểm: 2 nạng + chân bệnh lên trước → chân lành bước theo. Cầu thang: 'Lên chân lành trước – Xuống chân bệnh trước'.",
+    "distractors": [
+      "A sai: Tỳ vào hõm nách gây chèn ép thần kinh quay và tụ máu nách.",
+      "C sai: Xuống cầu thang phải đưa 2 nạng + chân bệnh xuống trước để chân lành giữ trụ.",
+      "D sai: Đi nạng 3 điểm không tỳ lực phải đưa 2 nạng + chân bệnh lên trước."
+    ],
+    "whatIf": [
+      [
+        "Đi nạng 3 điểm (chân phải không tỳ lực)",
+        "2 nạng + chân phải lên trước → tỳ tay → bước chân trái lên",
+        "Giữ chân phải không chạm lực xuống sàn"
+      ],
+      [
+        "Bệnh nhân kêu tê bì mu bàn tay và yếu duỗi cổ tay khi tập nạng",
+        "Nghi chèn ép thần kinh quay do tỳ hõm nách vào nạng",
+        "Chỉnh lại chiều cao nạng cách hõm nách 3–5 cm ngay"
+      ]
+    ],
+    "takeaway": "[Đi nạng chuẩn] Cách nách 3–5 cm, khuỷu gấp 20–30°; Cầu thang: 'Lên chân lành trước – Xuống chân bệnh trước'."
+  },
+  {
+    "id": 44,
+    "topic": "HAUPHAU",
+    "tag": "Cấp cứu PHCN — Xử trí tràn máu khớp gối cấp (Hemarthrosis)",
+    "stem": "Giả sử đến tuần thứ 3 sau mổ, sau một buổi tập gập gối, trẻ đột ngột sưng nóng, căng tức và đau nhiều khớp gối phải, hạn chế gấp duỗi.",
+    "lead": "Thứ tự xử trí cấp cứu ĐÚNG NHẤT khi nghi ngờ tràn máu khớp gối cấp trên bệnh nhân Hemophilia A là gì?",
+    "options": [
+      "Chọc hút dịch khớp gối giải áp ngay lập tức rồi mới xét nghiệm và truyền yếu tố VIII",
+      "Ngưng ngay bài tập PHCN → Bổ sung yếu tố VIII ngay lập tức ('Factor first') → Áp dụng P.R.I.C.E (nghỉ ngơi, chườm lạnh gián tiếp, băng ép nhẹ, kê cao chân) và giảm đau bằng Paracetamol",
+      "Cho uống ngay Ibuprofen 400 mg và chườm nóng khớp gối cho tan máu tụ",
+      "Tiếp tục tập gập gối thụ động để máu tụ tự phân tán ra khỏi bao khớp"
+    ],
+    "ans": 1,
+    "rationale": "Nguyên tắc vàng trong Hemophilia là 'Factor first': bổ sung ngay FVIII (kiểm tra chất ức chế nếu không đáp ứng), ngưng tập, áp dụng P.R.I.C.E và dùng Paracetamol. Tuyệt đối không chọc hút khớp bừa bãi khi chưa bù đủ FVIII (nguy cơ chảy máu ồ ạt và nhiễm khuẩn khớp).",
+    "distractors": [
+      "A sai: Chọc hút khớp khi chưa bù FVIII làm chảy máu khớp nặng hơn và tăng nguy cơ nhiễm khuẩn.",
+      "C sai: Chống chỉ định Ibuprofen (NSAID) và không chườm nóng khi đang chảy máu cấp.",
+      "D sai: Tiếp tục tập làm rách thêm màng hoạt dịch và chảy máu dữ dội hơn."
+    ],
+    "whatIf": [
+      [
+        "Không đáp ứng sau khi bổ sung liều FVIII thông thường",
+        "Kiểm tra ngay hiệu giá chất ức chế yếu tố VIII",
+        "Cảnh giác chuyển đổi hiệu giá cao (≥ 5 BU) sau đợt mổ"
+      ],
+      [
+        "Thể thao khuyến khích khi xương đã liền hoàn toàn",
+        "Bơi lội, đi bộ, đạp xe đường bằng có bảo hộ",
+        "Tránh tuyệt đối thể thao đối kháng va chạm mạnh"
+      ]
+    ],
+    "takeaway": "[Tràn máu khớp cấp] Ngưng tập → 'Factor first' (bù FVIII ngay) → P.R.I.C.E + Paracetamol; cấm chọc hút khớp khi chưa bù FVIII."
+  },
+  {
+    "id": 45,
+    "topic": "HAUPHAU",
+    "tag": "Lập luận Toàn diện — Chuẩn bị Bệnh án 3 thì & Tháo nẹp",
+    "stem": "Khi trình bày bệnh án hậu phẫu ĐHYHN trước Thầy Cao Quý, bạn cần phân định rõ 3 thì (Trước mổ – Trong mổ – Sau mổ) và trả lời kế hoạch lâu dài cho bệnh nhi 13 tuổi này.",
+    "lead": "Phát biểu nào sau đây ĐÚNG về quy chuẩn bệnh án hậu phẫu ĐHYHN và kế hoạch tháo nẹp cho bệnh nhân?",
+    "options": [
+      "Phần đề xuất CLS hậu phẫu nên chép lại toàn bộ xét nghiệm tiền phẫu cho đầy đủ",
+      "Chẩn đoán hậu phẫu phải nêu đủ: Hậu phẫu ngày thứ n + Tên phẫu thuật + Chẩn đoán nguyên nhân + Hiện trạng (ổn định/biến chứng); kế hoạch tháo nẹp sau ~1–1,5 năm vẫn phải bù FVIII chu phẫu như mổ lớn",
+      "Hemophilia A di truyền trội trên nhiễm sắc thể thường nên chỉ cần tư vấn cho bệnh nhân, không cần sàng lọc gia đình",
+      "Khi rút hết dẫn lưu ngày 2 có thể cho bệnh nhân về nhà ngay mà không cần phối hợp Viện Huyết học"
+    ],
+    "ans": 1,
+    "rationale": "Theo chuẩn Ngoại Hậu phẫu ĐHYHN: phần đề xuất CLS chỉ nêu xét nghiệm theo dõi diễn biến/biến chứng tại ngày thứ n (không chép lại CLS trước mổ); chẩn đoán phải có 'Hiện trạng'. Về lâu dài, tháo nẹp sau 1–1,5 năm vẫn là phẫu thuật xâm lấn xương nên bắt buộc bù FVIII chu phẫu và phối hợp Viện Huyết học – Truyền máu TW.",
+    "distractors": [
+      "A sai: Không chép lại toàn bộ CLS trước mổ vào phần đề xuất hậu phẫu.",
+      "C sai: Hemophilia A di truyền lặn liên kết nhiễm sắc thể X (gen F8).",
+      "D sai: Cần chuyển về Viện HH-TM TW khi tình trạng ngoại khoa ổn định để duy trì FVIII và theo dõi chất ức chế."
+    ],
+    "whatIf": [
+      [
+        "Các mốc tái khám CTCH chụp X-quang kiểm tra",
+        "1 – 2 – 3 – 6 – 12 tháng",
+        "Theo dõi liền xương, chiều dài 2 chi và sự phát triển sụn tiếp hợp"
+      ],
+      [
+        "Tư vấn di truyền cho gia đình",
+        "Di truyền lặn liên kết NST X (gen F8)",
+        "Tư vấn sàng lọc người mang gen cho mẹ/chị em gái khi có kế hoạch sinh con"
+      ]
+    ],
+    "takeaway": "[Chuẩn BA Hậu phẫu & Lâu dài] Chẩn đoán có Hiện trạng; Không chép lại CLS cũ; Tháo nẹp sau 1–1,5 năm vẫn bù FVIII như mổ lớn."
+  }
+];
+
+let currentTopic = "ALL";
+const STORAGE_KEY = "hmu_s33_ctch_yhtt_quiz_v3_45q";
+let userAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers));
+}
+
+function getTopicTitle(t) {
+  const map = {
+    "ANAT": "Giải Phẫu & Atlas",
+    "PROTO": "Phác Đồ & Review A6",
+    "MINI": "Case Mini-CEX Hôm Nay",
+    "HAUPHAU": "Hậu Phẫu & Thầy Quý (Bản Mở Rộng)"
+  };
+  return map[t] || t;
+}
+
+function renderQuestions() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  const list = currentTopic === "ALL" ? QUESTIONS : QUESTIONS.filter(q => q.topic === currentTopic);
+  const keys = ["A", "B", "C", "D"];
+
+  list.forEach(q => {
+    const selected = userAnswers[q.id];
+    const isAnswered = selected !== undefined;
+
+    const card = document.createElement("article");
+    card.className = "q-card";
+
+    let diagramHtml = "";
+    if (q.diagram && DIAGRAMS[q.diagram]) {
+      diagramHtml = `
+        <div class="diagram-box">
+          ${DIAGRAMS[q.diagram]}
+          <div class="diagram-cap">Hình minh họa giải phẫu định hướng (trả lời câu hỏi dựa trên các mốc đánh số trên hình)</div>
+        </div>`;
+    }
+
+    let optsHtml = "";
+    q.options.forEach((opt, idx) => {
+      let cls = "opt-btn";
+      if (isAnswered) {
+        if (idx === selected && idx === q.ans) cls += " selected-correct";
+        else if (idx === selected && idx !== q.ans) cls += " selected-wrong";
+        else if (idx === q.ans) cls += " reveal-correct";
+      }
+      optsHtml += `
+        <button class="${cls}" onclick="onSelectAnswer(${q.id}, ${idx})">
+          <span class="opt-key">${keys[idx]}.</span>
+          <span>${opt}</span>
+        </button>`;
+    });
+
+    const distractorHtml = q.distractors.map(d => `<div class="distractor-item">• ${d}</div>`).join("");
+    const whatIfRows = q.whatIf.map(row => `
+      <tr>
+        <td>${row[0]}</td>
+        <td><strong>${row[1]}</strong></td>
+        <td>${row[2]}</td>
+      </tr>`).join("");
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Câu ${q.id} — ${getTopicTitle(q.topic)}</span>
+        <span class="q-tag">${q.tag}</span>
+      </div>
+      ${diagramHtml}
+      <div class="q-stem">
+        <div>${q.stem}</div>
+        <div class="q-lead">${q.lead}</div>
+      </div>
+      <div class="options-list">${optsHtml}</div>
+      <div class="exp-box ${isAnswered ? "show" : ""}">
+        <div class="exp-section">
+          <span class="exp-label">1. Cơ Chế Bệnh Sinh &amp; Minh Chứng</span>
+          <div class="exp-body">${q.rationale}</div>
+        </div>
+        <div class="exp-section">
+          <span class="exp-label">2. Phân Tích Phương Án Nhiễu</span>
+          <div class="exp-body">${distractorHtml}</div>
+        </div>
+        <div class="exp-section">
+          <span class="exp-label">3. Ma Trận Biến Thể Đề Thi</span>
+          <div class="table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th style="width: 36%;">Dữ kiện thay đổi</th>
+                  <th style="width: 34%;">Hướng xử trí mới</th>
+                  <th style="width: 30%;">Cơ chế khác biệt</th>
+                </tr>
+              </thead>
+              <tbody>${whatIfRows}</tbody>
+            </table>
+          </div>
+        </div>
+        <div class="takeaway-bar">${q.takeaway}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function onSelectAnswer(qId, idx) {
+  userAnswers[qId] = idx;
+  saveState();
+  renderQuestions();
+  if (document.getElementById("error-drawer").classList.contains("show")) {
+    syncErrorContent();
+  }
+}
+
+function updateProgress() {
+  const total = QUESTIONS.length;
+  const answeredIds = Object.keys(userAnswers);
+  const doneCount = answeredIds.length;
+  let correctCount = 0;
+
+  answeredIds.forEach(id => {
+    const q = QUESTIONS.find(x => x.id === Number(id));
+    if (q && userAnswers[id] === q.ans) correctCount++;
+  });
+
+  const rate = doneCount === 0 ? 0 : Math.round((correctCount / doneCount) * 100);
+  document.getElementById("stat-progress").innerText = `${doneCount}/${total}`;
+  document.getElementById("stat-rate").innerText = `${rate}% (${correctCount} đúng)`;
+  document.getElementById("meter-fill").style.width = `${Math.round((doneCount / total) * 100)}%`;
+}
+
+document.getElementById("filter-container").addEventListener("click", (e) => {
+  if (!e.target.classList.contains("btn-tab")) return;
+  document.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  currentTopic = e.target.getAttribute("data-topic");
+  renderQuestions();
+});
+
+function resetAll() {
+  if (!confirm("Bạn có chắc chắn muốn xóa tiến độ làm lại từ đầu?")) return;
+  userAnswers = {};
+  saveState();
+  document.getElementById("error-drawer").classList.remove("show");
+  renderQuestions();
+}
+
+function toggleErrorDrawer() {
+  const drawer = document.getElementById("error-drawer");
+  drawer.classList.toggle("show");
+  if (drawer.classList.contains("show")) {
+    syncErrorContent();
+    drawer.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function syncErrorContent() {
+  const wrongList = QUESTIONS.filter(q => userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.ans);
+  const keys = ["A", "B", "C", "D"];
+  if (wrongList.length === 0) {
+    document.getElementById("error-content").value = "Hiện tại chưa có câu nào làm sai.";
+    return;
+  }
+  let md = `### Error Log — CTCH & Y Học Thể Thao S3.3 (30 Câu)\n\n`;
+  wrongList.forEach(q => {
+    const chosen = keys[userAnswers[q.id]];
+    const right = keys[q.ans];
+    md += `- **Câu ${q.id} [${getTopicTitle(q.topic)} - ${q.tag}]:** Chọn nhầm ${chosen} | Đáp án đúng ${right}\n`;
+    md += `  - Quy tắc: ${q.takeaway}\n`;
+  });
+  document.getElementById("error-content").value = md;
+}
+
+function copyErrorContent() {
+  const area = document.getElementById("error-content");
+  area.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(area.value).then(() => alert("Đã copy Error Log!"));
+  } else {
+    document.execCommand("copy");
+    alert("Đã copy Error Log!");
+  }
+}
+
+renderQuestions();
+</script>
+</body>
+</html>

@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HMU S3.3 — Ngân Hàng 45 Câu CTCH &amp; Y Học Thể Thao (Giải Phẫu, A6 &amp; Mini-CEX)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --brand: #0f766e;
+      --brand-light: #f0fdfa;
+      --border: #e2e8f0;
+      --border-dark: #cbd5e1;
+      --correct: #166534;
+      --correct-bg: #f0fdf4;
+      --correct-border: #86efac;
+      --wrong: #991b1b;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #fca5a5;
+      --tag-bg: #f1f5f9;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid #1e293b;
+    }
+    .top-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-badge {
+      background: var(--brand);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .nav-stats {
+      display: flex;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .nav-stats b { color: #ffffff; }
+    .meter-bar {
+      height: 4px;
+      background: #1e293b;
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: #14b8a6;
+      transition: width 0.25s ease;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 12px 48px;
+    }
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .btn-tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-tab.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-action.primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .q-num {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--brand);
+    }
+    .q-tag {
+      font-size: 0.76rem;
+      background: var(--tag-bg);
+      color: var(--text-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .diagram-box {
+      margin: 10px 0 14px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .diagram-cap {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-style: italic;
+    }
+    .q-stem {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+    .q-lead {
+      font-weight: 700;
+      margin-top: 8px;
+      color: #0f172a;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      min-height: 48px;
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      border-radius: 9px;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      line-height: 1.45;
+    }
+    .opt-key {
+      font-weight: 700;
+      min-width: 22px;
+      color: var(--text-muted);
+    }
+    .opt-btn.selected-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+      font-weight: 600;
+    }
+    .opt-btn.selected-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+      font-weight: 600;
+    }
+    .opt-btn.reveal-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+    .exp-box {
+      margin-top: 16px;
+      border-top: 1px dashed var(--border-dark);
+      padding-top: 14px;
+      display: none;
+    }
+    .exp-box.show { display: block; }
+    .exp-section { margin-bottom: 14px; }
+    .exp-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--brand);
+      margin-bottom: 5px;
+    }
+    .exp-body {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+    .distractor-item {
+      margin-bottom: 5px;
+      font-size: 0.89rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .matrix-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .matrix-table th, .matrix-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .matrix-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .takeaway-bar {
+      background: var(--brand-light);
+      border-left: 4px solid var(--brand);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: #134e4a;
+    }
+    .error-drawer {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .error-drawer.show { display: block; }
+    .error-drawer textarea {
+      width: 100%;
+      min-height: 160px;
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <div class="nav-title">
+        <span class="nav-badge">HMU S3.3</span>
+        <span>Ngoại Nhi S3.3 — 10 Câu Thực Chiến (Lec08, 09, 16)</span>
+      </div>
+      <div class="nav-stats">
+        <span>Tiến độ: <b id="stat-progress">0/10</b></span>
+        <span>Chính xác: <b id="stat-rate">0%</b></span>
+      </div>
+    </div>
+    <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="filter-scroll" id="filter-container">
+        <button class="btn-tab active" data-topic="ALL">Tất cả (10)</button>
+        <button class="btn-tab" data-topic="LR">1. Lồng ruột &amp; Xoắn ruột (4)</button>
+        <button class="btn-tab" data-topic="TRSS">2. Tắc ruột sơ sinh &amp; TVB (3)</button>
+        <button class="btn-tab" data-topic="TLC">3. Gãy TLC XCT Gartland (3)</button>
+      </div>
+      <div class="action-row">
+        <button class="btn-action primary" onclick="toggleErrorDrawer()">Xuất Error Log Câu Sai</button>
+        <button class="btn-action" onclick="resetAll()">Làm Lại Từ Đầu</button>
+      </div>
+    </section>
+
+    <section class="error-drawer" id="error-drawer">
+      <strong>Sổ Ghi Chú Câu Sai (Copy dán vào Error_Log_S3.3_MCQ.md)</strong>
+      <textarea id="error-content" readonly></textarea>
+      <div class="action-row" style="margin-top: 8px;">
+        <button class="btn-action primary" onclick="copyErrorContent()">Copy Toàn Bộ</button>
+        <button class="btn-action" onclick="toggleErrorDrawer()">Đóng</button>
+      </div>
+    </section>
+
+    <section id="quiz-container"></section>
+  </main>
+
+<script>
+const DIAGRAMS = {};
+
+const QUESTIONS = [
+  {
+    "id": 1,
+    "topic": "LR",
+    "tag": "Lec08 — Dịch tễ & Tam chứng Lồng ruột cấp",
+    "stem": "Một trẻ nam 6 tháng tuổi, thể trạng bụ bẫm, đột ngột khóc thét từng cơn, co chân lên bụng, kèm nôn sữa 3 lần. Sau 8 giờ trẻ đi ngoài phân có lẫn nhầy máu đỏ.",
+    "lead": "Triệu chứng thực thể đặc trưng nhất khi sờ khám bụng ở trẻ này là gì?",
+    "options": [
+      "Sờ thấy khối lồng hình quả chuối di động ở hạ sườn phải kèm dấu hiệu hố chậu phải rỗng",
+      "Co cứng thành bụng toàn thể và mất vùng đục trước gan",
+      "Khối phồng ấn xẹp vùng rốn tăng khi trẻ khóc",
+      "Bụng chướng căng toàn bộ, gõ vang trống vùng thượng vị"
+    ],
+    "ans": 0,
+    "rationale": "Tam chứng cổ điển lồng ruột cấp (khóc thét từng cơn, nôn, ỉa nhầy máu) thường đi kèm sờ thấy khối lồng (hình quả chuối ở HSP/thượng vị) và dấu hiệu Dance (hố chậu phải rỗng do manh tràng đã chui lên trên).",
+    "distractors": [
+      "Phương án nhiễu: Co cứng toàn thể và mất vùng đục trước gan là dấu hiệu thủng tạng rỗng.",
+      "Phương án nhiễu: Chướng căng gõ vang là biểu hiện muộn hoặc tắc ruột thấp.",
+      "Phương án nhiễu: Mô tả thoát vị rốn."
+    ],
+    "whatIf": [
+      [
+        "Trẻ lồng ruột đến muộn giờ thứ 30, bụng trướng căng, sốt, mạch 170 l/p",
+        "Đã có biến chứng viêm phúc mạc / hoại tử ruột",
+        "Chống chỉ định tháo lồng bằng hơi, mổ cấp cứu ngay"
+      ],
+      [
+        "Thăm trực tràng ở trẻ nghi lồng ruột",
+        "Có máu nhầy theo găng",
+        "Khẳng định niêm mạc ruột đã xuất huyết do chèn ép mạc treo"
+      ]
+    ],
+    "takeaway": "[Lec08] Trẻ bụ 4–9 tháng khóc cơn + nôn + ỉa nhầy máu + sờ khối lồng HSP, HCP rỗng = Lồng ruột cấp."
+  },
+  {
+    "id": 2,
+    "topic": "LR",
+    "tag": "Lec08 — Siêu âm & Chỉ định tháo lồng bằng hơi",
+    "stem": "Trẻ 7 tháng tuổi nghi lồng ruột cấp giờ thứ 6, tỉnh táo, không sốt, bụng mềm, sờ thấy khối ở hạ sườn phải.",
+    "lead": "Phương tiện chẩn đoán hình ảnh đầu tay và hướng điều trị ưu tiên cho trẻ này là gì?",
+    "options": [
+      "Theo dõi tại nhà và cho uống thuốc giảm co thắt",
+      "Siêu âm ổ bụng tìm hình bia bắn/vòng đồng tâm, sau đó tháo lồng bằng bơm hơi áp lực kiểm soát",
+      "Nội soi đại tràng gây mê toàn thân để kéo khối lồng",
+      "Chụp CT ổ bụng có cản quang, sau đó mổ mở tháo lồng ngay"
+    ],
+    "ans": 1,
+    "rationale": "Siêu âm bụng là thăm dò đầu tay với độ nhạy gần 100%, thấy hình bia bắn (mặt cắt ngang) và bánh kẹp (mặt cắt dọc). Khi trẻ đến sớm, chưa có dấu hiệu viêm phúc mạc hay thủng ruột, tháo lồng bằng hơi (80–120 mmHg) là phương pháp ưu tiên.",
+    "distractors": [
+      "Phương án nhiễu: Không cần CT ở ca điển hình và không mổ ngay nếu còn chỉ định tháo lồng bảo tồn.",
+      "Phương án nhiễu: Không nội soi đại tràng để tháo lồng cấp ở trẻ nhỏ.",
+      "Phương án nhiễu: Chậm trễ gây hoại tử ruột."
+    ],
+    "whatIf": [
+      [
+        "Áp lực bơm hơi tháo lồng tối đa an toàn ở trẻ nhũ nhi",
+        "80 – 120 mmHg (tối đa 3 lần, mỗi lần 3 phút)",
+        "Nếu vượt quá dễ gây vỡ ruột"
+      ],
+      [
+        "Dấu hiệu lâm sàng và CĐHA chứng tỏ tháo lồng thành công",
+        "Khối lồng biến mất, hơi tràn đều vào ruột non, trẻ hết khóc ngủ yên",
+        "Theo dõi 24h phòng tái phát"
+      ]
+    ],
+    "takeaway": "[Lec08] Siêu âm thấy hình bia bắn → Tháo lồng bằng hơi (80–120 mmHg) nếu chưa VPM/thủng."
+  },
+  {
+    "id": 3,
+    "topic": "LR",
+    "tag": "Lec08 — Chống chỉ định tháo lồng không mổ",
+    "stem": "Một trẻ 8 tháng tuổi vào viện vì lồng ruột giờ thứ 36, vẻ mặt nhiễm độc, môi khô, mạch 165 lần/phút, bụng chướng căng có phản ứng thành bụng.",
+    "lead": "Chống chỉ định tuyệt đối của phương pháp tháo lồng bằng bơm hơi trong tình huống này dựa trên yếu tố nào?",
+    "options": [
+      "Khối lồng nằm ở vùng hạ sườn phải",
+      "Trẻ trên 6 tháng tuổi",
+      "Có dấu hiệu viêm phúc mạc, sốc nhiễm độc hoặc nghi thủng ruột",
+      "Trẻ có nôn dịch dạ dày"
+    ],
+    "ans": 2,
+    "rationale": "Khi đã có dấu hiệu viêm phúc mạc (phản ứng thành bụng, co cứng), sốc nhiễm độc hoặc liềm hơi dưới hoành trên X-quang, đoạn ruột lồng đã hoại tử/thủng → bơm hơi sẽ làm vỡ toác ruột và đẩy phân vào ổ bụng.",
+    "distractors": [
+      "Phương án nhiễu: Không phải chống chỉ định của tháo lồng bằng hơi."
+    ],
+    "whatIf": [
+      [
+        "Trong mổ cấp cứu lồng ruột đã hoại tử",
+        "Không cố tháo lồng bằng tay nếu đoạn ruột đã tím đen hoại tử",
+        "Cắt đoạn ruột hoại tử + nối ruột hoặc làm HMNT"
+      ],
+      [
+        "Lồng ruột ở trẻ lớn (> 2–3 tuổi) tái phát nhiều lần",
+        "Nghi ngờ có điểm dẫn đầu thực thể (Meckel, polyp, lymphoma)",
+        "Cần tìm nguyên nhân thực thể"
+      ]
+    ],
+    "takeaway": "[Lec08] Viêm phúc mạc / sốc / liềm hơi = Chống chỉ định tuyệt đối tháo lồng bằng hơi → Mổ cấp cứu."
+  },
+  {
+    "id": 4,
+    "topic": "TRSS",
+    "tag": "Lec09 — Teo tá tràng & Dấu hiệu bóng đôi",
+    "stem": "Trẻ sơ sinh 1 ngày tuổi (tiền sử đa ối, hội chứng Down) nôn dịch màu xanh vàng liên tục ngay sau sinh, bụng trên hơi đầy nhưng bụng dưới xẹp.",
+    "lead": "Hình ảnh điển hình nhất trên phim X-quang bụng đứng không chuẩn bị của bệnh nhi này là gì?",
+    "options": [
+      "Hình ảnh vôi hóa rải rác trong phúc mạc",
+      "Nhiều mức nước hơi trải khắp ổ bụng",
+      "Liềm hơi dưới cơ hoành hai bên",
+      "Hình ảnh hai mức nước hơi lớn và không có hơi ở ruột dưới"
+    ],
+    "ans": 3,
+    "rationale": "Teo tá tràng bẩm sinh (hay gặp kèm hội chứng Down và tiền sử đa ối) gây tắc ở vị trí bóng Vater: nôn dịch mật sớm, bụng dưới xẹp, X-quang có 2 bóng hơi lớn (1 bóng của dạ dày, 1 bóng của tá tràng D1-D2 giãn) và mất hơi hoàn toàn ở ruột phía dưới.",
+    "distractors": [
+      "Phương án nhiễu: Nhiều mức nước hơi khắp bụng gặp trong teo hồi tràng hoặc tắc ruột thấp.",
+      "Phương án nhiễu: Liềm hơi là thủng tạng rỗng.",
+      "Phương án nhiễu: Vôi hóa phúc mạc gợi ý viêm phúc mạc phân su từ trong bào thai."
+    ],
+    "whatIf": [
+      [
+        "Phẫu thuật điều trị teo tá tràng kinh điển",
+        "Nối tá - tá tràng kiểu hình thoi (Kimura)",
+        "Đặt sonde dạ dày giảm áp và bù điện giải trước mổ"
+      ],
+      [
+        "Nếu X-quang có bóng đôi nhưng VẪN CÒN ÍT HƠI ở ruột dưới",
+        "Cẩn thận Hẹp tá tràng hoặc Xoắn ruột giữa (Malrotation / Dây chằng Ladd)",
+        "Xoắn ruột giữa là tối khẩn cấp, phải mổ ngay tránh hoại tử toàn bộ ruột non"
+      ]
+    ],
+    "takeaway": "[Lec09] Sơ sinh Down + đa ối + nôn dịch mật + bóng đôi X-quang = Teo tá tràng."
+  },
+  {
+    "id": 5,
+    "topic": "TRSS",
+    "tag": "Lec09 — Bệnh Hirschsprung (Phình đại tràng bẩm sinh)",
+    "stem": "Trẻ sơ sinh nam 3 ngày tuổi được đưa đi khám vì chưa đi ngoài phân su sau sinh (quá 48 giờ), bụng chướng căng, bú kém, nôn dịch xanh.",
+    "lead": "Dấu hiệu thăm khám trực tràng nào đặc trưng gợi ý bệnh Hirschsprung (phình đại tràng bẩm sinh)?",
+    "options": [
+      "Đoạn trực tràng hẹp ôm khít ngón tay, khi rút ngón tay ra có dấu hiệu 'tháo cống'",
+      "Thăm trực tràng thấy bóng trực tràng giãn rộng chứa đầy phân cứng",
+      "Có máu tươi theo găng kèm búi lồng sa ra hậu môn",
+      "Không có lỗ hậu môn"
+    ],
+    "ans": 0,
+    "rationale": "Trong bệnh Hirschsprung, đoạn trực tràng – đại tràng sigma bị vô hạch thần kinh (aganglionosis) nên co thắt hẹp; khi thăm trực tràng bằng ngón út nhẹ nhàng sẽ vượt qua đoạn hẹp và giải phóng lượng phân su + hơi ứ đọng phía trên phụt mạnh ra ('dấu hiệu tháo cống').",
+    "distractors": [
+      "Phương án nhiễu: Bóng trực tràng giãn chứa phân gặp trong táo bón chức năng.",
+      "Phương án nhiễu: Máu nhầy theo găng gặp trong lồng ruột cấp.",
+      "Phương án nhiễu: Không có lỗ hậu môn là dị tật hậu môn trực tràng."
+    ],
+    "whatIf": [
+      [
+        "Tiêu chuẩn vàng chẩn đoán xác định Hirschsprung",
+        "Sinh thiết thành trực tràng thấy không có tế bào hạch thần kinh ở đám rối Meissner và Auerbach",
+        "Chụp đại tràng cản quang thấy đoạn chuyển tiếp hình phễu"
+      ],
+      [
+        "Biến chứng nguy hiểm gây tử vong cao nhất ở trẻ Hirschsprung",
+        "Viêm ruột hoại tử (HAEC — Hirschsprung-associated enterocolitis)",
+        "Sốt cao, bụng chướng đột ngột, tiêu chảy phân thối khắm"
+      ]
+    ],
+    "takeaway": "[Lec09] Chậm phân su > 24–48h + dấu hiệu tháo cống = Hirschsprung; chẩn đoán xác định bằng sinh thiết vô hạch."
+  },
+  {
+    "id": 6,
+    "topic": "TRSS",
+    "tag": "Lec09 — Thoát vị bẹn nghẹt ở trẻ em",
+    "stem": "Bé trai 10 tháng tuổi có khối phồng vùng bẹn bìu phải từ nhỏ, nay khối sưng to căng cứng, trẻ khóc thét không dỗ được, nôn 2 lần, khối không đẩy lên được đã 4 giờ.",
+    "lead": "Cơ chế bệnh sinh và hướng xử trí ban đầu cho trẻ này là gì?",
+    "options": [
+      "Do yếu cân thành bụng bẩm sinh; đặt mảnh lưới nhân tạo cấp cứu",
+      "Do còn ống phúc tinh mạc bẩm sinh; nếu đến sớm < 6 giờ chưa có dấu hiệu hoại tử có thể an thần giảm đau đẩy nhẹ, sau đó hẹn mổ thắt ống phúc tinh mạc",
+      "Chờ đến 5 tuổi tự khỏi không cần phẫu thuật",
+      "Chọc hút dịch khối phồng vùng bẹn bằng kim nhỏ"
+    ],
+    "ans": 1,
+    "rationale": "Thoát vị bẹn trẻ em bản chất là do còn ống phúc tinh mạc (không phải yếu thành bụng như người lớn nên KHÔNG đặt mảnh lưới). Nếu nghẹt mới < 6h, da bìu chưa đỏ nề hoại tử có thể an thần đẩy nhẹ; nếu thất bại hoặc đến muộn phải mổ cấp cứu giải phóng quai ruột/tinh hoàn và thắt cao ống phúc tinh mạc.",
+    "distractors": [
+      "Phương án nhiễu: Không đặt lưới nhân tạo cho trẻ em.",
+      "Phương án nhiễu: Thoát vị bẹn trẻ em không tự khỏi và rất dễ nghẹt (khác thoát vị rốn có thể tự đóng).",
+      "Phương án nhiễu: Chọc hút có thể làm thủng quai ruột nghẹt."
+    ],
+    "whatIf": [
+      [
+        "Bé gái bị thoát vị bẹn nghẹt",
+        "Tạng thoát vị rất hay gặp là BUỒNG TRỨNG",
+        "Cần siêu âm kiểm tra tưới máu buồng trứng và xử trí sớm tránh xoắn hoại tử"
+      ],
+      [
+        "Phân biệt thoát vị bẹn với tràn dịch màng tinh hoàn",
+        "Tràn dịch màng tinh hoàn soi đèn pin sáng thấu quang, không đẩy lên được, không đau cấp",
+        "Thoát vị bẹn nghẹt đau căng, không thấu quang"
+      ]
+    ],
+    "takeaway": "[Thoát vị bẹn trẻ em] Còn ống phúc tinh mạc → Phẫu thuật thắt cao ống phúc tinh mạc (không đặt lưới)."
+  },
+  {
+    "id": 7,
+    "topic": "TLC",
+    "tag": "Lec16 — Gãy trên lồi cầu xương cánh tay: Phân độ Gartland",
+    "stem": "Bé trai 7 tuổi ngã chống tay trong tư thế duỗi khuỷu, khuỷu tay sưng nề biến dạng rõ. Trên phim X-quang thẳng nghiêng thấy gãy trên lồi cầu xương cánh tay duỗi, hai đầu gãy di lệch hoàn toàn ra sau nhưng vỏ xương phía sau còn tiếp xúc nhẹ (không còn bản lề hoàn toàn hay đã tách rời).",
+    "lead": "Theo phân loại Gartland cải tiến, gãy di lệch hoàn toàn mất tiếp xúc hai vỏ xương được xếp vào độ mấy?",
+    "options": [
+      "Gartland độ II",
+      "Gartland độ I",
+      "Gartland độ III",
+      "Gartland độ IV"
+    ],
+    "ans": 2,
+    "rationale": "Phân loại Gartland: Độ I (không di lệch), Độ II (di lệch có bản lề vỏ xương sau còn nguyên vẹn), Độ III (di lệch hoàn toàn không còn tiếp xúc vỏ xương), Độ IV (mất vững đa hướng hoàn toàn kể cả khi gấp duỗi trong mổ).",
+    "distractors": [
+      "Phương án nhiễu: Độ I không di lệch (chỉ thấy dấu hiệu mỡ đệm sau — fat pad sign).",
+      "Phương án nhiễu: Độ II còn bản lề vỏ xương sau.",
+      "Phương án nhiễu: Độ IV đánh giá mất vững đa hướng trên bàn mổ dưới C-arm."
+    ],
+    "whatIf": [
+      [
+        "Chiều di lệch phổ biến nhất (> 95%) của gãy trên lồi cầu XCT trẻ em",
+        "Thể duỗi (đoạn xa di lệch ra sau và lên trên)",
+        "Do cơ chế ngã chống tay duỗi khuỷu"
+      ],
+      [
+        "Điều trị chuẩn cho Gartland độ II–III",
+        "Nắn kín dưới C-arm và xuyên 2–3 đinh Kirschner qua da (từ lồi cầu ngoài)",
+        "Tránh bó bột gấp khuỷu quá mức gây chèn ép mạch cánh tay"
+      ]
+    ],
+    "takeaway": "[Lec16] Gartland I (không di lệch) → II (còn bản lề sau) → III (di lệch hoàn toàn) → Xuyên kim K dưới C-arm."
+  },
+  {
+    "id": 8,
+    "topic": "TLC",
+    "tag": "Lec16 — Tổn thương thần kinh hay gặp nhất trong gãy TLC XCT",
+    "stem": "Khi khám một trẻ 6 tuổi bị gãy trên lồi cầu xương cánh tay thể duỗi (Gartland III), đoạn gần di lệch ra trước trong.",
+    "lead": "Nhánh thần kinh nào dễ bị tổn thương NHẤT trong gãy trên lồi cầu xương cánh tay thể duỗi và cách khám kiểm tra nhanh là gì?",
+    "options": [
+      "Thần kinh nách — khám cảm giác vùng cơ delta",
+      "Thần kinh trụ — khám bằng cách bảo trẻ dạng khép các ngón tay",
+      "Thần kinh cơ bì — khám gấp khuỷu",
+      "Nhánh gian cốt trước của thần kinh giữa — khám bằng cách bảo trẻ làm động tác dấu hiệu 'OK'"
+    ],
+    "ans": 3,
+    "rationale": "Trong thể duỗi (chiếm > 95%), đoạn gãy gần chọc ra trước làm căng/đụng dập nhánh thần kinh gian cốt trước (AIN — nhánh vận động của TK giữa), gây liệt cơ gấp dài ngón cái và gấp sâu ngón trỏ nên trẻ không làm được dấu hiệu 'OK' tròn (mất gấp đốt xa ngón 1-2).",
+    "distractors": [
+      "Phương án nhiễu: Thần kinh trụ hay bị tổn thương trong thể gấp hoặc do kim Kirschner xuyên phía trong.",
+      "Phương án nhiễu: Thần kinh nách hay tổn thương trong trật khớp vai.",
+      "Phương án nhiễu: Thần kinh cơ bì ít tổn thương ở vùng khuỷu."
+    ],
+    "whatIf": [
+      [
+        "Nếu sau nắn kín xương cánh tay phát hiện liệt thần kinh mới xuất hiện",
+        "Kiểm tra có kẹt thần kinh vào ổ gãy hoặc chèn ép mạch không",
+        "Đa số tổn thương TK trước mổ là đụng dập (neurapraxia) tự hồi phục trong 2–3 tháng"
+      ],
+      [
+        "Khám nhanh bộ 3 thần kinh vùng bàn tay ở trẻ em ('Kéo - Búa - Bao' / OK)",
+        "Quay (duỗi ngón/cổ tay) — Giữa/AIN (dấu OK) — Trụ (dạng ngón)",
+        "Giúp trẻ 5–8 tuổi hợp tác khám cực nhanh"
+      ]
+    ],
+    "takeaway": "[Lec16] Thể duỗi hay tổn thương nhất: Thần kinh gian cốt trước (AIN - TK giữa) → Mất dấu hiệu 'OK'."
+  },
+  {
+    "id": 9,
+    "topic": "TLC",
+    "tag": "Lec16 — Hội chứng chèn ép khoang & Co rút Volkmann",
+    "stem": "Một trẻ 8 tuổi bó bột cánh cẳng bàn tay tư thế gấp khuỷu 110° sau gãy trên lồi cầu xương cánh tay. Sau 6 giờ, trẻ quấy khóc dữ dội, kêu đau tăng liên tục không đáp ứng thuốc giảm đau, các ngón tay sưng tím, đau chói khi duỗi thụ động các ngón.",
+    "lead": "Hành động xử trí cấp cứu ĐẦU TIÊN ngay tại buồng bệnh là gì?",
+    "options": [
+      "Rạch dọc mở rộng hoàn toàn bột và lớp băng lót sát da ngay lập tức, đưa khuỷu về tư thế duỗi nhẹ và kiểm tra mạch quay – SpO2 ngọn chi",
+      "Chườm đá trực tiếp lên mặt ngoài bột",
+      "Đưa trẻ đi chụp MRI khớp khuỷu",
+      "Tiêm thêm một liều thuốc giảm đau mạnh và chờ đến sáng hôm sau"
+    ],
+    "ans": 0,
+    "rationale": "Trẻ đang có dấu hiệu hội chứng chèn ép khoang cẳng tay (đau dữ dội, đau khi duỗi thụ động các ngón) do bó bột gấp khuỷu quá chặt chèn ép động mạch cánh tay. Phải rạch dọc toàn bộ bột + lớp lót bông ngay lập tức, duỗi nhẹ khuỷu; nếu không cải thiện phải mổ giải áp khoang + thám sát mạch tránh di chứng co rút thiếu máu Volkmann.",
+    "distractors": [
+      "Phương án nhiễu: Làm chậm trễ thời gian vàng, dẫn đến hoại tử cơ cẳng tay gây bàn tay co rút Volkmann tàn phế vĩnh viễn."
+    ],
+    "whatIf": [
+      [
+        "Trường hợp bàn tay hồng ấm (mạch quay mất) sau nắn — Pink pulseless hand",
+        "Nếu hồng ấm, Refill < 2s và không đau chèn ép khoang → theo dõi cực sát",
+        "Nếu bàn tay trắng lạnh hoặc đau tăng → mổ thám sát động mạch cánh tay ngay"
+      ],
+      [
+        "Bản chất của hội chứng Volkmann",
+        "Hoại tử và xơ hóa co rút các cơ gấp cẳng tay do thiếu máu khoang không được giải áp",
+        "Để lại bàn tay vuốt trụ/gấp cổ tay vĩnh viễn"
+      ]
+    ],
+    "takeaway": "[Lec16] Đau tăng sau bó bột + đau khi duỗi thụ động ngón = Chèn ép khoang → Cắt dọc mở bột ngay, tránh Volkmann!"
+  },
+  {
+    "id": 10,
+    "topic": "LR",
+    "tag": "Tổng hợp Ngoại Nhi — Xoắn ruột giữa (Malrotation) ở trẻ sơ sinh",
+    "stem": "Trẻ sơ sinh 4 ngày tuổi đột ngột nôn dịch xanh rêu dữ dội, bụng lúc đầu không chướng nhiều nhưng trẻ nhanh chóng li bì, da nổi vân tím, đi ngoài phân có máu.",
+    "lead": "Chẩn đoán tối khẩn cấp nào phải đặt ra đầu tiên ở trẻ sơ sinh đột ngột nôn dịch mật kèm sốc?",
+    "options": [
+      "Lồng ruột mạn tính",
+      "Ruột quay bất toàn kèm xoắn ruột giữa",
+      "Trào ngược dạ dày thực quản sinh lý",
+      "Hẹp phì đại môn vị"
+    ],
+    "ans": 1,
+    "rationale": "Trẻ sơ sinh đang khỏe mạnh đột ngột nôn dịch mật và nhanh chóng vào sốc/đi ngoài máu là cấp cứu tối khẩn cấp của Xoắn ruột giữa trên nền ruột quay bất toàn (dây chằng Ladd). Mổ tháo xoắn chậm vài giờ sẽ làm hoại tử toàn bộ ruột non dẫn đến hội chứng ruột ngắn hoặc tử vong.",
+    "distractors": [
+      "Phương án nhiễu: Trào ngược sinh lý không gây nôn dịch mật và sốc.",
+      "Phương án nhiễu: Hẹp phì đại môn vị gặp ở tuần 2–6 sau sinh và nôn SỮA VÓN KHÔNG CÓ DỊCH MẬT (vì tắc trên bóng Vater).",
+      "Phương án nhiễu: Không phù hợp bệnh cảnh sơ sinh cấp tính."
+    ],
+    "whatIf": [
+      [
+        "Phân biệt Hẹp phì đại môn vị với Tắc tá tràng",
+        "Hẹp phì đại môn vị: tuần 2–6, nôn vọt sữa cũ KHÔNG có mật, sờ thấy 'u cơ môn vị' hình quả ô-liu",
+        "Tắc tá tràng: giờ đầu sau sinh, nôn dịch mật, bóng đôi XQ"
+      ],
+      [
+        "Tư thế xoay trong phẫu thuật Ladd điều trị xoắn ruột giữa",
+        "Tháo xoắn ngược chiều kim đồng hồ, cắt dây chằng Ladd, cắt ruột thừa dự phòng",
+        "Đặt ruột non bên phải và đại tràng bên trái"
+      ]
+    ],
+    "takeaway": "[Ngoại Nhi] Nôn dịch mật + sốc ở sơ sinh = Xoắn ruột giữa tối khẩn; Hẹp môn vị = tuần 2-6, nôn KHÔNG dịch mật."
+  }
+];
+
+let currentTopic = "ALL";
+const STORAGE_KEY = "hmu_s33_ngoai_nhi_quiz_v1_10q";
+let userAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers));
+}
+
+function getTopicTitle(t) {
+  const map = {
+    "LR": "Lồng ruột & Xoắn ruột",
+    "TRSS": "Tắc ruột sơ sinh & TVB",
+    "TLC": "Gãy TLC XCT Gartland"
+  };
+  return map[t] || t;
+}
+
+function renderQuestions() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  const list = currentTopic === "ALL" ? QUESTIONS : QUESTIONS.filter(q => q.topic === currentTopic);
+  const keys = ["A", "B", "C", "D"];
+
+  list.forEach(q => {
+    const selected = userAnswers[q.id];
+    const isAnswered = selected !== undefined;
+
+    const card = document.createElement("article");
+    card.className = "q-card";
+
+    let diagramHtml = "";
+    if (q.diagram && DIAGRAMS[q.diagram]) {
+      diagramHtml = `
+        <div class="diagram-box">
+          ${DIAGRAMS[q.diagram]}
+          <div class="diagram-cap">Hình minh họa giải phẫu định hướng (trả lời câu hỏi dựa trên các mốc đánh số trên hình)</div>
+        </div>`;
+    }
+
+    let optsHtml = "";
+    q.options.forEach((opt, idx) => {
+      let cls = "opt-btn";
+      if (isAnswered) {
+        if (idx === selected && idx === q.ans) cls += " selected-correct";
+        else if (idx === selected && idx !== q.ans) cls += " selected-wrong";
+        else if (idx === q.ans) cls += " reveal-correct";
+      }
+      optsHtml += `
+        <button class="${cls}" onclick="onSelectAnswer(${q.id}, ${idx})">
+          <span class="opt-key">${keys[idx]}.</span>
+          <span>${opt}</span>
+        </button>`;
+    });
+
+    const distractorHtml = q.distractors.map(d => `<div class="distractor-item">• ${d}</div>`).join("");
+    const whatIfRows = q.whatIf.map(row => `
+      <tr>
+        <td>${row[0]}</td>
+        <td><strong>${row[1]}</strong></td>
+        <td>${row[2]}</td>
+      </tr>`).join("");
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Câu ${q.id} — ${getTopicTitle(q.topic)}</span>
+        <span class="q-tag">${q.tag}</span>
+      </div>
+      ${diagramHtml}
+      <div class="q-stem">
+        <div>${q.stem}</div>
+        <div class="q-lead">${q.lead}</div>
+      </div>
+      <div class="options-list">${optsHtml}</div>
+      <div class="exp-box ${isAnswered ? "show" : ""}">
+        <div class="exp-section">
+          <span class="exp-label">1. Cơ Chế Bệnh Sinh &amp; Minh Chứng</span>
+          <div class="exp-body">${q.rationale}</div>
+        </div>
+        <div class="exp-section">
+          <span class="exp-label">2. Phân Tích Phương Án Nhiễu</span>
+          <div class="exp-body">${distractorHtml}</div>
+        </div>
+        <div class="exp-section">
+          <span class="exp-label">3. Ma Trận Biến Thể Đề Thi</span>
+          <div class="table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th style="width: 36%;">Dữ kiện thay đổi</th>
+                  <th style="width: 34%;">Hướng xử trí mới</th>
+                  <th style="width: 30%;">Cơ chế khác biệt</th>
+                </tr>
+              </thead>
+              <tbody>${whatIfRows}</tbody>
+            </table>
+          </div>
+        </div>
+        <div class="takeaway-bar">${q.takeaway}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function onSelectAnswer(qId, idx) {
+  userAnswers[qId] = idx;
+  saveState();
+  renderQuestions();
+  if (document.getElementById("error-drawer").classList.contains("show")) {
+    syncErrorContent();
+  }
+}
+
+function updateProgress() {
+  const total = QUESTIONS.length;
+  const answeredIds = Object.keys(userAnswers);
+  const doneCount = answeredIds.length;
+  let correctCount = 0;
+
+  answeredIds.forEach(id => {
+    const q = QUESTIONS.find(x => x.id === Number(id));
+    if (q && userAnswers[id] === q.ans) correctCount++;
+  });
+
+  const rate = doneCount === 0 ? 0 : Math.round((correctCount / doneCount) * 100);
+  document.getElementById("stat-progress").innerText = `${doneCount}/${total}`;
+  document.getElementById("stat-rate").innerText = `${rate}% (${correctCount} đúng)`;
+  document.getElementById("meter-fill").style.width = `${Math.round((doneCount / total) * 100)}%`;
+}
+
+document.getElementById("filter-container").addEventListener("click", (e) => {
+  if (!e.target.classList.contains("btn-tab")) return;
+  document.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  currentTopic = e.target.getAttribute("data-topic");
+  renderQuestions();
+});
+
+function resetAll() {
+  if (!confirm("Bạn có chắc chắn muốn xóa tiến độ làm lại từ đầu?")) return;
+  userAnswers = {};
+  saveState();
+  document.getElementById("error-drawer").classList.remove("show");
+  renderQuestions();
+}
+
+function toggleErrorDrawer() {
+  const drawer = document.getElementById("error-drawer");
+  drawer.classList.toggle("show");
+  if (drawer.classList.contains("show")) {
+    syncErrorContent();
+    drawer.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function syncErrorContent() {
+  const wrongList = QUESTIONS.filter(q => userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.ans);
+  const keys = ["A", "B", "C", "D"];
+  if (wrongList.length === 0) {
+    document.getElementById("error-content").value = "Hiện tại chưa có câu nào làm sai.";
+    return;
+  }
+  let md = `### Error Log — CTCH & Y Học Thể Thao S3.3 (30 Câu)\n\n`;
+  wrongList.forEach(q => {
+    const chosen = keys[userAnswers[q.id]];
+    const right = keys[q.ans];
+    md += `- **Câu ${q.id} [${getTopicTitle(q.topic)} - ${q.tag}]:** Chọn nhầm ${chosen} | Đáp án đúng ${right}\n`;
+    md += `  - Quy tắc: ${q.takeaway}\n`;
+  });
+  document.getElementById("error-content").value = md;
+}
+
+function copyErrorContent() {
+  const area = document.getElementById("error-content");
+  area.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(area.value).then(() => alert("Đã copy Error Log!"));
+  } else {
+    document.execCommand("copy");
+    alert("Đã copy Error Log!");
+  }
+}
+
+renderQuestions();
+</script>
+</body>
+</html>

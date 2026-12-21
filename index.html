@@ -1,32 +1,53 @@
 ﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HMU Clinical Quiz — Phạm Thế Lâm (23YK2)</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HMU Clinical Quiz Hub — Phạm Thế Lâm (23YK2)</title>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 20px; }
-  .wrap { max-width: 600px; margin: 0 auto; }
-  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 14px; }
-  h1 { font-size: 20px; margin: 0 0 6px; color: #1e3a8a; }
-  a.btn { display: block; text-align: center; background: #1d4ed8; color: #fff; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 10px; margin-top: 10px; }
-  .soon { background: #94a3b8; pointer-events: none; }
+  :root { --bg: #f8fafc; --surface: #ffffff; --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --brand: #0f766e; --brand-dark: #115e59; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; padding: 16px; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hero { background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%); color: #fff; border-radius: 14px; padding: 22px 18px; margin-bottom: 16px; }
+  .hero h1 { margin: 0 0 6px; font-size: 1.32rem; }
+  .hero p { margin: 0; font-size: 0.9rem; opacity: 0.92; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  .card h2 { margin: 0 0 4px; font-size: 1.05rem; color: var(--ink); }
+  .card p { margin: 0 0 12px; font-size: 0.86rem; color: var(--muted); }
+  .btn { display: block; text-align: center; text-decoration: none; font-weight: 700; font-size: 0.94rem; padding: 13px 14px; border-radius: 10px; background: var(--brand); color: #fff; }
+  .btn.soon { background: #cbd5e1; color: #475569; pointer-events: none; }
+  .meta { font-size: 0.76rem; font-weight: 700; color: var(--brand-dark); margin-bottom: 6px; display: inline-block; background: #f0fdfa; padding: 3px 8px; border-radius: 999px; }
+  .ftr { text-align: center; font-size: 0.78rem; color: #64748b; margin-top: 20px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="card">
+  <div class="hero">
     <h1>HMU Clinical Quiz Hub</h1>
-    <div>Hệ thống luyện thi trắc nghiệm Nhà A6 — Phạm Thế Lâm (23YK2)</div>
+    <p>Hệ thống luyện thi trắc nghiệm chuẩn Nhà A6 — Phạm Thế Lâm (23YK2). Giao diện chuẩn dùng chung cho mọi học phần lâm sàng.</p>
   </div>
+
   <div class="card">
-    <strong>S3.3 — Ngoại khoa 1</strong>
-    <a class="btn" href="./S3.3/index.html">Mở Kho Đề S3.3 (Ngoại 1)</a>
+    <span class="meta">v2.0 • 146 câu • 14 chùm ca bệnh</span>
+    <h2>S3.3 — Ngoại khoa 1</h2>
+    <p>Gom nguồn minh bạch từ Review K118–K120, YK4 BĐH, Review 2026 Phân hiệu &amp; 21 LEC / 9 CBA / 4 SKL. Đủ 2 chế độ: Học nhanh &amp; Thi thử Nhà A6 (70 câu / 60 phút).</p>
+    <a class="btn" href="./S3.3/index.html">Mở Ngân Hàng S3.3 (v2.0)</a>
   </div>
+
   <div class="card">
-    <strong>S3.4 — Sản Phụ khoa 1</strong>
+    <h2>S3.4 — Sản Phụ khoa 1</h2>
+    <p>Sẽ dựng trên cùng giao diện chuẩn v2.0 (Chế độ Học + Chế độ Thi + Chùm ca lâm sàng).</p>
     <a class="btn soon" href="#">Sắp cập nhật</a>
   </div>
+
+  <div class="card">
+    <h2>S3.5 — Nhi khoa 1</h2>
+    <p>Sẽ dựng trên cùng giao diện chuẩn v2.0.</p>
+    <a class="btn soon" href="#">Sắp cập nhật</a>
+  </div>
+
+  <div class="ftr">Tài liệu học tập cá nhân — Không chứa dữ liệu người bệnh</div>
 </div>
 </body>
 </html>

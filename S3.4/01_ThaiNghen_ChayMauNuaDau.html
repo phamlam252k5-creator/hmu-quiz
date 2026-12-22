@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S3.4 — Thai nghén & Chảy máu nửa đầu thai kỳ</title>
+  <style>
+    :root { --primary: #0f4c81; --bg: #f4f7fb; --card: #ffffff; --ok: #15803d; --err: #b91c1c; --muted: #64748b; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: #1e293b; margin: 0; padding: 14px; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .topbar a { text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+    .tab { padding: 10px; border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; font-weight: 600; font-size: 0.88rem; cursor: pointer; color: #334155; }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .qcard { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
+    .qtitle { font-weight: 700; margin-bottom: 10px; line-height: 1.45; }
+    .opt { display: block; width: 100%; text-align: left; padding: 11px 12px; margin-bottom: 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; cursor: pointer; font-size: 0.92rem; line-height: 1.4; }
+    .opt.correct { background: #dcfce7; border-color: var(--ok); color: #14532d; font-weight: 600; }
+    .opt.wrong { background: #fee2e2; border-color: var(--err); color: #7f1d1d; }
+    .exp { display: none; margin-top: 10px; padding: 12px; background: #f1f5f9; border-left: 4px solid var(--primary); border-radius: 6px; font-size: 0.88rem; line-height: 1.5; }
+    .exp.show { display: block; }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.88rem; }
+    .btn-sec { background: #e2e8f0; color: #1e293b; }
+    input[type="text"], select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; box-sizing: border-box; margin-bottom: 8px; }
+    .soe-ans { display: none; margin-top: 10px; padding: 12px; background: #fefce8; border-left: 4px solid #ca8a04; border-radius: 6px; font-size: 0.88rem; line-height: 1.5; }
+    .soe-ans.show { display: block; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="index.html">← Mục lục S3.4</a>
+    <span style="font-size:0.85rem;color:#64748b;font-weight:600;">Gói Q1 • Cụm 1 (Tuần 1–2)</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('mcq', this)">1. MCQ Nhà A1 (6 câu)</button>
+    <button class="tab" onclick="switchTab('fill', this)">2. Điền khuyết Ngưỡng (4 câu)</button>
+    <button class="tab" onclick="switchTab('match', this)">3. Phân tầng Cấp cứu (3 câu)</button>
+    <button class="tab" onclick="switchTab('soe', this)">4. Vấn đáp SOE 60s (3 ca)</button>
+  </div>
+
+  <div id="mcq" class="panel active"></div>
+  <div id="fill" class="panel"></div>
+  <div id="match" class="panel"></div>
+  <div id="soe" class="panel"></div>
+</div>
+
+<script>
+const mcqData = [
+  {
+    q: "1. Một thai phụ 24 tuần, trước mang thai khỏe mạnh, đi khám định kỳ có kết quả Creatinin huyết thanh 1,05 mg/dL (93 µmol/L) và Hemoglobin 10,8 g/dL. Nhận định nào sau đây phù hợp nhất về mặt sinh lý học thai kỳ?",
+    opts: [
+      "Chức năng thận bình thường nhưng thai phụ đang có tình trạng thiếu máu mức độ nhẹ.",
+      "Creatinin đang tăng bất thường so với thai kỳ và nồng độ Hemoglobin vẫn đạt chuẩn.",
+      "Cả Creatinin huyết thanh và nồng độ Hemoglobin đều nằm trong giới hạn sinh lý bình thường.",
+      "Cả hai chỉ số đều bất thường, cần chỉ định truyền sắt tĩnh mạch và lọc máu ngay."
+    ],
+    ans: 1,
+    exp: "<b>1. Cơ chế đúng:</b> Trong thai kỳ, mức lọc cầu thận (GFR) tăng ~50% làm Creatinin bình thường giảm xuống 0,4–0,8 mg/dL; mức 1,05 mg/dL là tăng bất thường cần tầm soát bệnh thận/tiền sản giật. Trong khi đó, do pha loãng máu sinh lý ở quý 2, ngưỡng thiếu máu là Hb &lt; 10,5 g/dL nên 10,8 g/dL vẫn đạt chuẩn.<br><b>2. Phương án sai:</b> A và C đánh giá nhầm ngưỡng Creatinin hoặc Hb; D xử trí quá mức không có chỉ định.<br><b>3. Nguồn:</b> Williams Obstetrics, 26th Ed. (Maternal Physiology); WHO Anaemia Guidelines."
+  },
+  {
+    q: "2. Sản phụ mang thai lần đầu, nhớ ngày đầu kỳ kinh cuối cách đây 12 tuần 0 ngày (chu kỳ đều 28 ngày). Siêu âm đo chiều dài đầu mông (CRL) cho kết quả tương ứng thai 10 tuần 5 ngày. Cách tính tuổi thai chuẩn xác nhất hiện nay là gì?",
+    opts: [
+      "Giữ nguyên tuổi thai 12 tuần 0 ngày theo công thức Naegele vì chu kỳ kinh nguyệt đều.",
+      "Lấy giá trị trung bình cộng giữa tuổi thai theo kỳ kinh cuối và siêu âm chiều dài đầu mông.",
+      "Hiệu chỉnh lại tuổi thai thành 10 tuần 5 ngày dựa theo kết quả siêu âm quý 1.",
+      "Chờ đến siêu âm hình thái quý 2 ở tuần 20–22 để chốt lại tuổi thai chính thức."
+    ],
+    ans: 2,
+    exp: "<b>1. Cơ chế đúng:</b> Từ 9 tuần đến 13 tuần 6 ngày, nếu tuổi thai theo KCC và CRL chênh lệch &ge; 7 ngày (ở đây chênh 9 ngày), bắt buộc hiệu chỉnh tuổi thai theo siêu âm CRL quý 1 vì sai số nhỏ nhất.<br><b>2. Phương án sai:</b> A bỏ qua sai số rụng trứng muộn; B không có cơ sở khuyến cáo; D siêu âm quý 2 sai số lớn hơn quý 1.<br><b>3. Nguồn:</b> ACOG Committee Opinion No. 700; ISUOG First-Trimester Ultrasound Guidelines."
+  },
+  {
+    q: "3. Bệnh nhân nữ 28 tuổi, trễ kinh 6 tuần, đau âm ỉ hố chậu phải và ra máu âm đạo ít màu sẫm. Huyết áp 115/70 mmHg, mạch 84 lần/phút. Siêu âm đầu dò âm đạo thấy buồng tử cung trống, khối cạnh phải tử cung kích thước 2,6 cm, chưa có tim thai, không dịch ổ bụng, beta-hCG 2.800 mIU/mL. Hướng xử trí ưu tiên là gì?",
+    opts: [
+      "Hẹn bệnh nhân về nhà theo dõi ngoại trú và xét nghiệm lại beta-hCG sau 48 giờ.",
+      "Chỉ định phẫu thuật nội soi cắt vòi tử cung phải cấp cứu ngay trong đêm.",
+      "Điều trị nội khoa bằng Methotrexate đơn liều 50 mg/m2 da tiêm bắp nếu đủ điều kiện.",
+      "Tiến hành hút buồng tử cung để tìm gai rau và loại trừ thai ngoài tử cung."
+    ],
+    ans: 2,
+    exp: "<b>1. Cơ chế đúng:</b> Bệnh nhân chửa ngoài tử cung chưa vỡ, huyết động ổn, khối &lt; 3,5 cm, chưa có tim thai, beta-hCG &lt; 5000 mIU/mL và không dịch ổ bụng &rarr; đủ tiêu chuẩn điều trị nội khoa bằng Methotrexate (MTX).<br><b>2. Phương án sai:</b> A trì hoãn nguy hiểm khi đã thấy khối cạnh tử cung; B chưa cần mổ ngay nếu không chống chỉ định MTX; D không cần thiết.<br><b>3. Nguồn:</b> ACOG Practice Bulletin No. 193 (Tubal Ectopic Pregnancy); Phác đồ BYT VN."
+  },
+  {
+    q: "4. Sau khi tiêm Methotrexate đơn liều điều trị chửa ngoài tử cung chưa vỡ vào ngày 1, bác sĩ cần đánh giá đáp ứng điều trị dựa trên tiêu chuẩn nào?",
+    opts: [
+      "Nồng độ beta-hCG ngày 7 phải giảm ít nhất 15% so với nồng độ ngày 4.",
+      "Nồng độ beta-hCG ngày 4 phải giảm ít nhất 50% so với nồng độ ngày 1.",
+      "Kích thước khối chửa trên siêu âm ngày 7 phải thu nhỏ ít nhất 50%.",
+      "Nồng độ beta-hCG phải trở về ngưỡng âm tính hoàn toàn sau 7 ngày."
+    ],
+    ans: 0,
+    exp: "<b>1. Cơ chế đúng:</b> Theo phác đồ MTX đơn liều, beta-hCG thường tăng nhẹ từ ngày 1 đến ngày 4 do tế bào nuôi hoại tử giải phóng hormone, sau đó yêu cầu ngày 7 phải giảm &ge; 15% so với ngày 4.<br><b>2. Phương án sai:</b> B nhầm mốc ngày 1–4; C kích thước khối chửa có thể không giảm ngay; D beta-hCG cần nhiều tuần mới âm tính.<br><b>3. Nguồn:</b> ACOG Practice Bulletin No. 193."
+  },
+  {
+    q: "5. Thai phụ trễ kinh 8 tuần, ra máu âm đạo ít, không đau bụng. Siêu âm đầu dò âm đạo ghi nhận một túi ối trong buồng tử cung có đường kính trung bình (MSD) là 20 mm, bên trong chưa thấy túi noãn hoàng và chưa thấy phôi thai. Thái độ xử trí đúng nhất là gì?",
+    opts: [
+      "Chẩn đoán chắc chắn thai lưu sớm và chỉ định hút buồng tử cung ngay.",
+      "Chẩn đoán trứng trống và kê đơn Misoprostol ngậm dưới lưỡi ngay tại phòng khám.",
+      "Chưa đủ tiêu chuẩn kết luận sảy thai, hẹn siêu âm kiểm tra lại sau 7–14 ngày.",
+      "Chỉ định tiêm ngay Methotrexate vì nghi ngờ thai phát triển bất thường."
+    ],
+    ans: 2,
+    exp: "<b>1. Cơ chế đúng:</b> Theo tiêu chuẩn ISUOG/ACOG, chỉ kết luận chắc chắn sảy thai sớm khi MSD &ge; 25 mm không có phôi hoặc CRL &ge; 7 mm không có tim thai. Ở mức MSD 20 mm, cần siêu âm lại sau 7–14 ngày để tránh phá nhầm thai bình thường.<br><b>2. Phương án sai:</b> A và B chẩn đoán sớm quá ngưỡng quy định; D dùng MTX sai chỉ định.<br><b>3. Nguồn:</b> ACOG Practice Bulletin No. 200 (Early Pregnancy Loss); ISUOG."
+  },
+  {
+    q: "6. Bệnh nhân sau hút chửa trứng toàn phần có kết quả giải phẫu bệnh lành tính. Theo khuyến cáo của FIGO, tiêu chuẩn nào sau đây xác định bệnh nhân đã tiến triển thành u nguyên bào nuôi (GTN) cần hóa trị?",
+    opts: [
+      "Nồng độ beta-hCG còn dương tính ở tuần thứ 4 sau khi hút buồng tử cung.",
+      "Nồng độ beta-hCG đi ngang qua 4 lần đo liên tiếp trong thời gian 3 tuần.",
+      "Tử cung còn hơi to và sản dịch sẫm màu kéo dài đến ngày thứ 14 sau hút.",
+      "Nồng độ beta-hCG giảm đều đặn 50% mỗi tuần nhưng chưa về âm tính."
+    ],
+    ans: 1,
+    exp: "<b>1. Cơ chế đúng:</b> Tiêu chuẩn FIGO chẩn đoán GTN gồm: beta-hCG đi ngang (dao động &lt; 10%) qua 4 lần đo trong 3 tuần; hoặc tăng &ge; 10% qua 3 lần đo trong 2 tuần; hoặc còn dương tính sau 6 tháng; hoặc mô bệnh học Choriocarcinoma.<br><b>2. Phương án sai:</b> A và D là diễn biến bình thường đang thoái lui; C là theo dõi hậu phẫu thông thường.<br><b>3. Nguồn:</b> FIGO Oncology Committee (Gestational Trophoblastic Disease); Bài giảng LEC7 S3.4 HMU."
+  }
+];
+
+const fillData = [
+  { q: "1. Ngưỡng `beta-hCG` vùng phân biệt (discriminatory zone) theo chuẩn cũ mà siêu âm đầu dò âm đạo thường thấy túi ối trong buồng tử cung là bao nhiêu mIU/mL? (Nhập số: 1500 hoặc 2000)", ans: ["1500", "2000", "1500-2000"], exp: "Ngưỡng kinh điển là 1500–2000 mIU/mL (ACOG nâng ngưỡng an toàn lên 3500 mIU/mL để tránh bỏ sót thai sớm)." },
+  { q: "2. Chiều dài đầu mông (CRL) tối thiểu bao nhiêu mm mà không thấy tim thai thì chẩn đoán chắc chắn thai ngừng phát triển? (Nhập số)", ans: ["7"], exp: "CRL &ge; 7 mm không có hoạt động tim thai là tiêu chuẩn chẩn đoán chắc chắn sảy thai sớm (ACOG/ISUOG)." },
+  { q: "3. Liều Methotrexate (MTX) chuẩn trong phác đồ đơn liều điều trị chửa ngoài tử cung chưa vỡ là bao nhiêu mg/m2 da? (Nhập số)", ans: ["50"], exp: "Liều chuẩn là 50 mg/m2 da tiêm bắp ngày 1." },
+  { q: "4. Sau hút chửa trứng, bệnh nhân cần tránh thai tối thiểu bao nhiêu tháng (theo khung theo dõi 6–12 tháng)? (Nhập số: 6 hoặc 12)", ans: ["6", "12"], exp: "Theo dõi beta-hCG và tránh thai ít nhất 6–12 tháng (khung HMU thường nhấn mạnh 12 tháng)." }
+];
+
+const matchData = [
+  { q: "1. Thai phụ 34 tuần, nhập cấp cứu vì đau bụng dữ dội đột ngột, ra máu âm đạo ít màu sẫm, mạch 118 l/p, HA 90/60 mmHg, phản ứng thành bụng (+), tiếng kêu Douglas (+). Phân tầng xử trí đúng nhất?", opts: ["Điều trị nội khoa MTX", "Hồi sức + Mổ cấp cứu ngay", "Theo dõi ngoại trú 48h"], ans: 1, exp: "Hội chứng chảy máu trong ổ bụng do vỡ khối chửa/vỡ tử cung: hồi sức chống sốc và mổ cấp cứu ngay lập tức." },
+  { q: "2. Thai phụ trễ kinh 10 tuần, nghén nặng, tử cung to tương xứng thai 16 tuần, mật độ mềm, ra máu âm đạo ít, beta-hCG 180.000 mIU/mL, siêu âm hình ảnh tuyết rơi. Chẩn đoán ưu tiên?", opts: ["Dọa sảy thai", "Chửa trứng", "Thai chết lưu"], ans: 1, exp: "Tử cung lớn hơn tuổi thai + beta-hCG rất cao + hình ảnh tuyết rơi là tam chứng kinh điển của Chửa trứng." },
+  { q: "3. Thai phụ thai 14 tuần đã siêu âm không thấy tim thai cách đây 4 tuần, nay mới vào viện. Xét nghiệm nào BẮT BUỘC phải có trước khi can thiệp lấy thai?", opts: ["Đông máu cơ bản (PT, APTT, Fibrinogen)", "Định lượng Progesterone", "Nghiệm pháp dung nạp đường huyết"], ans: 0, exp: "Thai lưu kéo dài &ge; 3–4 tuần có nguy cơ cao rối loạn đông máu tiêu thụ (DIC), bắt buộc kiểm tra đông máu trước thủ thuật." }
+];
+
+const soeData = [
+  {
+    q: "Ca SOE 1: Sản phụ 26 tuổi, PARA 0000, trễ kinh 7 tuần, đau bụng hạ vị phải + ra máu âm đạo ít màu nâu. Khi thầy hỏi 'Em tóm tắt 60s và nêu CĐSB + CĐPB gì?', bạn trả lời thế nào?",
+    ans: "<b>Tóm tắt 60s:</b> BN nữ 26t, PARA 0000, trễ kinh 7 tuần, vào viện vì đau hạ vị phải và ra máu âm đạo ít màu sẫm; huyết động ổn/không ổn.<br><b>CĐSB:</b> Theo dõi Chửa ngoài tử cung (chưa vỡ/đã vỡ).<br><b>CĐPB:</b> (1) Dọa sảy thai, (2) Nang hoàng thể xuất huyết/xoắn, (3) Viêm ruột thừa cấp.<br><b>CLS bậc 1:</b> Beta-hCG định lượng + Siêu âm đầu dò âm đạo."
+  },
+  {
+    q: "Ca SOE 2: Thầy hỏi 'Tại sao trong khám thai quý 1 (tuần 11–13w6d) người ta lại quan tâm đến Aspirin liều thấp?'",
+    ans: "Để <b>dự phòng Tiền sản giật khởi phát sớm</b> ở nhóm thai phụ nguy cơ cao (sàng lọc theo mô hình FMF: tuổi mẹ, HA trung bình MAP, tiền sử, Doppler động mạch tử cung). Dùng Aspirin liều thấp (81–150 mg/tối) phải bắt đầu <b>trước tuần 16–20</b> (khi quá trình xâm nhập nguyên bào nuôi vào động mạch xoắn còn đang diễn ra) mới đạt hiệu quả."
+  },
+  {
+    q: "Ca SOE 3: Thầy hỏi 'Bệnh nhân sau hút chửa trứng 1 tháng muốn đặt vòng tránh thai (DCTC) để tránh thai 1 năm, em tư vấn thế nào?'",
+    ans: "<b>Không đồng ý đặt DCTC ngay</b> vì tử cung sau hút chửa trứng còn mềm, dễ thủng tử cung và DCTC có thể gây rong huyết làm nhiễu việc theo dõi biến chứng nguyên bào nuôi ác tính. Tư vấn dùng <b>bao cao su</b> hoặc <b>thuốc tránh thai kết hợp</b> (khi đã hết rong huyết và loại trừ biến chứng ác tính)."
+  }
+];
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function renderMCQ() {
+  const el = document.getElementById('mcq');
+  el.innerHTML = mcqData.map((item, idx) => `
+    <div class="qcard">
+      <div class="qtitle">${item.q}</div>
+      ${item.opts.map((o, i) => `<button class="opt" onclick="checkMCQ(${idx}, ${i}, this)">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+      <div class="exp" id="mcq-exp-${idx}">${item.exp}</div>
+    </div>
+  `).join('');
+}
+
+function checkMCQ(qIdx, oIdx, btn) {
+  const card = btn.parentElement;
+  const btns = card.querySelectorAll('.opt');
+  btns.forEach(b => b.disabled = true);
+  if (oIdx === mcqData[qIdx].ans) btn.classList.add('correct');
+  else {
+    btn.classList.add('wrong');
+    btns[mcqData[qIdx].ans].classList.add('correct');
+  }
+  document.getElementById(`mcq-exp-${qIdx}`).classList.add('show');
+}
+
+function renderFill() {
+  const el = document.getElementById('fill');
+  el.innerHTML = fillData.map((item, idx) => `
+    <div class="qcard">
+      <div class="qtitle">${item.q}</div>
+      <input type="text" id="fill-in-${idx}" placeholder="Nhập con số...">
+      <button class="btn" onclick="checkFill(${idx})">Kiểm tra</button>
+      <div class="exp" id="fill-exp-${idx}"></div>
+    </div>
+  `).join('');
+}
+
+function checkFill(idx) {
+  const val = document.getElementById(`fill-in-${idx}`).value.trim();
+  const exp = document.getElementById(`fill-exp-${idx}`);
+  const ok = fillData[idx].ans.includes(val);
+  exp.innerHTML = (ok ? "<b style='color:#15803d'>Chính xác!</b> " : "<b style='color:#b91c1c'>Chưa đúng.</b> ") + fillData[idx].exp;
+  exp.classList.add('show');
+}
+
+function renderMatch() {
+  const el = document.getElementById('match');
+  el.innerHTML = matchData.map((item, idx) => `
+    <div class="qcard">
+      <div class="qtitle">${item.q}</div>
+      ${item.opts.map((o, i) => `<button class="opt" onclick="checkMatch(${idx}, ${i}, this)">${o}</button>`).join('')}
+      <div class="exp" id="match-exp-${idx}">${item.exp}</div>
+    </div>
+  `).join('');
+}
+
+function checkMatch(qIdx, oIdx, btn) {
+  const btns = btn.parentElement.querySelectorAll('.opt');
+  btns.forEach(b => b.disabled = true);
+  if (oIdx === matchData[qIdx].ans) btn.classList.add('correct');
+  else { btn.classList.add('wrong'); btns[matchData[qIdx].ans].classList.add('correct'); }
+  document.getElementById(`match-exp-${qIdx}`).classList.add('show');
+}
+
+function renderSOE() {
+  const el = document.getElementById('soe');
+  el.innerHTML = soeData.map((item, idx) => `
+    <div class="qcard">
+      <div class="qtitle">${item.q}</div>
+      <button class="btn btn-sec" onclick="document.getElementById('soe-ans-${idx}').classList.toggle('show')">Lật đáp án chuẩn SOE</button>
+      <div class="soe-ans" id="soe-ans-${idx}">${item.ans}</div>
+    </div>
+  `).join('');
+}
+
+renderMCQ(); renderFill(); renderMatch(); renderSOE();
+</script>
+</body>
+</html>

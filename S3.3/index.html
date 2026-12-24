@@ -1137,6 +1137,7 @@ function renderQ(shouldScrollTop) {
   }
 
   const metaTopicHtml = (mode === "exam") ? "" : `<span class="badge topic">${escapeHtml(TOPIC_NAMES[q.topic] || q.topic)}</span>${evidenceBadgeHtml(q)}`;
+  const cardToolsHtml = (mode === "exam") ? "" : buildToolsHtml(q.id);
   document.getElementById("question-container").innerHTML = `
     <div class="q-card">
       <div class="q-meta">
@@ -1147,7 +1148,7 @@ function renderQ(shouldScrollTop) {
       <div class="q-stem">${escapeHtml(q.stem)}</div>
       <div class="opt-list">${optsHtml}</div>
       ${expHtml}
-      ${buildToolsHtml(q.id)}
+      ${cardToolsHtml}
     </div>`;
 
   document.getElementById("prog-text").textContent = `${curIdx + 1}/${session.length}`;
@@ -1219,6 +1220,17 @@ function confirmSubmitExam() {
   if (confirm(u > 0 ? `Còn ${u} câu chưa chọn. Vẫn nộp bài?` : "Nộp bài và chấm điểm ngay?")) submitExam();
 }
 
+function hmuGrade(scoreNum) {
+  if (scoreNum >= 8.5) return "A (4,0)";
+  if (scoreNum >= 8.0) return "B+ (3,5)";
+  if (scoreNum >= 7.0) return "B (3,0)";
+  if (scoreNum >= 6.5) return "C+ (2,5)";
+  if (scoreNum >= 5.5) return "C (2,0)";
+  if (scoreNum >= 5.0) return "D+ (1,5)";
+  if (scoreNum >= 4.0) return "D (1,0)";
+  return "F (0,0)";
+}
+
 function submitExam() {
   clearInterval(timerId);
   document.getElementById("timer-pill").style.display = "none";
@@ -1226,7 +1238,11 @@ function submitExam() {
   mode = "review";
   state.draft = null;
 
-  let correct = 0;
+  const totalAllowed = Math.max(300, Math.round(session.length * 48));
+  const usedSec = Math.max(0, totalAllowed - remainSec);
+  const usedStr = `${String(Math.floor(usedSec/60)).padStart(2,"0")}:${String(usedSec%60).padStart(2,"0")}`;
+
+  let correct = 0, blankCnt = 0;
   const byTopic = {};
   const wrongItems = [];
   session.forEach(it => {
@@ -1234,23 +1250,29 @@ function submitExam() {
     byTopic[t] = byTopic[t] || { ok: 0, total: 0 };
     byTopic[t].total++;
     state.done.add(it.q.id);
+    if (it.picked === null) blankCnt++;
     if (!isWrongItem(it)) { correct++; byTopic[t].ok++; state.wrong.delete(it.q.id); }
     else { state.wrong.add(it.q.id); wrongItems.push(it); }
   });
 
-  const score10 = (correct * 10 / Math.max(1, session.length)).toFixed(2);
+  const scoreNum = correct * 10 / Math.max(1, session.length);
+  const score10 = scoreNum.toFixed(2);
+  const gradeStr = hmuGrade(scoreNum);
   const now = new Date();
   const dStr = `${String(now.getDate()).padStart(2,"0")}/${String(now.getMonth()+1).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
-  state.history.unshift({ date: dStr, label: session.label || "Thi thử", score: score10, correct, total: session.length });
+  state.history.unshift({ date: dStr, label: session.label || "Thi thử", score: `${score10} • ${gradeStr}`, correct, total: session.length });
   saveState();
 
-  const rows = Object.keys(byTopic).map(t => `<div class="tb-row"><span>${escapeHtml(TOPIC_NAMES[t] || t)}</span><strong>${byTopic[t].ok}/${byTopic[t].total}</strong></div>`).join("");
+  const rows = Object.keys(byTopic).map(t => {
+    const pct = Math.round(byTopic[t].ok * 100 / Math.max(1, byTopic[t].total));
+    return `<div class="tb-row"><span>${escapeHtml(TOPIC_NAMES[t] || t)}</span><strong>${byTopic[t].ok}/${byTopic[t].total} (${pct}%)</strong></div>`;
+  }).join("");
   const banner = document.getElementById("result-banner");
   banner.classList.remove("hidden");
   banner.innerHTML = `<div class="result-box">
-    <div style="font-size:0.82rem;color:var(--muted);font-weight:700;">KẾT QUẢ BÀI THI</div>
-    <div class="score-big">${score10} / 10</div>
-    <div>Đúng <strong>${correct} / ${session.length}</strong> câu • Sai <strong>${wrongItems.length}</strong> câu.</div>
+    <div style="font-size:0.82rem;color:var(--muted);font-weight:700;">KẾT QUẢ KỲ THI THỬ CHUẨN NHÀ A6</div>
+    <div class="score-big">${score10} / 10 <span style="font-size:1.1rem;color:var(--accent);">• ${gradeStr}</span></div>
+    <div>Đúng <strong>${correct}/${session.length}</strong> câu • Sai <strong>${wrongItems.length - blankCnt}</strong> • Bỏ trống <strong>${blankCnt}</strong> • Thời gian làm: <strong>${usedStr}</strong></div>
     <div style="margin-top:10px;">${rows}</div>
     <div style="margin-top:12px;display:flex;gap:7px;justify-content:center;flex-wrap:wrap;">
       ${wrongItems.length ? `<button id="toggle-wrong-btn" class="btn btn-danger btn-sm" onclick="toggleReviewWrongOnly()">Chỉ xem ${wrongItems.length} câu sai trong đề này</button>` : ""}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-<title>HMU S3.3 — Ngoại Khoa 1 (v4.2 • 4 Chế Độ • Chuẩn A6 • Báo Lỗi &amp; Tra Cứu)</title>
+<title>HMU S3.3 — Ngoại Khoa 1 (v4.3 • Chống Trùng • Ma Trận Tỷ Lệ • 4 Chế Độ)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -237,7 +237,7 @@
   <div class="topbar-inner">
     <a class="brand" href="javascript:void(0)" onclick="goHome()">
       HMU S3.3 — Ngoại khoa 1
-      <small id="top-sub">v4.2 • 4 Chế độ • Chuẩn A6 • Báo lỗi &amp; Tra cứu</small>
+      <small id="top-sub">v4.3 • 4 Chế độ • Chống trùng • Thi chuẩn A6</small>
     </a>
     <div class="top-actions">
       <div id="timer-pill" class="timer-pill">60:00</div>
@@ -252,7 +252,7 @@
 <div class="wrap">
   <div id="home-view">
     <div class="hero">
-      <h1>Module S3.3: Ngoại Khoa 1 — Chuẩn Nhà A6 (v4.2)</h1>
+      <h1>Module S3.3: Ngoại Khoa 1 — Chuẩn Nhà A6 (v4.3)</h1>
       <p>Đối chiếu 1-1 Review thật K118–K121, Phân hiệu &amp; PTTN • Nhãn chứng thực nguồn 3 cấp độ • Tài khoản tự tạo tách biệt tiến độ cho cả nhóm.</p>
     </div>
 
@@ -282,15 +282,18 @@
         <div class="stat"><b id="st-flagged" style="color:var(--warn);">0</b><span>Đánh dấu</span></div>
       </div>
 
-      <div class="mode-grid">
-        <button class="mode-card exam" onclick="startMatrix75('CORE')">
-          <h2>Thi Thử Ma Trận 75 Câu / 60 Phút</h2>
-          <p>Chỉ rút từ nhóm Review thật &amp; Cốt lõi A6, giữ nguyên chùm ca, trộn đáp án &amp; chấm cuối giờ.</p>
-        </button>
-        <button class="mode-card ext" onclick="startMatrix75('EXT')">
-          <h2>Đề Mô Phỏng Nâng Cao (75 Câu)</h2>
-          <p>Luyện chuyên sâu theo khuyến cáo quốc tế sau khi đã nắm chắc toàn bộ đề Review thật.</p>
-        </button>
+      <div class="card" style="border:2px solid #fca5a5;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <h3 style="margin:0;color:var(--danger);">Thi Thử Ma Trận 75 Câu / 60 Phút (Chuẩn Phòng Thi Nhà A6)</h3>
+          <span class="badge">Ưu tiên câu chưa thi • Ẩn giải thích</span>
+        </div>
+        <p style="margin:0 0 10px;font-size:0.82rem;color:var(--muted);">Chọn tỷ lệ pha đề mô phỏng thực tế Nhà A6 (giữ đúng tỷ trọng 7 phân môn, nguyên trọn chùm ca, chấm điểm thang 10 &amp; điểm chữ HMU sau khi nộp):</p>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button class="btn btn-danger btn-sm" onclick="startMatrix75(100)">100% Review thật</button>
+          <button class="btn btn-primary btn-sm" onclick="startMatrix75(70)">70% Review + 30% Mở rộng (Khuyên dùng)</button>
+          <button class="btn btn-ext btn-sm" onclick="startMatrix75(50)">50% Review + 50% Mở rộng</button>
+          <button class="btn btn-ghost btn-sm" onclick="startMatrix75(0)">100% Mô phỏng nâng cao</button>
+        </div>
       </div>
 
       <!-- MULTI-SELECT FILTER CARD -->
@@ -330,20 +333,32 @@
           <div class="pill-wrap" id="status-pills"></div>
         </div>
 
-        <div class="live-counter">
-          <span id="live-match-text">Đang khớp: 0 câu</span>
-          <span id="live-case-text" style="color:var(--muted);font-weight:600;"></span>
+        <div class="live-counter" style="flex-direction:column;align-items:stretch;gap:6px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+            <span id="live-match-text">Đang khớp: 0 câu</span>
+            <span id="live-case-text" style="color:var(--muted);font-weight:600;"></span>
+          </div>
+          <div style="background:var(--line);height:7px;border-radius:999px;overflow:hidden;">
+            <div id="live-prog-bar" style="height:100%;width:0%;background:var(--brand);transition:width 0.25s;"></div>
+          </div>
+          <div id="live-prog-text" style="font-size:0.76rem;color:var(--muted);font-weight:600;"></div>
+        </div>
+
+        <div class="filter-row">
+          <div class="pill-wrap">
+            <button id="unseen-first-btn" class="fpill on" onclick="toggleUnseenFirst()">Ưu tiên câu chưa làm (Chống trùng): BẬT</button>
+          </div>
         </div>
 
         <div class="b-grid">
           <div class="b-field">
             <label for="b-count">Số câu muốn làm</label>
             <select id="b-count">
-              <option value="ALL">Làm hết số câu đang khớp</option>
+              <option value="ALL" selected>Làm hết toàn bộ số câu đang khớp</option>
               <option value="15">15 câu</option>
               <option value="30">30 câu</option>
               <option value="50">50 câu</option>
-              <option value="75" selected>75 câu (chuẩn Nhà A6)</option>
+              <option value="75">75 câu (chuẩn Nhà A6)</option>
             </select>
           </div>
           <div class="b-field">
@@ -515,6 +530,7 @@ const COHORT_LIST = [
 const STATUS_LIST = [
   { id: "ALL", label: "Tất cả" },
   { id: "UNSEEN", label: "Chưa làm" },
+  { id: "DONE", label: "Đã làm" },
   { id: "WRONG", label: "Làm sai" },
   { id: "FLAGGED", label: "Đánh dấu" }
 ];
@@ -574,7 +590,7 @@ function emptyState() {
   return {
     done: new Set(), wrong: new Set(), flagged: new Set(), history: [],
     draft: null, fillOk: {}, triageDone: {}, soeKnown: {}, notes: {}, reports: [],
-    filters: { core: true, ext: false, cohorts: ["K121","K120","K119","K118","PTTN"], topics: TOPIC_ORDER.slice(), status: "ALL" }
+    filters: { core: true, ext: false, cohorts: ["K121","K120","K119","K118","PTTN"], topics: TOPIC_ORDER.slice(), status: "ALL", unseenFirst: true }
   };
 }
 function loadState() {
@@ -748,7 +764,7 @@ function resetProgress() {
 }
 
 // --- MULTI-SELECT FILTER ENGINE ---
-function getFilteredPool() {
+function getBaseScopePool() {
   const f = state.filters;
   return QUESTIONS.filter(q => {
     const isExt = q.tier === "extended";
@@ -756,11 +772,22 @@ function getFilteredPool() {
     if (!isExt && !f.core) return false;
     if (!isExt && f.cohorts.length && !f.cohorts.includes(q.cohort)) return false;
     if (!f.topics.includes(q.topic)) return false;
+    return true;
+  });
+}
+function getFilteredPool() {
+  const f = state.filters;
+  return getBaseScopePool().filter(q => {
     if (f.status === "UNSEEN" && state.done.has(q.id)) return false;
+    if (f.status === "DONE" && !state.done.has(q.id)) return false;
     if (f.status === "WRONG" && !state.wrong.has(q.id)) return false;
     if (f.status === "FLAGGED" && !state.flagged.has(q.id)) return false;
     return true;
   });
+}
+function toggleUnseenFirst() {
+  state.filters.unseenFirst = state.filters.unseenFirst === false ? true : false;
+  saveState(); renderFilterUI();
 }
 function applyPreset(name) {
   const f = state.filters;
@@ -818,9 +845,17 @@ function renderFilterUI() {
     return `<button class="fpill ${on ? "on" : ""}" onclick="toggleTopic('${t}')">${TOPIC_NAMES[t]} (${cnt})</button>`;
   }).join("");
 
+  const scopePool = getBaseScopePool();
+  const cntMap = {
+    ALL: scopePool.length,
+    UNSEEN: scopePool.filter(q => !state.done.has(q.id)).length,
+    DONE: scopePool.filter(q => state.done.has(q.id)).length,
+    WRONG: scopePool.filter(q => state.wrong.has(q.id)).length,
+    FLAGGED: scopePool.filter(q => state.flagged.has(q.id)).length
+  };
   document.getElementById("status-pills").innerHTML = STATUS_LIST.map(s => {
     const on = f.status === s.id;
-    return `<button class="fpill ${on ? "on" : ""}" onclick="setStatusFilter('${s.id}')">${s.label}</button>`;
+    return `<button class="fpill ${on ? "on" : ""}" onclick="setStatusFilter('${s.id}')">${s.label} (${cntMap[s.id]})</button>`;
   }).join("");
 
   const pool = getFilteredPool();
@@ -828,15 +863,38 @@ function renderFilterUI() {
   const singlesCnt = pool.filter(q => !q.groupId).length;
   document.getElementById("live-match-text").textContent = `Đang khớp: ${pool.length} câu`;
   document.getElementById("live-case-text").textContent = `(${caseSet.size} chùm ca + ${singlesCnt} câu lẻ)`;
+
+  const pct = scopePool.length ? Math.round(cntMap.DONE * 100 / scopePool.length) : 0;
+  document.getElementById("live-prog-bar").style.width = pct + "%";
+  document.getElementById("live-prog-text").textContent = `Tiến độ nhóm đang chọn: Đã học ${cntMap.DONE}/${scopePool.length} câu (${pct}%) • Còn ${cntMap.UNSEEN} câu chưa làm`;
+
+  const uf = f.unseenFirst !== false;
+  const ufBtn = document.getElementById("unseen-first-btn");
+  ufBtn.className = "fpill" + (uf ? " on" : "");
+  ufBtn.textContent = `Ưu tiên câu chưa làm (Chống trùng): ${uf ? "BẬT" : "TẮT"}`;
 }
 
-// --- BLOCK BUILDER (NEVER SLICES A CASE IN HALF!) ---
-function buildBlocks(pool, targetCount, maxCases) {
+// --- BLOCK BUILDER (NEVER SLICES A CASE IN HALF + ANTI-REPEAT PRIORITY!) ---
+function sortByUnseenPriority(items, getIdsFn) {
+  const unseen = [], wrong = [], done = [];
+  items.forEach(item => {
+    const ids = getIdsFn(item);
+    if (ids.some(id => !state.done.has(id))) unseen.push(item);
+    else if (ids.some(id => state.wrong.has(id))) wrong.push(item);
+    else done.push(item);
+  });
+  return shuffle(unseen).concat(shuffle(wrong), shuffle(done));
+}
+
+function buildBlocks(pool, targetCount, maxCases, prioritizeUnseen) {
   const caseGroups = {}, singles = [];
   pool.forEach(q => { if (q.groupId) (caseGroups[q.groupId] = caseGroups[q.groupId] || []).push(q); else singles.push(q); });
+  const groupKeys = prioritizeUnseen
+    ? sortByUnseenPriority(Object.keys(caseGroups), gid => caseGroups[gid].map(q => q.id))
+    : shuffle(Object.keys(caseGroups));
   const pickedBlocks = [];
   let total = 0;
-  for (const gid of shuffle(Object.keys(caseGroups)).slice(0, maxCases)) {
+  for (const gid of groupKeys.slice(0, maxCases)) {
     const grp = caseGroups[gid];
     if (total + grp.length <= targetCount) {
       pickedBlocks.push(grp);
@@ -844,7 +902,10 @@ function buildBlocks(pool, targetCount, maxCases) {
     }
   }
   const need = Math.max(0, targetCount - total);
-  shuffle(singles).slice(0, need).forEach(q => { pickedBlocks.push([q]); total++; });
+  const orderedSingles = prioritizeUnseen
+    ? sortByUnseenPriority(singles, q => [q.id])
+    : shuffle(singles);
+  orderedSingles.slice(0, need).forEach(q => { pickedBlocks.push([q]); total++; });
   const result = [];
   shuffle(pickedBlocks).forEach(b => b.forEach(q => result.push(q)));
   return result;
@@ -888,21 +949,31 @@ function clearDraftSession() {
   renderResumeBar();
 }
 
-function startMatrix75(tier) {
-  const basePool = tier === "EXT" ? QUESTIONS.filter(q => q.tier === "extended") : QUESTIONS.filter(q => q.tier !== "extended");
+function startMatrix75(corePct) {
+  const pct = typeof corePct === "number" ? corePct : (corePct === "EXT" ? 0 : 100);
+  const corePool = QUESTIONS.filter(q => q.tier !== "extended");
+  const extPool = QUESTIONS.filter(q => q.tier === "extended");
   let picked = [];
   const usedIds = new Set();
+
   TOPIC_ORDER.forEach(t => {
     const quota = MATRIX_75[t] || 8;
-    const tPool = basePool.filter(q => q.topic === t);
-    const chosen = buildBlocks(tPool, quota, 2);
-    chosen.forEach(q => { picked.push(q); usedIds.add(q.id); });
+    const cQuota = Math.round(quota * pct / 100);
+    const eQuota = quota - cQuota;
+    if (cQuota > 0) {
+      buildBlocks(corePool.filter(q => q.topic === t), cQuota, 2, true).forEach(q => { picked.push(q); usedIds.add(q.id); });
+    }
+    if (eQuota > 0) {
+      buildBlocks(extPool.filter(q => q.topic === t), eQuota, 1, true).forEach(q => { picked.push(q); usedIds.add(q.id); });
+    }
   });
   if (picked.length < 75) {
-    const remSingles = shuffle(basePool.filter(q => !usedIds.has(q.id) && !q.groupId));
+    const fallbackPool = pct === 0 ? extPool : (pct === 100 ? corePool : QUESTIONS);
+    const remSingles = sortByUnseenPriority(fallbackPool.filter(q => !usedIds.has(q.id) && !q.groupId), q => [q.id]);
     remSingles.slice(0, 75 - picked.length).forEach(q => { picked.push(q); usedIds.add(q.id); });
   }
-  launchSession("exam", picked, tier === "EXT" ? "Đề Mô Phỏng Nâng Cao 75 câu" : "Thi thử Ma trận 75 câu (Review thật)");
+  const lbl = pct === 100 ? "Thi thử 75 câu (100% Review thật)" : pct === 0 ? "Thi thử 75 câu (100% Mô phỏng nâng cao)" : `Thi thử 75 câu (${pct}% Review + ${100-pct}% Mở rộng)`;
+  launchSession("exam", picked, lbl);
 }
 
 function startFiltered(runMode) {
@@ -911,7 +982,8 @@ function startFiltered(runMode) {
   const rawCnt = document.getElementById("b-count").value;
   const targetCount = rawCnt === "ALL" ? pool.length : parseInt(rawCnt, 10);
   const maxCases = parseInt(document.getElementById("b-cases").value, 10);
-  const picked = buildBlocks(pool, targetCount, maxCases);
+  const prio = state.filters.unseenFirst !== false;
+  const picked = buildBlocks(pool, targetCount, maxCases, prio);
   if (!picked.length) { alert("Số câu chọn quá nhỏ để chứa trọn 1 chùm ca. Hãy tăng số câu hoặc chọn thêm câu lẻ."); return; }
   launchSession(runMode, picked, `${runMode === "exam" ? "Thi" : "Học"} theo bộ lọc • ${picked.length} câu`);
 }
@@ -971,7 +1043,7 @@ function goHome() {
   document.getElementById("timer-pill").style.display = "none";
   document.getElementById("top-submit-btn").classList.add("hidden");
   document.getElementById("home-btn").classList.add("hidden");
-  document.getElementById("top-sub").textContent = "v4.2 • 4 Chế độ • Chuẩn A6 • Báo lỗi & Tra cứu";
+  document.getElementById("top-sub").textContent = "v4.3 • 4 Chế độ • Chống trùng • Thi chuẩn A6";
   initHome();
 }
 

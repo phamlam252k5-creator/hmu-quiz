@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Phòng Thí Nghiệm 5 Kiểu Video Sản Khoa — Chẩn đoán Thai nghén</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --accent: #0f766e;
+    --accent-dark: #115e59;
+    --accent-soft: #f0fdfa;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --ok: #15803d;
+    --ok-soft: #dcfce7;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    padding: 12px 12px 48px;
+  }
+
+  .wrap { max-width: 960px; margin: 0 auto; }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .topbar a {
+    text-decoration: none;
+    color: var(--accent-dark);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .pill-meta {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    border: 1px solid #99f6e4;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #134e4a 60%, #0f766e 100%);
+    color: #ffffff;
+    border-radius: var(--radius);
+    padding: 20px 18px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: clamp(1.2rem, 3.2vw, 1.55rem);
+    line-height: 1.3;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.93;
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .hero-badge {
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  /* Modern accessible single-row scrollable tablist */
+  .tabs-shell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .tablist {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: inline proximity;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .tablist::-webkit-scrollbar { display: none; }
+
+  .tablist [role="tab"] {
+    position: relative;
+    flex: none;
+    scroll-snap-align: start;
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 13px 15px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tablist [role="tab"]:hover { color: var(--ink); background: var(--surface-soft); }
+  .tablist [role="tab"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+  }
+  .tablist [role="tab"][aria-selected="true"] {
+    color: var(--accent-dark);
+  }
+  .tablist [role="tab"][aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 8px 0 8px;
+    border-block-end: 3px solid var(--accent);
+  }
+  .tab-fav-dot {
+    display: inline-block;
+    margin-left: 5px;
+    color: #d97706;
+  }
+
+  /* Panels: never style the panel itself when using hidden="until-found" */
+  .panel-inner {
+    padding: 16px;
+  }
+
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (min-width: 780px) {
+    .studio-grid {
+      grid-template-columns: 310px 1fr;
+    }
+  }
+
+  /* 9:16 Vertical Phone Preview Frame */
+  .phone-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .phone-frame {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 9 / 16;
+    background: #0b1120;
+    border-radius: 26px;
+    border: 6px solid #1e293b;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .phone-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .phone-canvas.pixel {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+  .phone-top-hud {
+    position: absolute;
+    inset: 10px 10px auto 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .progress-bars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .pbar {
+    height: 3px;
+    background: rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .pbar-fill {
+    height: 100%;
+    width: 0%;
+    background: #ffffff;
+    transition: width 0.2s linear;
+  }
+  .hud-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+  }
+  .hud-chip {
+    background: rgba(15, 23, 42, 0.68);
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .phone-subtitles {
+    position: absolute;
+    inset: auto 10px 12px 10px;
+    background: rgba(15, 23, 42, 0.84);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    padding: 10px 11px;
+    z-index: 3;
+    backdrop-filter: blur(4px);
+  }
+  .sub-tag {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #5eead4;
+    margin-bottom: 3px;
+  }
+  .sub-text {
+    font-size: 0.82rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  /* Interactive quiz overlay specifically for Style 4 (HIS clinical case) */
+  .his-interactive {
+    position: absolute;
+    inset: 195px 10px auto 10px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .his-opt {
+    border: 1px solid rgba(94, 234, 212, 0.45);
+    background: rgba(15, 23, 42, 0.9);
+    color: #e2e8f0;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: left;
+    padding: 8px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .his-opt:hover { background: rgba(15, 118, 110, 0.45); }
+  .his-opt.ok { background: #14532d; border-color: #4ade80; color: #dcfce7; }
+  .his-opt.no { background: #7f1d1d; border-color: #f87171; color: #fee2e2; }
+
+  .player-controls {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 300px;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 8px 12px;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--accent);
+    color: #ffffff;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn-sec {
+    background: var(--surface-soft);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-sec:hover { background: #e2e8f0; }
+  .btn-fav {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-color: #fcd34d;
+    width: 100%;
+  }
+  .btn-fav.active {
+    background: #d97706;
+    color: #ffffff;
+    border-color: #b45309;
+  }
+
+  /* Script & Spec Column */
+  .spec-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .spec-card h2 {
+    margin: 0 0 6px;
+    font-size: 1.08rem;
+    color: var(--ink);
+  }
+  .spec-lead {
+    margin: 0 0 10px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  @media (min-width: 560px) {
+    .kpi-row { grid-template-columns: repeat(4, 1fr); }
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 8px 9px;
+  }
+  .kpi span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .kpi strong {
+    font-size: 0.84rem;
+    color: var(--ink);
+  }
+
+  .scene-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .scene-item {
+    background: var(--surface);
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .scene-item.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .scene-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--accent-dark);
+    margin-bottom: 4px;
+  }
+  .scene-visual {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .scene-voice {
+    font-size: 0.88rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .prompt-box {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .prompt-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .prompt-top span {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #5eead4;
+  }
+  .prompt-code {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    line-height: 1.48;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #f1f5f9;
+  }
+
+  .med-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid #1d4ed8;
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 0.84rem;
+    color: #1e3a8a;
+  }
+  .med-box strong { color: #1e40af; }
+
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media (min-width: 560px) {
+    .pros-cons { grid-template-columns: 1fr 1fr; }
+  }
+  .pc-card {
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.83rem;
+  }
+  .pc-card.pro { background: var(--ok-soft); color: #14532d; border: 1px solid #bbf7d0; }
+  .pc-card.con { background: var(--danger-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+  .pc-card ul { margin: 4px 0 0; padding-left: 18px; }
+
+  /* Responsive Data Table (Modern Web Guidance container-query stacked pattern) */
+  .table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    container-type: inline-size;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.86rem;
+    --label-1: "Phong cách";
+    --label-2: "Đối tượng chính";
+    --label-3: "Giữ chân 3s đầu";
+    --label-4: "Đồng bộ Game Sản";
+    --label-5: "An toàn chính sách";
+    --label-6: "Độ dễ làm (Y4)";
+    --label-7: "Khuyến nghị dùng";
+  }
+  caption {
+    text-align: left;
+    font-weight: 800;
+    font-size: 0.96rem;
+    padding: 12px 14px;
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+  thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+  }
+  thead th {
+    background: #0f172a;
+    color: #ffffff;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    background: #f8fafc;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    color: var(--ink);
+  }
+  tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  @container (width < 660px) {
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { display: none; }
+    tr {
+      margin: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    tbody th {
+      position: static;
+      background: #0f172a;
+      color: #ffffff;
+      border-bottom: none;
+    }
+    tbody td {
+      border-bottom: 1px solid #f1f5f9;
+    }
+    td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; color: var(--accent-dark); }
+    td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; color: var(--accent-dark); }
+    td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; color: var(--accent-dark); }
+    td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 700; color: var(--accent-dark); }
+    td:nth-child(6)::before { content: var(--label-6) ": "; font-weight: 700; color: var(--accent-dark); }
+    td:nth-child(7)::before { content: var(--label-7) ": "; font-weight: 700; color: var(--accent-dark); }
+  }
+
+  .verdict-card {
+    margin-top: 14px;
+    background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+    border: 1px solid #99f6e4;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .verdict-card h3 { margin: 0 0 8px; font-size: 1rem; color: var(--accent-dark); }
+  .verdict-card p, .verdict-card li { font-size: 0.88rem; }
+  .verdict-card ul { margin: 6px 0 0; padding-left: 18px; }
+
+  .disclaimer {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../index.html">← Về Trang chủ HMU Hub</a>
+    <span class="pill-meta">Phòng Thử Nghiệm Nội Dung Sản Khoa • 5 Kiểu Video</span>
+  </div>
+
+  <header class="hero">
+    <h1>Thử nghiệm 5 Kiểu Video: Chẩn đoán Thai nghén</h1>
+    <p>Cùng 1 chủ đề Sản khoa chuẩn phác đồ, dựng thử 5 định dạng hình ảnh và kịch bản 45 giây hoàn toàn khác nhau để trực tiếp bấm xem, đối chiếu trên điện thoại và chốt hướng làm Game + Kênh.</p>
+    <div class="hero-badges">
+      <span class="hero-badge">1. Pixel Art Phòng khám</span>
+      <span class="hero-badge">2. Khối hộp 3D Voxel</span>
+      <span class="hero-badge">3. 2D Vector Phẳng</span>
+      <span class="hero-badge">4. Trạm Cấp cứu HIS</span>
+      <span class="hero-badge">5. Phá vỡ Lầm tưởng</span>
+    </div>
+  </header>
+
+  <section class="tabs-shell">
+    <div class="tablist" id="style-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Chọn kiểu video thử nghiệm">
+      <button type="button" role="tab" id="tab-1" aria-selected="true" focusgroupstart data-panel="panel-1">1. Pixel Art Game</button>
+      <button type="button" role="tab" id="tab-2" aria-selected="false" data-panel="panel-2">2. Khối hộp 3D</button>
+      <button type="button" role="tab" id="tab-3" aria-selected="false" data-panel="panel-3">3. 2D Vector Phẳng</button>
+      <button type="button" role="tab" id="tab-4" aria-selected="false" data-panel="panel-4">4. Trạm Trực HIS</button>
+      <button type="button" role="tab" id="tab-5" aria-selected="false" data-panel="panel-5">5. Phá vỡ Lầm tưởng</button>
+      <button type="button" role="tab" id="tab-6" aria-selected="false" data-panel="panel-6">Bảng So sánh &amp; Chốt</button>
+    </div>
+
+    <!-- PANEL 1 -->
+    <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+      <div class="panel-inner" id="mount-1"></div>
+    </div>
+
+    <!-- PANEL 2 -->
+    <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden="until-found">
+      <div class="panel-inner" id="mount-2"></div>
+    </div>
+
+    <!-- PANEL 3 -->
+    <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden="until-found">
+      <div class="panel-inner" id="mount-3"></div>
+    </div>
+
+    <!-- PANEL 4 -->
+    <div role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden="until-found">
+      <div class="panel-inner" id="mount-4"></div>
+    </div>
+
+    <!-- PANEL 5 -->
+    <div role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden="until-found">
+      <div class="panel-inner" id="mount-5"></div>
+    </div>
+
+    <!-- PANEL 6: COMPARISON -->
+    <div role="tabpanel" id="panel-6" aria-labelledby="tab-6" hidden="until-found">
+      <div class="panel-inner">
+        <div tabindex="0" role="region" aria-labelledby="cmp-caption" class="table-wrapper">
+          <table>
+            <caption id="cmp-caption">Bảng chấm điểm thực chiến 5 kiểu Video về Chẩn đoán Thai nghén</caption>
+            <thead>
+              <tr>
+                <th>Phong cách</th>
+                <th>Đối tượng chính</th>
+                <th>Giữ chân 3s đầu</th>
+                <th>Đồng bộ Game Sản</th>
+                <th>An toàn chính sách</th>
+                <th>Độ dễ làm (Y4)</th>
+                <th>Khuyến nghị dùng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>1. Pixel Art Phòng khám</th>
+                <td>Mẹ bầu trẻ, SV Y, người thích game nhập vai</td>
+                <td>9/10 — Lạ mắt ngay trên bảng tin</td>
+                <td>10/10 — Dùng chung 100% tài nguyên Game</td>
+                <td>10/10 — Hoàn toàn không máu me</td>
+                <td>8/10 — Tạo 1 bộ nhân vật dùng cả năm</td>
+                <td><strong>Mũi nhọn Trục A</strong> (Vũ trụ Game + Video VN)</td>
+              </tr>
+              <tr>
+                <th>2. Khối hộp 3D Voxel</th>
+                <td>Khán giả Quốc tế (Shorts/Reels) &amp; tò mò cơ chế</td>
+                <td>9,5/10 — Hiệu ứng thị giác cực hút</td>
+                <td>6/10 — Hơi nặng nếu nhúng thẳng vào web di động</td>
+                <td>9,5/10 — Cách điệu cơ quan sạch đẹp</td>
+                <td>6,5/10 — Cần trau chuốt câu lệnh AI giữ nhất quán</td>
+                <td><strong>Mũi nhọn Trục B</strong> (Kênh Quốc tế 1 clip/tuần)</td>
+              </tr>
+              <tr>
+                <th>3. 2D Vector Phẳng</th>
+                <td>Sản phụ phổ thông, gia đình trẻ</td>
+                <td>7,5/10 — Sạch đẹp nhưng dễ giống nhiều kênh</td>
+                <td>9,5/10 — Đồng bộ tốt với kiểu divien.online</td>
+                <td>10/10 — Chuẩn giáo dục y tế</td>
+                <td>9/10 — Dễ vẽ sơ đồ &amp; bảng mốc thời gian</td>
+                <td>Làm ảnh trượt Instagram &amp; sơ đồ tóm tắt Facebook</td>
+              </tr>
+              <tr>
+                <th>4. Trạm Trực HIS (Đếm ngược)</th>
+                <td>Sinh viên Y4–Y6, Điều dưỡng, Bác sĩ trẻ</td>
+                <td>9/10 — Kích thích bình luận chọn đáp án</td>
+                <td>10/10 — Chính là màn hình chơi Game Sản</td>
+                <td>10/10 — Tập trung ra quyết định lâm sàng</td>
+                <td>9,5/10 — Quay thẳng màn hình web bạn tự viết</td>
+                <td><strong>Kéo trực tiếp tệp sẵn sàng trả tiền</strong> cho Game/Công cụ</td>
+              </tr>
+              <tr>
+                <th>5. Phá vỡ Lầm tưởng (Thẻ nhanh)</th>
+                <td>Mẹ bầu &amp; người tìm hiểu sức khỏe đại chúng</td>
+                <td>8,5/10 — Đánh thẳng nỗi sợ sai lầm phổ biến</td>
+                <td>7,5/10 — Gắn nhân vật dẫn chuyện cố định</td>
+                <td>9/10 — Cần ghi rõ miễn trừ trách nhiệm y tế</td>
+                <td>9/10 — Dựng nhanh nhất trong 5 kiểu</td>
+                <td>Chèn xen kẽ 1 bài/tuần để kéo lượt chia sẻ Facebook</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="verdict-card">
+          <h3>Đề xuất Cặp bài trùng tối ưu cho Phạm Thế Lâm (Tránh dàn trải)</h3>
+          <p id="fav-summary">Bạn chưa đánh dấu kiểu yêu thích nào. Hãy bấm nút "Đánh dấu kiểu ưng nhất" ở từng tab để lưu lại lựa chọn của bạn trên máy.</p>
+          <ul>
+            <li><strong>Cặp chủ lực tại Việt Nam (Trục A — Thương hiệu &amp; Game Sản khoa):</strong> Dùng <strong>Kiểu 1 (Pixel Art Phòng khám)</strong> làm bộ mặt vũ trụ nhân vật chung cho cả Game lẫn Video, kết hợp <strong>Kiểu 4 (Trạm Trực HIS đếm ngược 3 giây)</strong> cho nhóm sinh viên Y/bác sĩ trẻ. Làm 1 lần vừa có Game chơi thật, vừa quay màn hình ra clip đăng hằng tuần.</li>
+            <li><strong>Mũi thử nghiệm Quốc tế (Trục B — 1 clip ngắn/tuần):</strong> Dùng <strong>Kiểu 2 (Khối hộp 3D Voxel)</strong> lồng tiếng Anh chuẩn phác đồ ACOG/WHO để chiếm khoảng trống triệu lượt xem mà hiện chưa có kênh y khoa chuẩn nào làm.</li>
+            <li><strong>Nguyên tắc sống còn không đổi:</strong> Không nhồi cả góc nhìn bà mẹ và góc nhìn bác sĩ vào chung 1 clip. Cùng nhân vật <em>Chị Lan</em> và ca <em>trễ kinh 10 ngày + 2 vạch mờ + đau bụng dưới</em>, tách riêng 1 clip cho mẹ bầu và 1 clip Trạm Trực cho ngành Y.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="disclaimer">
+    Tài liệu thử nghiệm nội dung giáo dục Y khoa — Không chứa dữ liệu người bệnh thật. Mọi tình huống chỉ phục vụ học tập &amp; truyền thông sức khỏe, không thay thế thăm khám bác sĩ.
+  </p>
+</div>
+
+<script>
+const STYLES = [
+  {
+    id: 1,
+    name: "Kiểu 1: Pixel Art Phòng khám Sản (Đồng bộ 100% với Game)",
+    lead: "Nhân vật Chị Lan và Thực tập sinh Y4 đối thoại trong phòng khám Sản nét điểm ảnh ấm áp kiểu Stardew Valley. Xem video xong bấm vào đường dẫn là chơi đúng ca Chị Lan trong Game.",
+    audience: "Mẹ bầu trẻ & SV Y",
+    duration: "45 giây (9:16)",
+    policy: "Rất an toàn (10/10)",
+    gameSync: "Đồng bộ tuyệt đối",
+    canvasMode: "pixel",
+    scenes: [
+      {
+        time: "0:00 – 0:04",
+        label: "Mở đầu giữ chân",
+        visual: "Cảnh Phòng khám Sản vẽ Pixel Art ấm áp. Chị Lan bước vào tay cầm que thử 2 vạch mờ, biểu tượng chấm than vàng nhấp nháy trên đầu.",
+        voice: "Trễ kinh 10 ngày, que thử lên 2 vạch mờ nhưng sáng nay lại thấy chút máu nâu. Đây là máu báo thai hay dấu hiệu nguy hiểm?",
+        overlay: "2 vạch mờ + ra máu nâu: Máu báo thai hay báo động đỏ?"
+      },
+      {
+        time: "0:04 – 0:16",
+        label: "Hội thoại khám bệnh",
+        visual: "Hộp thoại trò chơi hiện lên. Nhân vật bác sĩ/nữ hộ sinh hỏi 2 câu then chốt: có đau âm ỉ một bên bụng dưới không và ngày đầu kỳ kinh cuối.",
+        voice: "Rất nhiều mẹ bầu chủ quan nghĩ ra chút máu nâu là bình thường nên nằm nhà chờ. Nhưng que thử 2 vạch chỉ báo cơ thể có hoóc-môn thai, chưa chứng minh thai đã nằm đúng trong tử cung.",
+        overlay: "Que 2 vạch = Có hCG, CHƯA khẳng định vị trí thai!"
+      },
+      {
+        time: "0:16 – 0:34",
+        label: "Màn hình siêu âm Pixel",
+        visual: "Chuyển góc nhìn sang máy siêu âm Pixel xanh lam hiện rõ 2 khung so sánh: (Trái) Túi ối có túi noãn hoàng nằm gọn trong tử cung — (Phải) Buồng tử cung trống, khối nhỏ cạnh vòi trứng.",
+        voice: "Bằng chứng chắc chắn sớm nhất khẳng định thai trong buồng tử cung là thấy túi noãn hoàng trên siêu âm đầu dò quanh tuần 5,5 — kèm theo dõi định lượng beta-hCG máu nếu thai còn quá sớm.",
+        overlay: "Mốc vàng: Túi noãn hoàng trong buồng tử cung (~5,5 tuần)"
+      },
+      {
+        time: "0:34 – 0:45",
+        label: "Chốt & Kéo vào Game",
+        visual: "Thẻ tổng kết 'Ca Chị Lan' hiện lên kèm 3 dấu hiệu cần đi viện ngay và lời mời chơi thử bản tương tác.",
+        voice: "Trễ kinh kèm đau bụng một bên hoặc ra máu bất thường: đi khám Sản ngay, đừng tự chờ tại nhà. Muốn tự tay xử trí ca Chị Lan trong phòng trực? Bấm đường dẫn ở phần giới thiệu nhé.",
+        overlay: "Tự tay khám ca Chị Lan ở đường dẫn trên trang!"
+      }
+    ],
+    prompt: "Cozy modern 16-bit pixel art top-down obstetric clinic scene inspired by Stardew Valley, warm pastel lighting, clean crisp pixels, young Vietnamese pregnant woman holding a two-line test strip speaking to a friendly doctor in white coat beside an ultrasound monitor, RPG dialogue UI frame at bottom, zero blood, educational medical aesthetic, vertical 9:16",
+    medNote: "<strong>Chuẩn y văn áp dụng:</strong> Que thử phát hiện hCG nước tiểu chỉ là dấu hiệu có thể/hướng tới. Hình ảnh <strong>túi noãn hoàng (yolk sac)</strong> trong túi ối tại buồng tử cung (~5,5 tuần) là bằng chứng siêu âm sớm nhất khẳng định thai trong buồng tử cung, phân biệt túi giả của chửa ngoài tử cung (<em>ISUOG First-Trimester Ultrasound Guidelines; ACOG Practice Bulletin No. 193</em>).",
+    pros: [
+      "Tạo bản sắc độc bản hoàn toàn khác biệt với mọi kênh Y khoa Việt Nam hiện tại.",
+      "Dùng chung 1 bộ hình ảnh nhân vật và bối cảnh cho cả Game web lẫn Video.",
+      "Người hướng nội không cần lộ mặt, né tuyệt đối lỗi máu me của Meta và YouTube."
+    ],
+    cons: [
+      "Cần đầu tư 1–2 buổi đầu để khóa chuẩn bảng màu và 4 nhân vật cố định.",
+      "Nhóm mẹ bầu lớn tuổi có thể thích hình 2D phẳng hơn một chút nếu nét pixel quá thô."
+    ]
+  },
+  {
+    id: 2,
+    name: "Kiểu 2: Khối hộp 3D Voxel tối giản (kiểu Minecraft — Khoảng trống Toàn cầu)",
+    lead: "Mô phỏng cơ chế làm tổ, tăng hoóc-môn hCG và phân biệt vị trí thai đúng chỗ vs ngoài tử cung bằng các khối lập phương 3D sạch đẹp. Không máu me, siêu hút trên Shorts & Reels.",
+    audience: "Quốc tế (Tiếng Anh) & VN",
+    duration: "38 giây (9:16)",
+    policy: "An toàn cao (9,5/10)",
+    gameSync: "Hợp ghép cảnh giải phẫu",
+    canvasMode: "voxel",
+    scenes: [
+      {
+        time: "0:00 – 0:03",
+        label: "Mở đầu thị giác 3 giây",
+        visual: "Mô hình tử cung bằng khối hộp 3D màu san hô sạch sẽ xoay nhẹ; một khối phôi phát sáng vàng lăn từ vòi trứng vào buồng tử cung.",
+        voice: "Tại sao chỉ một giọt nước tiểu lại khiến que thử hiện vạch thứ hai — và vì sao 2 vạch đôi khi vẫn là cái bẫy?",
+        overlay: "2 vạch que thử hoạt động thế nào bên trong cơ thể?"
+      },
+      {
+        time: "0:03 – 0:15",
+        label: "Cơ chế tăng hCG bằng hạt khối",
+        visual: "Khối phôi bám vào thành khối hồng; hàng loạt hạt vuông phát sáng vàng (hCG) bay lên, chạm vào dải que thử 3D khiến vạch T sáng đỏ.",
+        voice: "Khi phôi bám vào niêm mạc để làm tổ, lớp tế bào nuôi lập tức phát ra tín hiệu hóa học tên là hCG. Khi nồng độ đủ cao và thải qua thận, dải kháng thể trên que thử sẽ bắt lấy và hiện vạch thứ hai.",
+        overlay: "Phôi bám thành → Tiết hCG → Que bắt tín hiệu → 2 vạch"
+      },
+      {
+        time: "0:15 – 0:29",
+        label: "Tình huống làm tổ sai chỗ",
+        visual: "Cảnh tách đôi: một khối phôi bị kẹt lại ngay đoạn hẹp vòi trứng, phát sáng cam cảnh báo thay vì màu máu đỏ.",
+        voice: "Nhưng đây là điều que thử không thể nhìn thấy: dù phôi bám sai chỗ ngay trong vòi trứng, nó vẫn tiết hCG và que vẫn lên 2 vạch bình thường. Nếu không siêu âm sớm, vòi trứng giãn quá mức có thể vỡ gây nguy hiểm tính mạng.",
+        overlay: "Kẹt tại vòi trứng vẫn tiết hCG → Que vẫn lên 2 vạch!"
+      },
+      {
+        time: "0:29 – 0:38",
+        label: "Chốt trực quan",
+        visual: "Đầu dò siêu âm khối hộp quét tia xanh dịu, hiện vòng tròn túi noãn hoàng phát sáng xanh ngọc bên trong buồng tử cung.",
+        voice: "Que thử 2 vạch mới là bước một. Bước hai bắt buộc là siêu âm xác nhận túi thai có túi noãn hoàng nằm đúng vị trí an toàn trong tử cung.",
+        overlay: "Bước 1: Que thử 2 vạch → Bước 2: Siêu âm xác nhận vị trí"
+      }
+    ],
+    prompt: "Isometric 3D voxel art style inspired by clean minimalist Minecraft aesthetic, translucent coral pastel uterus and fallopian tubes cross-section, glowing golden cube particles representing hCG hormone floating upward to illuminate two bars on a floating voxel pregnancy test, zero realistic blood, bright studio lighting, educational science visualization, 9:16 vertical",
+    medNote: "<strong>Chuẩn y văn & Chính sách:</strong> Dùng hạt phát sáng màu vàng/cam thay hoàn toàn cho máu đỏ thật giúp tránh bị Meta và YouTube gắn cờ nội dung ghê rợn. Kết hợp <strong>giọng đọc thật của bạn</strong> để không vi phạm luật cấm hình tượng bác sĩ AI trên YouTube.",
+    pros: [
+      "Khoảng trống 100% trên YouTube Quốc tế (đã kiểm chứng: chưa có kênh Y khoa/Sản khoa Voxel nào).",
+      "Tiềm năng doanh thu quảng cáo Mỹ/Châu Âu cao gấp 4–10 lần Việt Nam nếu làm bản Tiếng Anh.",
+      "Giải thích cơ chế sinh học bên trong cơ thể trực quan hơn hẳn video nói suông."
+    ],
+    cons: [
+      "Đòi hỏi chỉnh kỹ câu lệnh tạo hình hoặc dựng khối 3D cơ bản để hình không bị méo giải phẫu.",
+      "Khó nhúng trực tiếp thành game chạy mượt trên điện thoại cấu hình thấp bằng 2D/Pixel."
+    ]
+  },
+  {
+    id: 3,
+    name: "Kiểu 3: 2D Vector phẳng nét đậm (Thân thiện Mẹ bầu & Sơ đồ chuẩn)",
+    lead: "Phong cách tối giản nét viền đậm sạch đẹp gần với divien.online và Kurzgesagt. Biến kiến thức chẩn đoán thai nghén thành 3 bậc thang dễ nhớ trong 40 giây.",
+    audience: "Mẹ bầu & Gia đình trẻ",
+    duration: "40 giây (9:16)",
+    policy: "Tuyệt đối an toàn (10/10)",
+    gameSync: "Tốt (kiểu divien.online)",
+    canvasMode: "vector",
+    scenes: [
+      {
+        time: "0:00 – 0:04",
+        label: "Mở đầu gần gũi",
+        visual: "Nhân vật mẹ bầu 2D nét đậm đứng trước 3 biểu tượng: lịch trễ kinh, cơn buồn nôn sáng, và que thử 2 vạch.",
+        voice: "Trễ kinh, buồn nôn, ngực căng tức: dấu hiệu nào mới thực sự chắc chắn bạn đang mang thai?",
+        overlay: "3 mức độ chắc chắn khi chẩn đoán mang thai"
+      },
+      {
+        time: "0:04 – 0:15",
+        label: "Bậc 1 & Bậc 2",
+        visual: "Hai thẻ phẳng trượt ngang: Bậc 1 (Hướng tới: trễ kinh, nghén — có thể do căng thẳng) → Bậc 2 (Có thể: que thử 2 vạch hCG).",
+        voice: "Trong Sản khoa chia rất rõ. Trễ kinh hay buồn nôn mới là dấu hiệu hướng tới, vì rối loạn nội tiết hay căng thẳng cũng gây ra. Que thử 2 vạch nâng lên mức có thể, nhưng vẫn chưa đủ để yên tâm hoàn toàn.",
+        overlay: "Bậc 1: Triệu chứng (Hướng tới) → Bậc 2: Que 2 vạch (Có thể)"
+      },
+      {
+        time: "0:15 – 0:30",
+        label: "Bậc 3 & Dòng thời gian tuần thai",
+        visual: "Thanh thời gian tuần 4 → 5,5 → 6–7 sáng dần: Tuần 4 (thử hCG dương tính) → Tuần 5,5 (thấy túi noãn hoàng) → Tuần 6–7 (thấy phôi và tim thai).",
+        voice: "Chỉ khi siêu âm thấy túi noãn hoàng quanh tuần 5,5 và nhịp tim thai rõ từ tuần 6 đến 7, bác sĩ mới kết luận chắc chắn thai đã phát triển đúng chỗ trong buồng tử cung.",
+        overlay: "Tuần 4: hCG (+) → Tuần 5,5: Túi noãn hoàng → Tuần 6–7: Tim thai"
+      },
+      {
+        time: "0:30 – 0:40",
+        label: "Chốt hành động lưu bài",
+        visual: "Thẻ tóm tắt 1 màn hình rõ ràng để mẹ bầu chụp màn hình hoặc gửi cho chồng/bạn thân.",
+        voice: "Lưu lại bảng mốc 4 – 5,5 – 7 tuần này để đi khám thai lần đầu đúng thời điểm, vừa đỡ tốn công đi lại nhiều lần vừa không bỏ lỡ mốc siêu âm đo tuổi thai chuẩn nhất.",
+        overlay: "Lưu mốc 4 – 5,5 – 7 tuần cho lần khám thai đầu tiên!"
+      }
+    ],
+    prompt: "Clean modern 2D flat vector medical illustration with bold dark outlines, friendly stylized Vietnamese young woman with pregnancy timeline milestones (week 4 hCG test, week 5.5 yolk sac ultrasound icon, week 6.5 heartbeat icon), soft teal and warm cream palette, Kurzgesagt meets cozy medical infographic style, 9:16 vertical",
+    medNote: "<strong>Chuẩn y văn áp dụng:</strong> Phân tầng 3 nhóm dấu hiệu (hướng tới, có thể, chắc chắn) theo <em>Giáo trình Sản phụ khoa Đại học Y Hà Nội</em> &amp; <em>Williams Obstetrics 26th Ed.</em>; đồng thời chuẩn hóa việc hiệu chỉnh tuổi thai chính xác nhất theo chiều dài đầu mông (CRL) quý I (<em>ACOG Committee Opinion No. 700</em>).",
+    pros: [
+      "Cực kỳ dễ đọc trên điện thoại, tỷ lệ lưu bài và chia sẻ cho người thân rất cao.",
+      "Tái chế thẳng từng khung hình thành bộ ảnh trượt 5 trang trên Instagram và bài sơ đồ Facebook.",
+      "Gần gũi nhất với nhóm khán giả sản phụ phổ thông tại Việt Nam."
+    ],
+    cons: [
+      "Khó tạo cảm giác lạ mắt bật lên ngay lập tức như Pixel Art hay Khối hộp 3D.",
+      "Cần giọng kể thật cuốn để người xem không lướt qua vì tưởng bài giảng kiến thức khô."
+    ]
+  },
+  {
+    id: 4,
+    name: "Kiểu 4: Trạm Cấp cứu / Phòng Trực Sản HIS (Tương tác đếm ngược 3 giây)",
+    lead: "Đặt người xem vào ghế bác sĩ/sinh viên trực Sản với giao diện trạm bệnh án nền tối và đồng hồ đếm ngược 3 giây. Bạn có thể bấm chọn trực tiếp ngay trên màn hình mô phỏng bên cạnh!",
+    audience: "SV Y4–Y6, Điều dưỡng, BS trẻ",
+    duration: "45 giây (9:16)",
+    policy: "An toàn tuyệt đối (10/10)",
+    gameSync: "Chính là màn hình Game Sản",
+    canvasMode: "his",
+    scenes: [
+      {
+        time: "0:00 – 0:04",
+        label: "Báo động ca trực",
+        visual: "Giao diện Trạm Trực Sản nền tối hiện ca bệnh: Nữ 27 tuổi, PARA 0000, trễ kinh 10 ngày, que thử 2 vạch mờ, đau âm ỉ hố chậu phải, ra ít máu nâu. HA 115/70, M 86.",
+        voice: "2 giờ sáng tại phòng trực Sản. Bệnh nhân 27 tuổi trễ kinh 10 ngày, 2 vạch mờ, đau âm ỉ hố chậu phải, ra ít máu nâu. Bạn chỉ định gì đầu tiên?",
+        overlay: "CA TRỰC 02:00 — Chọn xử trí đầu tiên trong 3 giây!"
+      },
+      {
+        time: "0:04 – 0:13",
+        label: "Đếm ngược 3 giây tương tác",
+        visual: "3 nút bấm sáng lên kèm đồng hồ đếm ngược 3... 2... 1... (Bạn hãy bấm chọn trực tiếp A, B hoặc C ngay trên màn hình điện thoại bên trái!).",
+        voice: "Phương án A: Tư vấn máu báo thai, kê thuốc dưỡng thai về theo dõi. Phương án B: Định lượng beta-hCG máu và siêu âm đầu dò âm đạo ngay. Phương án C: Chụp cắt lớp vi tính ổ bụng.",
+        overlay: "Bấm chọn A, B hoặc C ngay trên khung màn hình để thử!"
+      },
+      {
+        time: "0:13 – 0:33",
+        label: "Lật đáp án & Bẫy lâm sàng",
+        visual: "Đáp án B bật xanh lá, A và C gạch đỏ. Bảng bệnh án hiện kết quả siêu âm đầu dò: buồng tử cung trống, khối cạnh phải 2,4 cm, dịch cùng đồ ít.",
+        voice: "Đáp án đúng là B. Tam chứng trễ kinh, đau bụng một bên và ra máu nâu luôn phải nghĩ đầu tiên tới chửa ngoài tử cung cho tới khi loại trừ được. Nếu chọn A cho về, khối chửa vỡ trong đêm sẽ gây sốc mất máu đe dọa tính mạng.",
+        overlay: "Tam chứng kinh điển → Loại trừ chửa ngoài tử cung trước!"
+      },
+      {
+        time: "0:33 – 0:45",
+        label: "Gợi mở Game & Luyện thi",
+        visual: "Hiện thẻ điểm 'Chuyên môn +1,0 • Thoát bẫy lâm sàng' và câu hỏi mở về ngưỡng chỉ định Methotrexate để kéo bình luận.",
+        voice: "Câu hỏi phụ cho anh em Y4–Y6: nếu khối này 2,8 cm, beta-hCG 3.900 nhưng đã thấy hoạt động tim thai ngoài tử cung thì có tiêm Methotrexate được không? Bình luận đáp án và vào web luyện thêm ca trực nhé.",
+        overlay: "Có tim thai ngoài tử cung → Tiêm MTX được không? Bình luận ngay!"
+      }
+    ],
+    prompt: "Sleek dark-mode clinical hospital HIS monitor UI vertical 9:16 screen recording mockup, obstetric emergency triage dashboard showing vital signs BP 115/70 HR 86, case card with 3-second countdown timer and three glowing decision buttons, clean medical cyan and amber highlights, crisp typography, zero gore",
+    medNote: "<strong>Chuẩn y văn áp dụng:</strong> Quy trình chẩn đoán chửa ngoài tử cung bằng kết hợp định lượng beta-hCG huyết thanh và siêu âm đầu dò âm đạo; lưu ý hoạt động tim thai ngoài tử cung là <strong>chống chỉ định tuyệt đối của Methotrexate đơn liều</strong> bất kể beta-hCG dưới 5.000 mIU/mL (<em>ACOG Practice Bulletin No. 193; Ngân hàng S3.4 HMU</em>).",
+    pros: [
+      "Tỷ lệ bình luận cực cao vì sinh viên Y và bác sĩ rất thích thử sức và tranh luận đáp án.",
+      "Sản xuất nhanh nhất: quay thẳng màn hình web Game/công cụ bạn tự làm, không tốn công vẽ phức tạp.",
+      "Chuyển đổi bán gói ca bệnh nâng cao hoặc công cụ ôn thi tốt nhất trong 5 kiểu."
+    ],
+    cons: [
+      "Tệp khán giả hẹp hơn (chủ yếu người trong ngành Y), tổng lượt xem đại chúng thấp hơn kiểu cho mẹ bầu.",
+      "Cần kết hợp với Kiểu 1 hoặc Kiểu 5 để mở rộng phễu người theo dõi."
+    ]
+  },
+  {
+    id: 5,
+    name: "Kiểu 5: Phá vỡ 3 Lầm tưởng (Thẻ lật nhanh + Nhân vật dẫn chuyện cố định)",
+    lead: "Nhịp cắt nhanh kiểu báo chí/thẻ lật đối lập Đỏ (Sai) – Xanh (Đúng), dùng 1 nhân vật trợ lý Sản khoa cố định dẫn dắt để bóc tách 3 hiểu lầm nguy hiểm nhất khi thử thai.",
+    audience: "Mẹ bầu & Cộng đồng rộng",
+    duration: "42 giây (9:16)",
+    policy: "An toàn (9/10 — cần miễn trừ)",
+    gameSync: "Dùng chung nhân vật dẫn",
+    canvasMode: "myth",
+    scenes: [
+      {
+        time: "0:00 – 0:04",
+        label: "Cú đấm 3 giây đầu",
+        visual: "Nền chia đôi tương phản mạnh. Nhân vật trợ lý Sản khoa giơ tấm bảng đỏ 'DỪNG LẠI' bên cạnh 3 que thử thai.",
+        voice: "3 hiểu lầm khi thử thai tại nhà khiến rất nhiều mẹ bầu đi khám muộn — sai lầm số 2 là nguy hiểm nhất!",
+        overlay: "3 hiểu lầm khi thử thai — Số 2 nguy hiểm nhất!"
+      },
+      {
+        time: "0:04 – 0:15",
+        label: "Lầm tưởng 1: Thử 1 vạch là chắc chắn không có thai",
+        visual: "Con dấu đỏ 'SAI' đóng sầm lên dòng chữ '1 vạch = Chắc chắn không bầu'. Hiện đồng hồ nhắc thử sau trễ kinh 5–7 ngày bằng nước tiểu sáng sớm.",
+        voice: "Số 1: Que hiện 1 vạch là chắc chắn không có thai. Sai! Nếu thử quá sớm trước khi phôi kịp làm tổ hoặc uống quá nhiều nước làm loãng nước tiểu, que vẫn báo âm tính giả.",
+        overlay: "Lầm tưởng 1: Thử quá sớm vẫn có thể âm tính giả!"
+      },
+      {
+        time: "0:15 – 0:29",
+        label: "Lầm tưởng 2: Ra ít máu nâu là máu báo thai cứ nghỉ ở nhà",
+        visual: "Cảnh báo nhấp nháy cam–đỏ giữa 2 thẻ: 'Máu báo thai sinh lý' vs 'Dấu hiệu chửa ngoài tử cung / dọa sẩy'.",
+        voice: "Số 2 — nguy hiểm nhất: Thấy vài giọt máu nâu liền tự kết luận là máu báo thai. Thực tế không thể phân biệt máu báo thai với dọa sẩy hay chửa ngoài tử cung chỉ bằng mắt thường, nhất là khi có đau bụng một bên.",
+        overlay: "Lầm tưởng 2: KHÔNG thể nhìn mắt thường để khẳng định máu báo thai!"
+      },
+      {
+        time: "0:29 – 0:42",
+        label: "Lầm tưởng 3 & Kêu gọi chia sẻ",
+        visual: "Con dấu xanh 'ĐÚNG' đóng lên thẻ: '2 vạch + Siêu âm thấy túi thai trong buồng tử cung'. Nhân vật vẫy tay mời gửi clip cho người thân.",
+        voice: "Số 3: Đã lên 2 vạch đậm thì đợi hẳn 3 tháng mới đi siêu âm. Đừng chờ! Khám mốc 5 đến 7 tuần giúp xác nhận thai vào tử cung an toàn và tính ngày dự sinh chính xác nhất. Gửi ngay cho bạn bè đang mong con nhé.",
+        overlay: "Gửi ngay cho người thân để tránh 3 sai lầm này!"
+      }
+    ],
+    prompt: "High-contrast modern editorial motion graphics card with a recurring friendly stylized Vietnamese obstetric educator mascot character at bottom corner, bold red FALSE stamp and emerald TRUE stamp comparing pregnancy test myths, clean typography layout, bright navy and cream background, zero gore, vertical 9:16",
+    medNote: "<strong>Chuẩn y văn & Miễn trừ:</strong> Mốc nhạy của que thử nước tiểu phụ thuộc thời điểm làm tổ và nồng độ hCG nước tiểu sáng sớm; mọi chảy máu âm đạo trong quý I cần đánh giá lâm sàng và siêu âm thay vì tự chẩn đoán tại nhà (<em>Williams Obstetrics 26th Ed.; Hướng dẫn Quốc gia về Dịch vụ CSSKSS Bộ Y tế</em>).",
+    pros: [
+      "Tỷ lệ chia sẻ qua tin nhắn cực cao (đánh đúng tâm lý muốn nhắc nhở bạn thân, vợ/chồng).",
+      "Dựng rất nhanh bằng Canva/CapCut từ 1 bộ nhân vật dẫn chuyện đã vẽ sẵn.",
+      "Dễ kéo lượt xem bùng nổ trên Facebook Reels ngay trong tháng đầu tiên."
+    ],
+    cons: [
+      "Cần ghi rõ miễn trừ trách nhiệm giáo dục ở cuối clip để không bị hiểu nhầm là tư vấn khám bệnh cá nhân.",
+      "Mức độ gắn kết trực tiếp với lối chơi Game thấp hơn Kiểu 1 và Kiểu 4."
+    ]
+  }
+];
+
+const state = {
+  activeTab: 1,
+  sceneIdx: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+  playing: { 1: true, 2: true, 3: true, 4: true, 5: true },
+  hisChoice: null,
+  hisCountdown: 3,
+  favs: JSON.parse(localStorage.getItem("obs_video_lab_favs") || "[]"),
+  tick: 0
+};
+
+function saveFavs() {
+  localStorage.setItem("obs_video_lab_favs", JSON.stringify(state.favs));
+  renderFavIndicators();
+}
+
+function renderFavIndicators() {
+  STYLES.forEach(s => {
+    const tab = document.getElementById("tab-" + s.id);
+    const isFav = state.favs.includes(s.id);
+    const baseLabel = tab.textContent.replace(" ★", "");
+    tab.textContent = baseLabel + (isFav ? " ★" : "");
+    const btn = document.getElementById("fav-btn-" + s.id);
+    if (btn) {
+      btn.classList.toggle("active", isFav);
+      btn.textContent = isFav ? "★ Đã đánh dấu kiểu này là ưu tiên" : "☆ Đánh dấu kiểu này là ưng nhất";
+    }
+  });
+  const summary = document.getElementById("fav-summary");
+  if (summary) {
+    if (state.favs.length === 0) {
+      summary.textContent = "Bạn chưa đánh dấu kiểu yêu thích nào. Hãy bấm nút \"Đánh dấu kiểu này là ưng nhất\" ở từng tab để lưu lại lựa chọn của bạn trên máy.";
+    } else {
+      const names = state.favs.map(id => STYLES.find(s => s.id === id)?.name.split(":")[0] + " (" + STYLES.find(s => s.id === id)?.name.split(":")[1].trim().split("(")[0].trim() + ")");
+      summary.innerHTML = "<strong>Lựa chọn bạn đã đánh dấu trên máy:</strong> " + names.join(" + ") + ".";
+    }
+  }
+}
+
+function buildStylePanel(style) {
+  const mount = document.getElementById("mount-" + style.id);
+  const isFav = state.favs.includes(style.id);
+
+  mount.innerHTML = `
+    <div class="studio-grid">
+      <div class="phone-wrap">
+        <div class="phone-frame" id="frame-${style.id}">
+          <canvas class="phone-canvas ${style.canvasMode === 'pixel' ? 'pixel' : ''}" id="canvas-${style.id}" width="288" height="512"></canvas>
+          <div class="phone-top-hud">
+            <div class="progress-bars">
+              ${style.scenes.map((_, i) => `<div class="pbar"><div class="pbar-fill" id="pbar-${style.id}-${i}"></div></div>`).join("")}
+            </div>
+            <div class="hud-row">
+              <span class="hud-chip" id="hud-time-${style.id}">${style.scenes[0].time}</span>
+              <span class="hud-chip">9:16 Mô phỏng</span>
+            </div>
+          </div>
+          ${style.id === 4 ? `
+          <div class="his-interactive" id="his-quiz-box" style="display:none;">
+            <button type="button" class="his-opt" data-ans="A">A. Tư vấn máu báo thai, kê thuốc về nhà</button>
+            <button type="button" class="his-opt" data-ans="B">B. Định lượng beta-hCG + Siêu âm đầu dò ngay</button>
+            <button type="button" class="his-opt" data-ans="C">C. Chụp cắt lớp vi tính ổ bụng cấp cứu</button>
+          </div>` : ""}
+          <div class="phone-subtitles">
+            <div class="sub-tag" id="sub-tag-${style.id}">${style.scenes[0].label}</div>
+            <div class="sub-text" id="sub-text-${style.id}">${style.scenes[0].overlay}</div>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <button type="button" class="btn btn-sec" onclick="stepScene(${style.id}, -1)">◀ Cảnh trước</button>
+          <button type="button" class="btn" id="play-btn-${style.id}" onclick="togglePlay(${style.id})">⏸ Tạm dừng</button>
+          <button type="button" class="btn btn-sec" onclick="stepScene(${style.id}, 1)">Cảnh sau ▶</button>
+          <button type="button" class="btn btn-fav ${isFav ? 'active' : ''}" id="fav-btn-${style.id}" onclick="toggleFav(${style.id})">
+            ${isFav ? '★ Đã đánh dấu kiểu này là ưu tiên' : '☆ Đánh dấu kiểu này là ưng nhất'}
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="spec-card">
+          <h2>${style.name}</h2>
+          <p class="spec-lead">${style.lead}</p>
+          <div class="kpi-row">
+            <div class="kpi"><span>Khán giả chính</span><strong>${style.audience}</strong></div>
+            <div class="kpi"><span>Thời lượng chuẩn</span><strong>${style.duration}</strong></div>
+            <div class="kpi"><span>Chính sách Meta/YT</span><strong>${style.policy}</strong></div>
+            <div class="kpi"><span>Gắn Game Sản</span><strong>${style.gameSync}</strong></div>
+          </div>
+        </div>
+
+        <div class="scene-list" id="scenes-${style.id}">
+          ${style.scenes.map((sc, idx) => `
+            <div class="scene-item ${idx === 0 ? 'active' : ''}" id="scene-card-${style.id}-${idx}" onclick="jumpScene(${style.id}, ${idx})">
+              <div class="scene-head">
+                <span>Cảnh ${idx + 1}: ${sc.label}</span>
+                <span>${sc.time}</span>
+              </div>
+              <div class="scene-visual"><strong>Hình ảnh:</strong> ${sc.visual}</div>
+              <div class="scene-voice"><strong>Lời bình:</strong> "${sc.voice}"</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-top">
+            <span>Câu lệnh tạo hình AI tham khảo (Tiếng Anh chuẩn)</span>
+            <button type="button" class="btn btn-sec" style="padding:4px 9px;font-size:0.74rem;" onclick="copyPrompt(${style.id}, this)">Sao chép</button>
+          </div>
+          <pre class="prompt-code" id="prompt-${style.id}">${style.prompt}</pre>
+        </div>
+
+        <div class="med-box">${style.medNote}</div>
+
+        <div class="pros-cons">
+          <div class="pc-card pro">
+            <strong>Điểm mạnh nổi bật</strong>
+            <ul>${style.pros.map(p => `<li>${p}</li>`).join("")}</ul>
+          </div>
+          <div class="pc-card con">
+            <strong>Điểm cần lưu ý</strong>
+            <ul>${style.cons.map(c => `<li>${c}</li>`).join("")}</ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  if (style.id === 4) {
+    mount.querySelectorAll(".his-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const ans = btn.dataset.ans;
+        state.hisChoice = ans;
+        mount.querySelectorAll(".his-opt").forEach(b => {
+          b.classList.remove("ok", "no");
+          if (b.dataset.ans === "B") b.classList.add("ok");
+          else if (b.dataset.ans === ans && ans !== "B") b.classList.add("no");
+        });
+        document.getElementById("sub-text-4").textContent =
+          ans === "B"
+            ? "Chuẩn xác! Loại trừ chửa ngoài tử cung bằng beta-hCG + siêu âm đầu dò trước."
+            : "Nguy hiểm! Đáp án đúng là B — không thể bỏ sót chửa ngoài tử cung.";
+      });
+    });
+  }
+}
+
+function updateSceneUI(styleId) {
+  const style = STYLES.find(s => s.id === styleId);
+  const idx = state.sceneIdx[styleId];
+  const sc = style.scenes[idx];
+
+  document.getElementById(`hud-time-${styleId}`).textContent = sc.time;
+  document.getElementById(`sub-tag-${styleId}`).textContent = `Cảnh ${idx + 1}/4 • ${sc.label}`;
+  document.getElementById(`sub-text-${styleId}`).textContent = sc.overlay;
+
+  style.scenes.forEach((_, i) => {
+    const bar = document.getElementById(`pbar-${styleId}-${i}`);
+    if (bar) bar.style.width = i < idx ? "100%" : i === idx ? "55%" : "0%";
+    const card = document.getElementById(`scene-card-${styleId}-${i}`);
+    if (card) card.classList.toggle("active", i === idx);
+  });
+
+  if (styleId === 4) {
+    const quizBox = document.getElementById("his-quiz-box");
+    if (quizBox) {
+      quizBox.style.display = idx === 1 ? "flex" : "none";
+      if (idx !== 1) state.hisChoice = null;
+    }
+  }
+}
+
+function jumpScene(styleId, idx) {
+  state.sceneIdx[styleId] = idx;
+  updateSceneUI(styleId);
+}
+
+function stepScene(styleId, delta) {
+  const total = STYLES.find(s => s.id === styleId).scenes.length;
+  state.sceneIdx[styleId] = (state.sceneIdx[styleId] + delta + total) % total;
+  updateSceneUI(styleId);
+}
+
+function togglePlay(styleId) {
+  state.playing[styleId] = !state.playing[styleId];
+  const btn = document.getElementById(`play-btn-${styleId}`);
+  btn.textContent = state.playing[styleId] ? "⏸ Tạm dừng" : "▶ Chạy tiếp";
+}
+
+function toggleFav(styleId) {
+  if (state.favs.includes(styleId)) {
+    state.favs = state.favs.filter(x => x !== styleId);
+  } else {
+    state.favs.push(styleId);
+  }
+  saveFavs();
+}
+
+function copyPrompt(styleId, btn) {
+  const txt = document.getElementById(`prompt-${styleId}`).textContent;
+  navigator.clipboard?.writeText(txt);
+  const old = btn.textContent;
+  btn.textContent = "Đã chép ✓";
+  setTimeout(() => btn.textContent = old, 1400);
+}
+
+/* Canvas Renderers for the 5 distinct video aesthetics */
+function drawPixelStyle(ctx, W, H, scene, t) {
+  // Low-res crisp pixel grid (72 x 128 scaled 4x)
+  ctx.save();
+  ctx.fillStyle = "#fef3c7";
+  ctx.fillRect(0, 0, W, H);
+  // Warm wooden clinic tile floor
+  for (let y = 160; y < H; y += 24) {
+    for (let x = 0; x < W; x += 24) {
+      ctx.fillStyle = ((x / 24 + y / 24) % 2 === 0) ? "#fde68a" : "#fcd34d";
+      ctx.fillRect(x, y, 24, 24);
+    }
+  }
+  // Wall & clinic banner
+  ctx.fillStyle = "#e0f2fe";
+  ctx.fillRect(0, 0, W, 160);
+  ctx.fillStyle = "#0f766e";
+  ctx.fillRect(28, 64, 232, 34);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 13px monospace";
+  ctx.fillText("PHONG KHAM SAN • PIXEL", 54, 86);
+
+  // Exam bed (pixel blocks)
+  ctx.fillStyle = "#94a3b8";
+  ctx.fillRect(192, 176, 76, 112);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(198, 182, 64, 96);
+  ctx.fillStyle = "#bae6fd";
+  ctx.fillRect(198, 224, 64, 54);
+
+  // Ultrasound machine
+  ctx.fillStyle = "#334155";
+  ctx.fillRect(24, 170, 56, 68);
+  ctx.fillStyle = scene === 2 ? "#0284c7" : "#0f172a";
+  ctx.fillRect(30, 178, 44, 30);
+  if (scene === 2) {
+    // Yolk sac pixel ring glowing
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(52, 193, 8 + Math.sin(t * 0.12) * 1.5, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // Pixel character 1: Pregnant patient (Chị Lan)
+  const bob = Math.round(Math.sin(t * 0.12) * 3);
+  const px = 92, py = 264 + bob;
+  ctx.fillStyle = "#1e293b"; ctx.fillRect(px - 2, py - 32, 28, 24); // hair
+  ctx.fillStyle = "#fed7aa"; ctx.fillRect(px + 2, py - 24, 20, 18); // face
+  ctx.fillStyle = "#f472b6"; ctx.fillRect(px - 2, py - 4, 28, 34); // pink maternity dress
+  ctx.fillStyle = "#0f172a"; ctx.fillRect(px + 6, py - 17, 3, 3); ctx.fillRect(px + 15, py - 17, 3, 3);
+
+  // Pixel character 2: Doctor / Med student
+  const dx = 152, dy = 260 - bob;
+  ctx.fillStyle = "#0f172a"; ctx.fillRect(dx, dy - 30, 24, 14);
+  ctx.fillStyle = "#fed7aa"; ctx.fillRect(dx + 2, dy - 22, 20, 18);
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(dx - 2, dy - 2, 28, 36); // white coat
+  ctx.fillStyle = "#0f766e"; ctx.fillRect(dx + 7, dy - 2, 10, 20); // scrubs inside
+
+  // Exclamation bubble / 2-line test popup
+  if (scene === 0 || scene === 1) {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(px + 30, py - 58, 66, 26);
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(px + 30, py - 58, 66, 26);
+    ctx.fillStyle = "#dc2626";
+    ctx.fillRect(px + 54, py - 52, 4, 14);
+    ctx.fillStyle = "#f87171";
+    ctx.fillRect(px + 66, py - 52, 4, 14);
+    ctx.fillStyle = "#f59e0b";
+    ctx.font = "bold 18px monospace";
+    ctx.fillText("!", px + 10, py - 42);
+  }
+
+  // Scene 2: Split ultrasound comparison card in pixel frame
+  if (scene === 2) {
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(18, 126, 252, 112);
+    ctx.strokeStyle = "#5eead4";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(18, 126, 252, 112);
+    // Left: Intrauterine + yolk sac
+    ctx.fillStyle = "#14532d";
+    ctx.fillRect(28, 138, 110, 88);
+    ctx.strokeStyle = "#4ade80";
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(83, 174, 18, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(88, 172, 6, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = "#dcfce7"; ctx.font = "bold 10px monospace"; ctx.fillText("TRONG TU CUNG", 42, 214);
+    // Right: Empty uterus + ectopic warning
+    ctx.fillStyle = "#7f1d1d";
+    ctx.fillRect(150, 138, 110, 88);
+    ctx.fillStyle = "#fbbf24";
+    ctx.fillRect(222, 164, 16, 16);
+    ctx.fillStyle = "#fee2e2"; ctx.fillText("NGOAI TU CUNG!", 160, 214);
+  }
+
+  // Scene 3: Check-in badge
+  if (scene === 3) {
+    ctx.fillStyle = "#115e59";
+    ctx.fillRect(24, 130, 240, 92);
+    ctx.strokeStyle = "#fcd34d";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(24, 130, 240, 92);
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "bold 13px monospace";
+    ctx.fillText("CHECK-IN CA TRUC SAN", 58, 160);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "11px monospace";
+    ctx.fillText("Ca 01: Chi Lan (27t)", 66, 184);
+    ctx.fillText("CHUYEN MON: 10/10", 72, 204);
+  }
+  ctx.restore();
+}
+
+function drawVoxelCube(ctx, x, y, s, topCol, leftCol, rightCol) {
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x + s, y - s * 0.5);
+  ctx.lineTo(x + s * 2, y);
+  ctx.lineTo(x + s, y + s * 0.5);
+  ctx.closePath();
+  ctx.fillStyle = topCol;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x + s, y + s * 0.5);
+  ctx.lineTo(x + s, y + s * 1.5);
+  ctx.lineTo(x, y + s);
+  ctx.closePath();
+  ctx.fillStyle = leftCol;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(x + s, y + s * 0.5);
+  ctx.lineTo(x + s * 2, y);
+  ctx.lineTo(x + s * 2, y + s);
+  ctx.lineTo(x + s, y + s * 1.5);
+  ctx.closePath();
+  ctx.fillStyle = rightCol;
+  ctx.fill();
+}
+
+function drawVoxelStyle(ctx, W, H, scene, t) {
+  ctx.save();
+  const grad = ctx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, "#0f172a");
+  grad.addColorStop(1, "#1e293b");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle voxel grid
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+  ctx.lineWidth = 1;
+  for (let i = 0; i < W; i += 24) {
+    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, H); ctx.stroke();
+  }
+
+  // Stylized Uterus made of clean pastel coral voxel cubes (zero gore!)
+  const blocks = [
+    [130, 210], [112, 200], [148, 200],
+    [130, 232], [116, 224], [144, 224],
+    [130, 254], [130, 276],
+    // Left fallopian tube
+    [94, 192], [76, 188], [58, 194],
+    // Right fallopian tube
+    [166, 192], [184, 188], [202, 194]
+  ];
+  blocks.forEach(([bx, by]) => {
+    drawVoxelCube(ctx, bx, by, 14, "#fda4af", "#fb7185", "#e11d48");
+  });
+
+  // Animated embryo / hCG cubes depending on scene
+  const pulse = Math.sin(t * 0.15) * 4;
+  if (scene === 0) {
+    const ex = 190 - ((t * 1.5) % 60);
+    drawVoxelCube(ctx, ex, 182 + pulse * 0.4, 10, "#fef08a", "#facc15", "#ca8a04");
+  } else if (scene === 1) {
+    // Embryo in uterus + rising golden hCG cubes to floating test strip
+    drawVoxelCube(ctx, 132, 214, 10, "#fef08a", "#facc15", "#ca8a04");
+    for (let i = 0; i < 6; i++) {
+      const hy = 200 - ((t * 2 + i * 24) % 90);
+      const hx = 122 + (i % 3) * 14;
+      drawVoxelCube(ctx, hx, hy, 5, "#fde047", "#eab308", "#a16207");
+    }
+    // Floating 3D test strip
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(74, 96, 140, 28);
+    ctx.fillStyle = "#ef4444";
+    ctx.fillRect(154, 100, 6, 20);
+    ctx.fillRect(172, 100, 6, 20);
+    ctx.fillStyle = "#0f172a"; ctx.font = "bold 11px sans-serif"; ctx.fillText("hCG (+)", 84, 114);
+  } else if (scene === 2) {
+    // Ectopic warning glowing amber block in right tube
+    const glow = 0.55 + 0.45 * Math.sin(t * 0.2);
+    ctx.fillStyle = `rgba(245, 158, 11, ${glow * 0.45})`;
+    ctx.beginPath(); ctx.arc(198, 194, 28, 0, Math.PI * 2); ctx.fill();
+    drawVoxelCube(ctx, 184, 182, 12, "#fde68a", "#f59e0b", "#b45309");
+    ctx.fillStyle = "#fef3c7"; ctx.font = "bold 12px sans-serif";
+    ctx.fillText("Kẹt tại vòi trứng!", 150, 152);
+  } else {
+    // Ultrasound cyan scan beam + safe emerald yolk sac cube
+    ctx.fillStyle = "rgba(56, 189, 248, 0.18)";
+    ctx.beginPath();
+    ctx.moveTo(144, 340);
+    ctx.lineTo(84, 190);
+    ctx.lineTo(204, 190);
+    ctx.closePath();
+    ctx.fill();
+    drawVoxelCube(ctx, 132, 212 + pulse * 0.3, 12, "#a7f3d0", "#34d399", "#059669");
+    ctx.fillStyle = "#6ee7b7"; ctx.font = "bold 12px sans-serif";
+    ctx.fillText("Túi noãn hoàng an toàn ✓", 76, 156);
+  }
+  ctx.restore();
+}
+
+function drawVectorStyle(ctx, W, H, scene, t) {
+  ctx.save();
+  ctx.fillStyle = "#f0fdfa";
+  ctx.fillRect(0, 0, W, H);
+
+  // Header shape
+  ctx.fillStyle = "#0f766e";
+  ctx.fillRect(0, 0, W, 118);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 15px sans-serif";
+  ctx.fillText("CHẨN ĐOÁN THAI NGHÉN", 48, 92);
+
+  // 3 clean flat cards with thick dark outlines
+  const steps = [
+    { y: 142, title: "1. DẤU HIỆU HƯỚNG TỚI", sub: "Trễ kinh, buồn nôn, căng ngực", col: "#fef3c7", stroke: "#d97706" },
+    { y: 218, title: "2. DẤU HIỆU CÓ THỂ", sub: "Que thử 2 vạch (hCG dương tính)", col: "#e0f2fe", stroke: "#0284c7" },
+    { y: 294, title: "3. DẤU HIỆU CHẮC CHẮN", sub: "Túi noãn hoàng (5,5t) & Tim thai (6-7t)", col: "#dcfce7", stroke: "#16a34a" }
+  ];
+
+  steps.forEach((st, idx) => {
+    const active = (scene === 0 && idx === 0) || (scene === 1 && idx <= 1) || (scene >= 2);
+    const scaleX = active ? 0 : 12;
+    ctx.globalAlpha = active ? 1 : 0.35;
+    ctx.fillStyle = st.col;
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(22 + scaleX, st.y, 244 - scaleX * 2, 60, 12);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = st.stroke;
+    ctx.font = "bold 12px sans-serif";
+    ctx.fillText(st.title, 36 + scaleX, st.y + 24);
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "11px sans-serif";
+    ctx.fillText(st.sub, 36 + scaleX, st.y + 44);
+  });
+  ctx.globalAlpha = 1;
+
+  // Animated heartbeat dot in Scene 2 & 3
+  if (scene >= 2) {
+    const r = 6 + Math.abs(Math.sin(t * 0.25)) * 4;
+    ctx.fillStyle = "#16a34a";
+    ctx.beginPath();
+    ctx.arc(246, 324, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawHisStyle(ctx, W, H, scene, t) {
+  ctx.save();
+  ctx.fillStyle = "#09101d";
+  ctx.fillRect(0, 0, W, H);
+
+  // Top HIS header panel
+  ctx.fillStyle = "#111c30";
+  ctx.fillRect(10, 62, W - 20, 118);
+  ctx.strokeStyle = "#0ea5e9";
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(10, 62, W - 20, 118);
+
+  ctx.fillStyle = "#38bdf8";
+  ctx.font = "bold 11px monospace";
+  ctx.fillText("TRAM TRUC SAN • CAP CUU 02:00", 20, 82);
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = "bold 12px sans-serif";
+  ctx.fillText("BN Nữ 27t • PARA 0000 • Trễ kinh 10 ngày", 20, 102);
+  ctx.fillStyle = "#fbbf24";
+  ctx.font = "11px sans-serif";
+  ctx.fillText("Đau âm ỉ HCP + ra ít máu nâu + 2 vạch mờ", 20, 122);
+
+  // Live ECG/HR waveform bar
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(20, 134, W - 40, 34);
+  ctx.fillStyle = "#4ade80";
+  ctx.font = "bold 11px monospace";
+  ctx.fillText("HA: 115/70   M: 86 l/p   SpO2: 99%", 28, 155);
+
+  if (scene === 0) {
+    ctx.fillStyle = "#f59e0b";
+    ctx.font = "bold 16px sans-serif";
+    ctx.fillText("BẠN XỬ TRÍ GÌ ĐẦU TIÊN?", 42, 260);
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "12px sans-serif";
+    ctx.fillText("Chuyển sang Cảnh 2 để bấm chọn...", 52, 286);
+  } else if (scene === 1) {
+    // Countdown ring behind interactive buttons
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "bold 12px monospace";
+    ctx.fillText("CHỌN NGAY 1 PHƯƠNG ÁN BÊN DƯỚI:", 28, 190);
+  } else if (scene === 2) {
+    ctx.fillStyle = "#14532d";
+    ctx.fillRect(14, 198, W - 28, 140);
+    ctx.strokeStyle = "#4ade80";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(14, 198, W - 28, 140);
+    ctx.fillStyle = "#4ade80";
+    ctx.font = "bold 13px sans-serif";
+    ctx.fillText("ĐÁP ÁN B: CHUẨN PHÁC ĐỒ ✓", 26, 224);
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "11px sans-serif";
+    ctx.fillText("• Siêu âm đầu dò: buồng TC trống", 26, 250);
+    ctx.fillText("• Khối cạnh phải 2,4 cm, dịch ít", 26, 270);
+    ctx.fillText("• Theo dõi động học beta-hCG máu", 26, 290);
+    ctx.fillStyle = "#fde047";
+    ctx.fillText("→ Tránh bẫy cho về gây vỡ khối chửa!", 26, 316);
+  } else {
+    ctx.fillStyle = "#1e293b";
+    ctx.fillRect(14, 206, W - 28, 126);
+    ctx.strokeStyle = "#fcd34d";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(14, 206, W - 28, 126);
+    ctx.fillStyle = "#fcd34d";
+    ctx.font = "bold 13px sans-serif";
+    ctx.fillText("CÂU HỎI PHỤ Y4–Y6", 74, 232);
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "11.5px sans-serif";
+    ctx.fillText("Khối 2,8 cm • hCG 3.900 mIU/mL", 34, 260);
+    ctx.fillText("NHƯNG có hoạt động tim thai (+)", 34, 282);
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "bold 12px sans-serif";
+    ctx.fillText("Tiêm Methotrexate được không?", 42, 310);
+  }
+  ctx.restore();
+}
+
+function drawMythStyle(ctx, W, H, scene, t) {
+  ctx.save();
+  ctx.fillStyle = "#1e1b4b";
+  ctx.fillRect(0, 0, W, H);
+
+  // Diagonal dynamic accent
+  ctx.fillStyle = scene === 3 ? "#065f46" : "#7f1d1d";
+  ctx.beginPath();
+  ctx.moveTo(0, 80);
+  ctx.lineTo(W, 56);
+  ctx.lineTo(W, 250);
+  ctx.lineTo(0, 274);
+  ctx.closePath();
+  ctx.fill();
+
+  const stampScale = 1 + Math.sin(t * 0.2) * 0.04;
+  ctx.save();
+  ctx.translate(W / 2, 165);
+  ctx.rotate(-0.08);
+  ctx.scale(stampScale, stampScale);
+  ctx.strokeStyle = scene === 3 ? "#4ade80" : "#fca5a5";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(-96, -34, 192, 68);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 20px sans-serif";
+  ctx.textAlign = "center";
+  const titles = ["3 HIỂU LẦM!", "SAI LẦM #1", "NGUY HIỂM #2", "LÀM ĐÚNG ✓"];
+  ctx.fillText(titles[scene], 0, 8);
+  ctx.restore();
+
+  // Friendly narrator badge at mid-bottom
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.roundRect(22, 290, W - 44, 72, 14);
+  ctx.fill();
+  ctx.fillStyle = "#0f766e";
+  ctx.beginPath();
+  ctx.arc(54, 326, 20, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 14px sans-serif";
+  ctx.fillText("BS", 44, 331);
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "bold 11.5px sans-serif";
+  const lines = [
+    "Đừng chủ quan khi thử thai!",
+    "1 vạch sớm vẫn có thể âm tính giả",
+    "Mắt thường KHÔNG phân biệt máu báo",
+    "Khám mốc 5–7 tuần xác nhận vị trí!"
+  ];
+  ctx.fillText(lines[scene], 84, 330);
+  ctx.restore();
+}
+
+function animate() {
+  state.tick++;
+  const activeStyle = STYLES.find(s => s.id === state.activeTab);
+  if (activeStyle) {
+    const canvas = document.getElementById(`canvas-${activeStyle.id}`);
+    if (canvas) {
+      const ctx = canvas.getContext("2d");
+      const sc = state.sceneIdx[activeStyle.id];
+      if (activeStyle.id === 1) drawPixelStyle(ctx, canvas.width, canvas.height, sc, state.tick);
+      if (activeStyle.id === 2) drawVoxelStyle(ctx, canvas.width, canvas.height, sc, state.tick);
+      if (activeStyle.id === 3) drawVectorStyle(ctx, canvas.width, canvas.height, sc, state.tick);
+      if (activeStyle.id === 4) drawHisStyle(ctx, canvas.width, canvas.height, sc, state.tick);
+      if (activeStyle.id === 5) drawMythStyle(ctx, canvas.width, canvas.height, sc, state.tick);
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+// Auto-advance preview scenes every 4.5s when playing (paused on interactive Style 4 Scene 2)
+setInterval(() => {
+  const id = state.activeTab;
+  if (id >= 1 && id <= 5 && state.playing[id]) {
+    if (id === 4 && state.sceneIdx[4] === 1 && !state.hisChoice) return;
+    stepScene(id, 1);
+  }
+}, 4500);
+
+/* Accessible Tabs Logic following Modern Web Guidance */
+const tablist = document.getElementById("style-tablist");
+const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+const panels = tabs.map(t => document.getElementById(t.dataset.panel));
+
+function selectTab(targetTab, focusTab = false) {
+  tabs.forEach((tab, idx) => {
+    const isSel = tab === targetTab;
+    tab.setAttribute("aria-selected", String(isSel));
+    tab.toggleAttribute("focusgroupstart", isSel);
+    const panel = panels[idx];
+    if (isSel) {
+      panel.removeAttribute("hidden");
+      panel.setAttribute("tabindex", "0");
+      state.activeTab = idx + 1;
+    } else {
+      panel.setAttribute("hidden", "until-found");
+      panel.removeAttribute("tabindex");
+    }
+  });
+  targetTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (focusTab) targetTab.focus();
+}
+
+tabs.forEach((tab, idx) => {
+  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("keydown", (e) => {
+    let next = null;
+    if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+    else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+    else if (e.key === "Home") next = tabs[0];
+    else if (e.key === "End") next = tabs[tabs.length - 1];
+    if (next) {
+      e.preventDefault();
+      selectTab(next, true);
+    }
+  });
+});
+
+// Sync selection when browser find-in-page reveals a hidden="until-found" panel
+panels.forEach((panel, idx) => {
+  panel.addEventListener("beforematch", () => selectTab(tabs[idx]));
+});
+
+// Initialize all 5 video lab panels
+STYLES.forEach(s => {
+  buildStylePanel(s);
+  updateSceneUI(s.id);
+});
+renderFavIndicators();
+animate();
+</script>
+</body>
+</html>
